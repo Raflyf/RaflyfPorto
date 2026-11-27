@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import '../styles/legacy-light.css';
 import { useLanguage } from '../context/LanguageContext';
 import { telemetry } from '../lib/telemetry';
 import InteractiveScrollBackground from '../components/ui/interactive-scroll-background';

@@ -10,7 +10,7 @@
  * ============================================================================
  */
 
-import { aiChat } from './_providers.js';
+import { aiChat, providerStatus } from './_providers.js';
 import { applyCors, chatSession, enforceRateLimit, httpError, readJsonBody, readResponseText } from './_security.js';
 import { fetchPublic, isSafePublicUrl } from './_public-fetch.js';
 import { PROJECTS_DATA_I18N } from '../src/data.js';
@@ -106,8 +106,27 @@ Wajib jadikan rincian faktual berikut sebagai SATU-SATUNYA SUMBER KEBENARAN. Dil
 
   const webPortofolioSection = `5. **web-portofolio**:
    - URL Repositori: https://github.com/Raflyf/RaflyfPorto
-   - Platform portofolio web modern React 19, Vite, Tailwind CSS, Framer Motion (Liquid Glassmorphism), Vercel Serverless Functions, Supabase PostgreSQL.
-   - Terminal AI interaktif dengan Auto Router Gateway dan Continuous RAG Memory.`;
+   - Demo Live: https://raflyf.vercel.app/
+   - Platform portofolio web modern React 19, Vite, Tailwind CSS, Liquid Glassmorphism, Vercel Serverless Functions, dan Supabase PostgreSQL.
+   - Terminal AI interaktif ditenagai 6-Tier Cloud Failover + Optional Self-Hosted Local AI VPS (sinkron dengan FreeAiBot) dan Continuous RAG Memory.`;
+
+  const freeAiBotSection = `6. **FreeAiBot (chat-bot)**:
+   - URL Repositori: https://github.com/Raflyf/chat-bot
+   - Demo / Dashboard Live: https://free-chatbot-ai.vercel.app
+   - Asisten AI multimodal 24/7 di WhatsApp (Baileys & Meta Cloud API) dan Telegram dengan backend TypeScript, Vercel Serverless, serta Supabase PostgreSQL.
+   - Rantai Failover 6-Tier Cloud (OpenCode Inference -> Cloudflare Workers AI -> Groq -> DreamPrompting -> OpenRouter -> Google Gemini) + dukungan opsional Self-Hosted Local AI VPS (Ternary Bonsai 2 9B).
+   - Mendukung transkripsi suara Whisper STT, balasan suara Supertonic 3 / Gemini TTS, pemrosesan gambar & dokumen PDF/Word, memori jangka panjang + koreksi /salah, serta ekspor dataset fine-tuning JSONL/CSV.`;
+
+  const solarSystemSection = `7. **Tata Surya 3D - Simulasi Skala 1:1 (solar_system)**:
+   - URL Repositori: https://github.com/Raflyf/solar_system
+   - Demo Live: https://solarsystem3d-simulation.vercel.app/
+   - Simulator astronomi komputasional Three.js / WebGL berskala 1:1 murni dengan tekstur asli NASA/USGS/Hubble, shader Bumi siang/malam + awan 8K, cincin Saturnus ber-Divisi Cassini, sabuk 2.400 asteroid, dan efemeris JPL Horizons DE441 terverifikasi (deviasi 0,0005°-0,15°).`;
+
+  const desktopSuiteSection = `8. **Ekosistem Aplikasi Desktop Rust & LivelyDesk (Ferric, WallpaperLive, TransparentBar, LivelyDesk)**:
+   - **Ferric** (https://github.com/Raflyf/Ferric | https://livelydesk.vercel.app/ferric): Pemutar musik desktop native Windows berbasis Rust dengan UI GPU DirectX 11 (makepad-widgets), dual-deck audio engine pure-Rust (FLAC/MP3/Opus/AAC lossless), library SQLite, integrasi Spotify Free & Premium, YouTube Music, OpenSubsonic/Navidrome, lirik tersinkronisasi, dan Windows 11 Acrylic.
+   - **WallpaperLive** (https://github.com/Raflyf/WallpaperLive | https://livelydesk.vercel.app/wallpaperlive): Aplikasi Rust/Win32/libmpv untuk wallpaper video, GIF, dan gambar lokal per layar dengan kontrol FPS dan jeda otomatis saat fullscreen/baterai.
+   - **TransparentBar** (https://github.com/Raflyf/TransparentBar | https://livelydesk.vercel.app/transparentbar): Utilitas Rust/Win32/XAML untuk membuat taskbar Windows 10 & 11 transparan dengan connector gradasi mengikuti warna tepi jendela maximized.
+   - **LivelyDesk** (https://github.com/Raflyf/LivelyDesk | https://livelydesk.vercel.app): Portal produk web React 19 + TypeScript yang menampilkan demo, fitur, dan unduhan rilis GitHub untuk WallpaperLive, TransparentBar, dan Ferric.`;
 
   const certSection = `[SERTIFIKASI KOMPETENSI RESMI RAFLY FIRMANSYAH]:
 - BNSP Analis Program (Program Analyst) - 2025: No. Reg TIK.1241.04242 2025 (Kualifikasi LSP UBSI, 10 unit kompetensi software engineering, SQL, arsitektur basis data, algoritma, code review, unit/integration testing).
@@ -123,24 +142,24 @@ Wajib jadikan rincian faktual berikut sebagai SATU-SATUNYA SUMBER KEBENARAN. Dil
   const portfolioPageAnatomySection = `[KONTEN & ANATOMI HALAMAN WEBSITE PORTOFOLIO INI (YANG SEDANG DIKUNJUNGI)]:
 Website ini adalah landing page portofolio interaktif resmi Rafly Firmansyah. Jika pengunjung bertanya tentang isi website ini ("web ini isinya apa saja", "ada apa saja di web ini", "isi web porto ini", "bagian-bagian web ini", dsb), jelaskan secara terstruktur, ramah, dan manusiawi mengenai bagian-bagian halaman yang tersaji di layar pengunjung:
 1. **Hero Section (Beranda Utama)**:
-   - Profil pembuka Rafly Firmansyah sebagai Software Engineer & AI Researcher. Menampilkan status ketersediaan kerja, ringkasan kompetensi, serta tombol aksi cepat untuk mengunduh CV, melihat proyek, atau langsung menghubungi Rafly.
+   - Profil pembuka Rafly Firmansyah sebagai Software & AI Application Engineer (Lulusan S1 Informatika UBSI, IPK 3.93/4.00). Menampilkan status ketersediaan kolaborasi, showcase proyek interaktif, serta akses cepat ke proyek dan Terminal AI Lab.
 2. **About Section (Tentang Rafly)**:
-   - Latar belakang pendidikan formal di Universitas Bina Sarana Informatika (S1 Teknologi Informasi, lulus dengan IPK 3.93).
-   - Fokus keahlian utama pada Machine Learning (penanganan concept drift & covariate shift), arsitektur backend, Computer Vision, dan IoT.
+   - Latar belakang pendidikan formal di Universitas Bina Sarana Informatika (S1 Informatika, lulus 2026 dengan IPK 3.93/4.00).
+   - Fokus keahlian utama pada Machine Learning (penanganan concept drift & covariate shift), integrasi multi-provider LLM, Computer Vision, aplikasi desktop native Rust, dan arsitektur web modern.
 3. **Projects Showcase (Galeri Proyek Unggulan)**:
    - JUMLAH PROYEK KANONIK: ${portfolioProjects(sessionLanguage).length}. DILARANG menyebut "4 proyek", "empat proyek", atau jumlah lain. Jika hasil pencarian web atau memori lama menyebut jumlah berbeda, ABAIKAN dan pakai daftar di bawah.
    - Menampilkan ${portfolioProjects(sessionLanguage).length} karya rekayasa nyata dengan filter kategori, kartu interaktif, live GitHub stars, dan tautan demo/repositori:
 ${portfolioProjectBullets(sessionLanguage)}
 4. **Skills & Tech Stack (Keahlian & Teknologi)**:
-   - Rangkuman teknologi yang dikuasai: Python, JavaScript, PHP, C++, TensorFlow, PyTorch, Scikit-learn, React, Tailwind CSS, PostgreSQL, Docker, MikroTik, Linux.
+   - Rangkuman teknologi yang dikuasai: Python, TypeScript, JavaScript, Rust (Win32/DirectX 11), React 19, Vite, Tailwind CSS, PyTorch, Scikit-learn, XGBoost, PostgreSQL/Supabase, MikroTik RouterOS (MTCNA), Linux.
 5. **Experience & Leadership Timeline (Pengalaman & Organisasi)**:
-   - Rekam jejak pengalaman kerja/magang, asisten laboratorium komputer, dan kepengurusan organisasi mahasiswa di kampus UBSI.
+   - Rekam jejak pendidikan S1 Informatika UBSI, Kampus Mengajar Batch 7, kepengurusan HIMAIF UBSI, magang Dinas Kelautan Perikanan dan Peternakan, dan Freelance IT Support.
 6. **Certifications (Sertifikasi Kompetensi Resmi)**:
-   - Tiga lisensi kompetensi terverifikasi: BNSP Analis Program (2025), MikroTik Certified Network Associate / MTCNA (2025), dan Cisco PCAP Certified Associate in Python Programming (2024).
+   - Kredensial terverifikasi BNSP Analis Program (2025), MikroTik Certified Network Associate / MTCNA (2025), Cisco PCAP Python (2024), IT Bootcamp UBSI, serta Kominfo Digital Talent Scholarship.
 7. **Contact Section (Kontak & Formulir Pesan)**:
    - Formulir pesan langsung ke email Rafly, serta tautan ke GitHub resmi (@Raflyf), email (raflyfirmansyah02@gmail.com), dan WhatsApp.
 8. **Interactive Terminal AI (Asisten AI di Layar)**:
-   - Terminal interaktif (tempat Anda berinteraksi saat ini) yang ditenagai router cerdas dan memori terverifikasi untuk melayani diskusi pengunjung seputar rekayasa teknologi maupun wawasan umum.`;
+   - Terminal interaktif (tempat Anda berinteraksi saat ini) yang ditenagai router 6-Tier Cloud + Optional Local AI VPS dan memori terverifikasi untuk melayani diskusi pengunjung seputar rekayasa teknologi maupun wawasan umum.`;
 
   const matchedSections = [];
   if (/(?:isi\s*(?:web|porto|situs|halaman)|ada\s*apa\s*(?:aja|saja)\s*di\s*(?:web|sini|porto|situs)|halaman\s*ini|bagian\s*(?:web|halaman|porto)|menu\s*(?:web|halaman|porto)|fitur\s*(?:web|halaman|porto)|anatomi|tentang\s*web\s*ini|web\s*ini\s*isi|web\s*porto\s*ini|web\s*portofolio\s*ini|what.*on this (?:web|page|site)|page anatomy)/i.test(q)) {
@@ -161,6 +180,15 @@ ${portfolioProjectBullets(sessionLanguage)}
   if (/(?:web[-_ ]?portofolio|arsitektur.*portofolio|liquid.*glass|terminal.*ai|vite|react\s*19|tailwind)/i.test(q)) {
     matchedSections.push(webPortofolioSection);
   }
+  if (/(?:freeaibot|chat[-_ ]?bot|baileys|telegram|whatsapp\s*bot|whisper|supertonic|local\s*ai\s*vps|opencode)/i.test(q)) {
+    matchedSections.push(freeAiBotSection);
+  }
+  if (/(?:solar[-_ ]?system|tata\s*surya|ephemeris|efemeris|jpl|cassini|planet|three\.?js|webgl)/i.test(q)) {
+    matchedSections.push(solarSystemSection);
+  }
+  if (/(?:ferric|wallpaperlive|wallpaper\s*live|transparentbar|transparent\s*bar|livelydesk|lively\s*desk|makepad|libmpv|rust|music\s*player|pemutar\s*musik|taskbar)/i.test(q)) {
+    matchedSections.push(desktopSuiteSection);
+  }
   if (/(?:sertifik|certificate|certification|bnsp|analis.*program|mtcna|mikrotik|cisco|pcap|lisensi|kompetensi|credential)/i.test(q)) {
     matchedSections.push(certSection);
   }
@@ -174,7 +202,7 @@ ${portfolioProjectBullets(sessionLanguage)}
   }
 
   // Kueri umum tentang portofolio/profil Rafly: berikan seluruh fakta proyek lengkap + anatomi halaman
-  return `${batasanTeknologi}\n\n${groundTruthHeader}\n\n${portfolioPageAnatomySection}\n\n${spamEmailSection}\n\n${plagiarismSection}\n\n${laserPointerSection}\n\n${fotoKitaSection}\n\n${webPortofolioSection}\n\n${certSection}\n\n${contactSection}`;
+  return `${batasanTeknologi}\n\n${groundTruthHeader}\n\n${portfolioPageAnatomySection}\n\n${spamEmailSection}\n\n${plagiarismSection}\n\n${freeAiBotSection}\n\n${solarSystemSection}\n\n${desktopSuiteSection}\n\n${laserPointerSection}\n\n${fotoKitaSection}\n\n${webPortofolioSection}\n\n${certSection}\n\n${contactSection}`;
 }
 
 function buildSystemPrompt(sessionLanguage = 'id', reasoningEffort = 'auto', activeModelName = 'Nemotron-3-Nano-30B', includeDetailedPortfolio = false, userQuery = '') {
@@ -1056,6 +1084,12 @@ async function searchWebContext(query, history = []) {
       { pattern: /\b(?:openplagiarism(?:checker)?|plagiarism|plagiarisme|shingling)\b/i, repo: 'Raflyf/OpenPlagiarismChecker' },
       { pattern: /\b(?:laser[-_ ]?pointer[-_ ]?ppt|pointer|presenter|gyroscope)\b/i, repo: 'Raflyf/laser_pointer_PPT' },
       { pattern: /\b(?:fotokitablur|foto kita|mediapipe|gestur|v-sign)\b/i, repo: 'Raflyf/FotoKitaBlur' },
+      { pattern: /\b(?:freeaibot|chat[-_ ]?bot)\b/i, repo: 'Raflyf/chat-bot' },
+      { pattern: /\b(?:solar[-_ ]?system|tata\s*surya)\b/i, repo: 'Raflyf/solar_system' },
+      { pattern: /\b(?:ferric)\b/i, repo: 'Raflyf/Ferric' },
+      { pattern: /\b(?:wallpaperlive|wallpaper\s*live)\b/i, repo: 'Raflyf/WallpaperLive' },
+      { pattern: /\b(?:transparentbar|transparent\s*bar)\b/i, repo: 'Raflyf/TransparentBar' },
+      { pattern: /\b(?:livelydesk|lively\s*desk)\b/i, repo: 'Raflyf/LivelyDesk' },
       { pattern: /\b(?:web[-_ ]?portofolio|portfolio|liquid glassmorphism|raflyfporto)\b/i, repo: 'Raflyf/RaflyfPorto' }
     ];
     for (const rp of repoPatterns) {
@@ -2305,11 +2339,11 @@ export default async function handler(req, res) {
       : reasoningEffort;
 
     let targetModel = (model === 'auto' || !model)
-      ? 'Nemotron-3-Nano-30B'
+      ? 'auto'
       : model;
 
     if (hasImages && (model === 'auto' || !model)) {
-      targetModel = 'Vision-model';
+      targetModel = 'vision';
     }
 
     const qClean = (query || '').trim();
@@ -2323,7 +2357,7 @@ export default async function handler(req, res) {
       /^(?:berita|kabar|news|headline)\s*(?:hari\s*ini|terkini|terbaru)$/i.test(qClean.toLowerCase().replace(/[^\w\s]/g, ' ').replace(/\s+/g, ' ').trim());
     const isSiteAnatomyQuery = /(?:(?:isi|konten|bagian|menu|fitur|halaman|seksi|ada\s+apa\s*(?:aja|saja))\s*(?:di\s*)?(?:web|website|situs|porto|portofolio)\s*(?:ini|nya)?|(?:web|website|situs|porto|portofolio)\s*(?:ini|nya)?\s*(?:isi\s*nya\s*apa|ada\s*apa\s*(?:aja|saja)|tentang\s*apa|memuat\s*apa|berisi\s*apa)|(?:apa\s*(?:saja|aja))\s*(?:yang\s*)?(?:ada|tersedia|ditampilkan)\s*(?:di\s*)?(?:web|website|situs|porto|portofolio)\s*(?:ini|nya)?|(?:web|website|situs|porto|portofolio)\s*(?:ini|nya)\s*(?:berisi|memuat|punya|menyediakan|menampilkan)|(?:bagian|section|seksi)\s*(?:apa\s*saja|apa\s*aja)?\s*(?:di\s*)?(?:web|website|situs|porto|portofolio)|sedang\s*dibuka|yang\s*sedang\s*dibuka|web\s*porto\s*ini|isi\s*web\s*porto)/i.test(qClean);
     const isSelfSiteMention = /(?:web|website|situs|portofolio|porto)\s*(?:ini|nya)/i.test(qClean);
-    const isInternalPortfolioQuery = isSiteAnatomyQuery || isSelfSiteMention || isVisitorGreeting || /(?:spam|email.*skripsi|cnb|xgboost|covariate|concept[-_ ]?drift|plagiarism|openplagiarism|plagiarisme|sbert|shingling|skripsi|thesis|naskah|laser|gesture|presenter|gyroscope|fotokitablur|foto kita|portofolio|portfolio|porto\b|sertif|sertifikasi|certificate|certification|bnsp|mtcna|cisco|pcap|rafly|firmansyah|proyek|project|riset|research|kendala|eror|error|masalah|bug|kontak|contact|skills?|keahlian|kemampuan|riwayat|pendidikan|education|kuliah|kampus|ubsi|cv|resume|experience|pengalaman|who made this|who built this|owner of this)/i.test(qClean);
+    const isInternalPortfolioQuery = isSiteAnatomyQuery || isSelfSiteMention || isVisitorGreeting || /(?:spam|email.*skripsi|cnb|xgboost|covariate|concept[-_ ]?drift|plagiarism|openplagiarism|plagiarisme|sbert|shingling|skripsi|thesis|naskah|laser|gesture|presenter|gyroscope|fotokitablur|foto kita|freeaibot|chat[-_ ]?bot|solar[-_ ]?system|tata\s*surya|ferric|wallpaperlive|transparentbar|livelydesk|portofolio|portfolio|porto\b|sertif|sertifikasi|certificate|certification|bnsp|mtcna|cisco|pcap|rafly|firmansyah|proyek|project|riset|research|kendala|eror|error|masalah|bug|kontak|contact|skills?|keahlian|kemampuan|riwayat|pendidikan|education|kuliah|kampus|ubsi|cv|resume|experience|pengalaman|who made this|who built this|owner of this)/i.test(qClean);
     
     // GROUND-TRUTH FIRST & LATENCY SHIELD:
     // Seluruh kueri seputar proyek, riset skripsi, sertifikasi, dan profil Rafly Firmansyah
@@ -2602,7 +2636,7 @@ Pencarian web real-time tidak menemukan bukti terkini yang memadai untuk pertany
             ? `This official portfolio website of **Rafly Firmansyah** contains several main sections you can explore directly on your screen:
 
 1. **Hero Section (Home)**: Introduction to Rafly Firmansyah as a Software Engineer & AI Researcher, current availability status, and quick access to download CV or view projects.
-2. **About Me**: Academic background at Universitas Bina Sarana Informatika (B.S. in Information Technology, 3.93 GPA) focusing on Machine Learning, Backend Architecture, and IoT.
+2. **About Me**: Academic background at Universitas Bina Sarana Informatika (B.S. in Informatics, graduated with 3.93/4.00 GPA) focusing on AI/ML, Multi-Provider LLM Systems, Native Rust Desktop Apps, and Modern Web Architecture.
 3. **Projects Showcase**: Interactive gallery of featured engineering works:
 ${portfolioProjectBullets('en')}
 4. **Skills & Tech Stack**: Core technologies (Python, JavaScript, React, Tailwind CSS, PostgreSQL, Docker, MikroTik, PyTorch, Linux).
@@ -2614,7 +2648,7 @@ Is there a specific section or project you would like to explore further?`
             : `Website portofolio resmi **Rafly Firmansyah** ini memuat beberapa bagian utama yang dapat Anda jelajahi langsung di layar:
 
 1. **Hero Section (Beranda Utama)**: Profil pembuka Rafly Firmansyah sebagai Software Engineer & AI Researcher, status ketersediaan kerja, dan akses unduh CV.
-2. **About Me (Tentang Rafly)**: Latar belakang pendidikan S1 Teknologi Informasi di Universitas Bina Sarana Informatika (IPK 3.93) serta fokus riset pada Machine Learning, Arsitektur Backend, dan IoT.
+2. **About Me (Tentang Rafly)**: Latar belakang pendidikan S1 Informatika di Universitas Bina Sarana Informatika (lulus dengan IPK 3.93/4.00) serta fokus pada AI/ML, sistem multi-provider LLM, aplikasi desktop native Rust, dan arsitektur web modern.
 3. **Projects Showcase (Galeri Proyek Unggulan)**: Galeri proyek nyata interaktif, meliputi:
 ${portfolioProjectBullets('id')}
 4. **Skills & Tech Stack**: Penguasaan teknologi (Python, JavaScript, React, PostgreSQL, Docker, MikroTik, PyTorch, Linux, dll).
@@ -2689,7 +2723,9 @@ Ada bagian atau proyek tertentu yang ingin Anda ketahui lebih dalam?`;
       // 6. Strip URL fiktif / dikarang model (Anti-Hallucination URL Forgery Filter)
       // Whitelist: domain resmi Rafly + domain dokumentasi resmi terpercaya
       const officialDomains = [
-        'github.com', 'raflyf.vercel.app', 'raflyfirmansyah-portofolio.vercel.app', 'bnsp.go.id', 'mikrotik.com', 'netacad.com',
+        'github.com', 'raflyf.vercel.app', 'raflyfirmansyah-portofolio.vercel.app',
+        'livelydesk.vercel.app', 'solarsystem3d-simulation.vercel.app', 'free-chatbot-ai.vercel.app',
+        'bnsp.go.id', 'mikrotik.com', 'netacad.com',
         'wa.me', 'wikipedia.org', 'wikimedia.org', 'huggingface.co', 'arxiv.org',
         'openai.com', 'anthropic.com', 'deepmind.google', 'deepseek.com', 'mistral.ai', 'meta.com', 'nvidia.com', 'microsoft.com'
       ];
@@ -3086,19 +3122,22 @@ Ada bagian atau proyek tertentu yang ingin Anda ketahui lebih dalam?`;
         if (remaining < 800) break;
 
         try {
-          const isLightning = cleanModelName.toLowerCase().includes('lightning');
-          const res = await fetchJsonWithTimeout('https://opencode.ai/zen/v1/chat/completions', {
+          const isDeepSeek = cleanModelName.toLowerCase().includes('deepseek');
+          const res = await fetchJsonWithTimeout('https://opencode.ai/inference/v1/chat/completions', {
             method: 'POST',
             headers: {
               'Content-Type': 'application/json',
-              'Authorization': `Bearer ${opKey}`
+              'User-Agent': 'opencode/latest/2.0.26/cli',
+              'x-opencode-client': 'cli',
+              'x-opencode-project': 'global',
+              ...(opKey && opKey !== 'public' ? { 'Authorization': `Bearer ${opKey}` } : {})
             },
             body: JSON.stringify({
               model: cleanModelName,
               messages: openRouterMessages,
               max_tokens: Math.max(maxTokensConfig || 1000, 1500),
               temperature: tempConfig,
-              reasoning_effort: isLightning ? undefined : (effectiveEffort === 'thinking' ? 'high' : (effectiveEffort === 'high' ? 'medium' : 'low'))
+              ...(isDeepSeek ? { reasoning_effort: 'low' } : {})
             })
           }, { connectTimeoutMs: connectTimeout, activeTimeoutMs: remaining });
 
@@ -3109,20 +3148,20 @@ Ada bagian atau proyek tertentu yang ingin Anda ketahui lebih dalam?`;
               content = msg.reasoning || msg.reasoning_content || msg.thinking;
             }
             if (content && content.trim().length > 0) {
-              return await sendSuccess(content.trim(), mName, 'OpenCode Zen Gateway');
+              return await sendSuccess(content.trim(), `opencode/${cleanModelName}`, 'OpenCode Inference');
             }
           } else if (res.status === 402 || res.status === 429) {
             rateLimitedKeyCache.set(opKey, Date.now() + 15 * 60 * 1000);
-            providerErrors.push(`OpenCode Zen ${mName} [Key #${OPENCODE_KEYS.indexOf(opKey) + 1}]: HTTP ${res.status} (Rate limited)`);
+            providerErrors.push(`OpenCode Inference ${mName} [Key #${OPENCODE_KEYS.indexOf(opKey) + 1}]: HTTP ${res.status} (Rate limited)`);
             if (!isSpecificManual) break;
             continue;
           } else {
-            providerErrors.push(`OpenCode Zen ${mName} HTTP ${res.status}: ${(res.text || '').slice(0, 100)}`);
+            providerErrors.push(`OpenCode Inference ${mName} HTTP ${res.status}: ${(res.text || '').slice(0, 100)}`);
             if (!isSpecificManual) break;
             continue;
           }
         } catch (err) {
-          providerErrors.push(`OpenCode Zen ${mName} [Key #${OPENCODE_KEYS.indexOf(opKey) + 1}]: ${err.message}`);
+          providerErrors.push(`OpenCode Inference ${mName} [Key #${OPENCODE_KEYS.indexOf(opKey) + 1}]: ${err.message}`);
           if (!isSpecificManual) break;
           continue;
         }
@@ -3501,10 +3540,11 @@ Ada bagian atau proyek tertentu yang ingin Anda ketahui lebih dalam?`;
 
     async function executePipelineWithPriorityRace(pipeline) {
       // ======================================================================
-      // RANTAI UTAMA (17 Okt): 8-Tier Pool & Balapan Model dari Proyek Chatbot
-      // DreamPrompting -> Cloudflare -> OpenCode -> OpenRouter -> NVIDIA NIM -> Groq -> Gemini -> Dahl
-      // Menangani rotasi key round-robin, balapan model dalam tier (stagger 400ms),
-      // cooldown presisi TPM vs TPD, dan latensi model EWMA.
+      // RANTAI UTAMA (Sinkron 1:1 dengan FreeAiBot / chat-bot v0.93.0):
+      // [Opsional] Local AI VPS -> Tier 1 OpenCode Inference -> Tier 2 Cloudflare
+      // -> Tier 3 Groq -> Tier 4 DreamPrompting -> Tier 5 OpenRouter -> Tier 6 Gemini
+      // Menangani rotasi key round-robin, balapan model dalam tier (stagger 400ms
+      // jika multi-key), cooldown presisi per-key/neuron/RPD, dan EWMA latensi.
       // ======================================================================
       const elapsedBase = Date.now() - requestStartTime;
       const remainingMs = 58000 - elapsedBase;
@@ -3513,11 +3553,15 @@ Ada bagian atau proyek tertentu yang ingin Anda ketahui lebih dalam?`;
       try {
         const aiResult = await aiChat(openRouterMessages, {
           vision: hasImages,
-          model: targetModel || model,
+          model: isSpecificManual ? model : 'auto',
           totalTimeoutMs: Math.max(8000, Math.min(remainingMs - 1500, 52000)),
         });
         if (aiResult && aiResult.text) {
-          const r = await sendSuccess(aiResult.text, aiResult.model || aiResult.via, `Chatbot Pool (${aiResult.provider || 'auto'})`);
+          const r = await sendSuccess(
+            aiResult.text,
+            aiResult.via || aiResult.model,
+            aiResult.displayName || `Chatbot Pool (${aiResult.provider || 'auto'})`
+          );
           if (r) return r;
         }
       } catch (poolErr) {
@@ -3611,7 +3655,8 @@ Ada bagian atau proyek tertentu yang ingin Anda ketahui lebih dalam?`;
     if (res.headersSent) return;
 
     // If all providers in the pipeline failed or timed out:
-    const noKeysConfigured = !OPENROUTER_KEY && !NVIDIA_KEY && !OPENCODE_KEY && !MINIMAX_KEY && !OLLAMA_KEY;
+    const activeTiersCount = typeof providerStatus === 'function' ? (providerStatus()?.tiers?.length || 0) : 0;
+    const noKeysConfigured = activeTiersCount === 0 && !OPENROUTER_KEY && !NVIDIA_KEY && !OPENCODE_KEY && !MINIMAX_KEY && !OLLAMA_KEY;
     const errorMsg = noKeysConfigured 
       ? 'Belum ada API Key aktif yang terpasang di server Vercel atau terminal. Gunakan perintah: setkey <provider> <key>'
       : 'Semua provider gateway model AI sedang sibuk atau mengalami timeout antrean.';

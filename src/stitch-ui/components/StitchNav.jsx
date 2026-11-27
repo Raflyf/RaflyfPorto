@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '../../lib/router.jsx';
 import { useLanguage } from '../../context/LanguageContext.jsx';
 import { 
   Mail, 

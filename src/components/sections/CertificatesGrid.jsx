@@ -133,13 +133,22 @@ export default function CertificatesGrid() {
                   </div>
                   
                   {cert.imageUrl && (
-                    <img 
-                      src={cert.imageUrl} 
+                    <img
+                      src={cert.imageUrl.replace(/^certificates\/images\//, 'certificates/thumbs/')}
                       alt=""
+                      width={640}
+                      height={452}
                       className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-500 group-hover/img:scale-105 opacity-90 group-hover/img:opacity-100 z-10"
                       loading="lazy"
                       decoding="async"
-                      onError={(e) => { e.target.style.display = 'none'; }}
+                      onError={(e) => {
+                        if (e.currentTarget.dataset.fallbackApplied) {
+                          e.currentTarget.style.display = 'none';
+                        } else {
+                          e.currentTarget.dataset.fallbackApplied = '1';
+                          e.currentTarget.src = cert.imageUrl;
+                        }
+                      }}
                     />
                   )}
                 </button>

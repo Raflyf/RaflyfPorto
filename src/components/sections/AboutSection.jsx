@@ -67,11 +67,11 @@ export default function AboutSection() {
           <p className="relative z-10">
             {language === 'id' ? (
               <>
-                Saya adalah seorang pengembang perangkat lunak dan mahasiswa <strong>{profile.degree}</strong> di <strong>{profile.institution}</strong> yang mendalami bidang <strong>Kecerdasan Buatan (NLP, Machine Learning, Computer Vision)</strong> serta <strong>Arsitektur Jaringan Komputer & Web Modern</strong>.
+                Saya adalah seorang Software & AI Application Engineer dan lulusan <strong>{profile.degree}</strong> di <strong>{profile.institution}</strong> yang mendalami bidang <strong>Kecerdasan Buatan (Multi-Provider LLM, NLP, Machine Learning, Computer Vision)</strong> serta <strong>Aplikasi Desktop Rust & Arsitektur Web Modern</strong>.
               </>
             ) : (
               <>
-                I am a software developer and undergraduate student in <strong>{profile.degree}</strong> at <strong>{profile.institution}</strong>, specializing in <strong>Artificial Intelligence (NLP, Machine Learning, Computer Vision)</strong> as well as <strong>Computer Network Architecture & Modern Web Systems</strong>.
+                I am a Software & AI Application Engineer and graduate of <strong>{profile.degree}</strong> at <strong>{profile.institution}</strong>, specializing in <strong>Artificial Intelligence (Multi-Provider LLM, NLP, Machine Learning, Computer Vision)</strong> as well as <strong>Native Rust Desktop Apps & Modern Web Systems</strong>.
               </>
             )}
           </p>

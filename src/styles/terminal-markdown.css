@@ -1,0 +1,180 @@
+/* ==========================================================================
+   MARKDOWN BODY & TERMINAL TYPOGRAPHY SYSTEM
+   Loaded lazily with TerminalAI.jsx so initial landing CSS stays minimal.
+   ========================================================================== */
+
+.markdown-body {
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: #e4e4e7;
+  word-wrap: break-word;
+  word-break: break-word;
+}
+
+.markdown-body > *:first-child { margin-top: 0; }
+.markdown-body > *:last-child { margin-bottom: 0; }
+.markdown-body p { margin-top: 0.5rem; margin-bottom: 0.65rem; }
+.markdown-body p:first-child { margin-top: 0; }
+.markdown-body p:last-child { margin-bottom: 0; }
+.markdown-body strong { font-weight: 600; color: #f4f4f5; }
+.markdown-body em { font-style: italic; color: #e4e4e7; }
+
+.markdown-body ul {
+  list-style-type: disc;
+  padding-left: 1.25rem;
+  margin-top: 0.5rem;
+  margin-bottom: 0.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.markdown-body ol {
+  list-style-type: decimal;
+  padding-left: 1.25rem;
+  margin-top: 0.5rem;
+  margin-bottom: 0.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.markdown-body li {
+  margin-bottom: 0.25rem;
+  line-height: 1.6;
+  color: #e4e4e7;
+}
+
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3,
+.markdown-body h4 {
+  font-weight: 700;
+  color: #ffffff;
+  margin-top: 1rem;
+  margin-bottom: 0.4rem;
+  line-height: 1.35;
+}
+
+.markdown-body h1 { font-size: 1.15rem; }
+.markdown-body h2 { font-size: 1.05rem; }
+.markdown-body h3 { font-size: 0.95rem; }
+.markdown-body h4 { font-size: 0.875rem; }
+
+.markdown-body code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.8125rem;
+  padding: 0.125rem 0.35rem;
+  border-radius: 0.375rem;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #f4f4f5;
+}
+
+.markdown-body pre {
+  margin-top: 0.75rem;
+  margin-bottom: 0.75rem;
+  padding: 0.875rem;
+  border-radius: 0.75rem;
+  background-color: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  overflow-x: auto;
+}
+
+.markdown-body pre code {
+  padding: 0;
+  background-color: transparent;
+  border: none;
+  color: #e2e8f0;
+}
+
+.markdown-body blockquote {
+  border-left: 3px solid rgba(255, 255, 255, 0.3);
+  padding-left: 0.75rem;
+  margin-top: 0.5rem;
+  margin-bottom: 0.75rem;
+  color: #a1a1aa;
+  font-style: italic;
+  background: rgba(255, 255, 255, 0.03);
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+  border-radius: 0 0.375rem 0.375rem 0;
+}
+
+.markdown-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.75rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.8125rem;
+}
+
+.markdown-body th,
+.markdown-body td {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+
+.markdown-body th {
+  background-color: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.markdown-body a {
+  color: #38bdf8;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.15s ease;
+}
+
+.markdown-body a:hover {
+  color: #7dd3fc;
+}
+
+.markdown-body hr {
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  margin: 1.25rem 0;
+}
+
+.stitch-liquid-theme .markdown-body,
+.stitch-terminal-window .markdown-body {
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  font-size: 0.875rem !important;
+  line-height: 1.72 !important;
+  letter-spacing: -0.006em !important;
+  color: #f1f5f9 !important;
+  -webkit-font-smoothing: antialiased !important;
+}
+
+@media (min-width: 640px) {
+  .stitch-liquid-theme .markdown-body,
+  .stitch-terminal-window .markdown-body {
+    font-size: 0.925rem !important;
+  }
+}
+
+.stitch-liquid-theme .markdown-body p,
+.stitch-terminal-window .markdown-body p,
+.stitch-liquid-theme .markdown-body li,
+.stitch-terminal-window .markdown-body li {
+  color: #f1f5f9 !important;
+  font-weight: 450 !important;
+  line-height: 1.72 !important;
+}
+
+.stitch-liquid-theme .markdown-body strong,
+.stitch-terminal-window .markdown-body strong {
+  color: #ffffff !important;
+  font-weight: 600 !important;
+}
+
+.stitch-liquid-theme .markdown-body ul > li::marker,
+.stitch-terminal-window .markdown-body ul > li::marker,
+.stitch-liquid-theme .markdown-body ol > li::marker,
+.stitch-terminal-window .markdown-body ol > li::marker {
+  color: #38bdf8 !important;
+}

@@ -1,19 +1,19 @@
-import React, { createContext, useState, useContext, useEffect } from 'react';
+import React, { createContext, useState, useContext, useEffect, useCallback, useMemo } from 'react';
 
 const TerminalContext = createContext();
 
 export const TerminalProvider = ({ children }) => {
   const [isTerminalPopupOpen, setIsTerminalPopupOpen] = useState(false);
-  
-  const getCurrentTime = () => {
-    return new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
-  };
 
-  const initialMsg = { 
-    role: 'system', 
+  const getCurrentTime = useCallback(() => {
+    return new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+  }, []);
+
+  const initialMsg = useMemo(() => ({
+    role: 'system',
     content: 'Selamat datang. Silakan ketik perintah atau pertanyaan Anda terkait portofolio.',
     time: getCurrentTime()
-  };
+  }), [getCurrentTime]);
 
   const [messages, setMessages] = useState(() => {
     try {
@@ -60,16 +60,18 @@ export const TerminalProvider = ({ children }) => {
     } catch {}
   }, [historyList]);
 
+  const contextValue = useMemo(() => ({
+    isTerminalPopupOpen, setIsTerminalPopupOpen,
+    messages, setMessages,
+    input, setInput,
+    isLoading, setIsLoading,
+    historyList, setHistoryList,
+    effort, setEffort,
+    getCurrentTime, initialMsg
+  }), [isTerminalPopupOpen, messages, input, isLoading, historyList, effort, getCurrentTime, initialMsg]);
+
   return (
-    <TerminalContext.Provider value={{ 
-      isTerminalPopupOpen, setIsTerminalPopupOpen,
-      messages, setMessages,
-      input, setInput,
-      isLoading, setIsLoading,
-      historyList, setHistoryList,
-      effort, setEffort,
-      getCurrentTime, initialMsg
-    }}>
+    <TerminalContext.Provider value={contextValue}>
       {children}
     </TerminalContext.Provider>
   );

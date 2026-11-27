@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import '../../styles/terminal-markdown.css';
 import { createPortal } from 'react-dom';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -12,16 +13,16 @@ const COMMAND_REGISTRY = {
   about: () => [
     "--- ABOUT ME ---",
     "Rafly Firmansyah",
-    "Software Engineer, AI Researcher & Web Developer",
-    "Fokus pada Web Performance, AI Integration, dan Data Engineering."
+    "Software & AI Application Engineer | S1 Informatika UBSI (IPK 3.93/4.00)",
+    "Fokus pada Multi-Provider LLM Systems, NLP/ML, Native Rust Desktop Apps, dan Web Performance."
   ],
   skills: () => [
     "--- TECH SKILLS ---",
-    "Frontend: React 19, Vite, Tailwind CSS, Framer Motion",
-    "Backend: Python, Node.js, Flask-SocketIO, RESTful APIs",
-    "Jaringan & Sistem: MikroTik RouterOS v7 (MTCNA Certified), Linux",
+    "Frontend: React 19, TypeScript, Vite, Tailwind CSS v4",
+    "Backend & Systems: Python, Node.js, Rust (Win32 & DirectX 11), Flask-SocketIO, Vercel Serverless",
+    "Jaringan & Infrastruktur: MikroTik RouterOS v7 (MTCNA Certified), Linux",
     "Database: PostgreSQL, Supabase RLS, SQLite",
-    "AI/ML: PyTorch, Sentence-Transformers, Prompt Engineering, Scikit-Learn, XGBoost, MediaPipe"
+    "AI/ML: PyTorch, Sentence-Transformers, Multi-Provider LLM Failover, Scikit-Learn, XGBoost, MediaPipe"
   ],
   projects: () => [
     "--- OPEN SOURCE PROJECTS & RESEARCH ---",
@@ -33,53 +34,49 @@ const COMMAND_REGISTRY = {
     ...CERTIFICATES_DATA.map(cert => `- ${cert.title} (${cert.date}) - ${cert.issuer}`)
   ],
   benchmarks: () => [
-    "--- AI ENGINE BENCHMARKS (CHATBOT SOTA POOL) ---",
-    "Tier 1 DreamPrompting (Qwen 3.6 27B): Latensi ~400ms, Akurasi SOTA",
-    "Tier 2 Cloudflare AI (Qwen 3.8 27B / Nemotron 120B): Latensi ~600ms, Edge Serverless",
-    "Tier 3 OpenCode Free (Muse Spark 1.3 / Mimo 2.6): Latensi ~780ms, Coding SOTA",
-    "Tier 4 OpenRouter (Nemotron 3 Ultra 550B): Latensi ~650ms, MoE Frontier",
-    "Tier 5 NVIDIA NIM (DiffusionGemma 26B): Latensi ~590ms, Fast Inference",
-    "Tier 6 Groq Cloud API (Qwen 3.8 27B): Latensi ~480ms, LPU Ultra-Fast",
-    "Tier 7 Google Gemini (Gemini 3.8 Flash): Latensi ~850ms, 1M Context Window",
-    "Tier 8 Dahl Global (DeepSeek V4 Flash): Latensi ~1.2s, 1B Token Reservoir"
+    "--- AI ENGINE BENCHMARKS (SYNCED WITH FREEAIBOT 6-TIER + LOCAL VPS) ---",
+    "Optional Local AI VPS (Ternary Bonsai 2 9B): Self-Hosted Fail-Closed (Primary / Fallback)",
+    "Tier 1 OpenCode Inference (DeepSeek V4.1 Flash / MiMo v2.6 Flash): opencode.ai/inference/v1",
+    "Tier 2 Cloudflare Workers AI (Qwen 3.8 27B / Gemma 4 26B): Global Edge 10K Neuron/hari",
+    "Tier 3 Groq Cloud API (Qwen 3.8 27B / GPT-OSS 120B): LPU Ultra-Fast (1K RPD, 200K TPD)",
+    "Tier 4 DreamPrompting (groq/qwen/qwen3.8-27b): 100 RPM / 500K Token per hari",
+    "Tier 5 OpenRouter Free Pool (Nemotron 3.5 Super VL / Ultra 550B): :free Multimodal & MoE",
+    "Tier 6 Google Gemini API (Gemini 2.5 Flash / Flash Lite): 1M Context & Vision (1.5K RPD)"
   ],
   models: () => [
-    "[RANTAI FAILOVER 8-TIER & BALAPAN MODEL SOTA]",
+    "[RANTAI FAILOVER 6-TIER CLOUD + OPTIONAL LOCAL AI VPS (SINKRON CHATBOT)]",
     "----------------------------------------------------------------",
-    "Mode Default: AUTO (Balapan Model aktif: Utama & Cadangan diluncurkan",
-    "bersamaan dengan jeda 400ms, respons tercepat menang via Promise.any)",
+    "Mode Default: AUTO (Balapan Model aktif saat tier memiliki >1 key & >1 model,",
+    "jeda 400ms dengan rotasi key terpisah; cooldown per-key & per-neuron adaptif)",
     "",
-    "1. TIER 1: DreamPrompting (100 RPM Rolling Free Tier)",
-    "   - Utama: groq/qwen/qwen3.6-27b | Cadangan: groq/openai/gpt-oss-120b",
+    "0. OPTIONAL: Self-Hosted Local AI VPS (LOCAL_AI_URL + LOCAL_AI_API_KEY)",
+    "   - Model: ternary-bonsai-2-9b (Text & Vision, priority: primary atau fallback)",
+    "",
+    "1. TIER 1: OpenCode Inference (https://opencode.ai/inference/v1/chat/completions)",
+    "   - Utama: deepseek-v4.1-flash-free | Cadangan: mimo-v2.6-flash-free",
     "",
     "2. TIER 2: Cloudflare Workers AI (Global Edge Inference)",
-    "   - Utama: @cf/qwen/qwen3.8-27b | Cadangan: @cf/nvidia/nemotron-3-120b-a12b",
-    "   - Vision: @cf/meta/llama-4-scout-17b-16e-instruct",
+    "   - Utama: @cf/qwen/qwen3.8-27b | Cadangan: @cf/google/gemma-4-26b-a4b-it",
+    "   - Vision: @cf/qwen/qwen3.8-27b, @cf/meta/llama-3.2-11b-vision-instruct, @cf/meta/llama-4-scout-17b-16e-instruct",
     "",
-    "3. TIER 3: OpenCode Free (Direct Zen Gateway)",
-    "   - Utama: muse-spark-1.3-contributor-free | Cadangan: mimo-v2.6-flash-free",
-    "",
-    "4. TIER 4: OpenRouter Free Pool",
-    "   - Utama: nvidia/nemotron-3-ultra-550b-a55b:free | Cadangan: ling-3.0-flash",
-    "",
-    "5. TIER 5: NVIDIA NIM (1.000 Free Credits / Key)",
-    "   - Utama: google/diffusiongemma-26b-a4b-it | Cadangan: llama-3.2-11b-vision",
-    "",
-    "6. TIER 6: Groq Cloud API (LPU Ultra-Fast Inference)",
+    "3. TIER 3: Groq Cloud API (https://api.groq.com/openai/v1)",
     "   - Utama: qwen/qwen3.8-27b | Cadangan: openai/gpt-oss-120b",
     "",
-    "7. TIER 7: Google Gemini API (1M Konteks Multimodal)",
-    "   - Utama: gemini-3.8-flash | Cadangan: gemini-flash-lite-latest",
+    "4. TIER 4: DreamPrompting (https://dreamprompting.com/api/v1)",
+    "   - Utama: groq/qwen/qwen3.8-27b (single model, tanpa race)",
     "",
-    "8. TIER 8: Dahl Global (Saldo 1 Miliar Token)",
-    "   - Utama: deepseek-ai/DeepSeek-V4-Flash-0731 | Cadangan: zai-org/GLM-5.3-Flash",
+    "5. TIER 5: OpenRouter Free Pool (https://openrouter.ai/api/v1)",
+    "   - Utama: nvidia/nemotron-3.5-super-vl:free | Cadangan: nvidia/nemotron-3-ultra-550b-a55b:free",
     "",
-    "Perintah Penggantian: Ketik 'model <nama>' (contoh: model qwen / model gemini / model auto)."
+    "6. TIER 6: Google Gemini API (generativelanguage.googleapis.com/v1beta)",
+    "   - Utama: gemini-2.5-flash | Cadangan: gemini-flash-lite-latest",
+    "",
+    "Perintah Penggantian: Ketik 'model <nama>' (contoh: model opencode / model groq / model gemini / model auto)."
   ],
   'ai-status': () => [
     "--- AI ENGINE STATUS ---",
-    "Engine: Smart Cascade Auto Router",
-    "Latency: Normal (< 5s)",
+    "Engine: 6-Tier Cloud Failover + Optional Self-Hosted Local AI VPS (Synced with FreeAiBot)",
+    "Primary Tier: Tier 1 OpenCode Inference -> Tier 2 Cloudflare -> Tier 3 Groq -> Tier 4 DreamPrompting -> Tier 5 OpenRouter -> Tier 6 Gemini",
     "Status: ONLINE"
   ],
   contact: () => [
@@ -425,7 +422,7 @@ function getDynamicLoadingPipeline(query) {
   // General / Default Chat Flow
   return [
     { delay: 0, badge: 'Agentic Router', text: 'Menganalisis intensi kueri & memvalidasi konteks percakapan...', color: 'violet', icon: 'search' },
-    { delay: 650, badge: 'API Gateway', text: 'Menghubungkan gateway model AI (Ollama Cloud / OpenRouter)...', color: 'indigo', icon: 'radio' },
+    { delay: 650, badge: 'API Gateway', text: 'Menghubungkan 6-Tier AI Gateway (OpenCode / Cloudflare / Groq)...', color: 'indigo', icon: 'radio' },
     { delay: 1600, badge: 'Thinking', text: 'Model merespons (OK), sedang berpikir & menyusun respons...', color: 'cyan', icon: 'loader' },
     { delay: 4000, badge: 'Synthesis', text: 'Menyaring output, memvalidasi faktualitas & memformat jawaban...', color: 'sky', icon: 'sparkles' }
   ];
@@ -506,17 +503,16 @@ export default function TerminalAI({ onClose } = {}) {
   
   const VALID_MODELS = [
     'auto',
-    'dreamprompting', 'qwen', 'gpt-oss',
-    'cloudflare', 'nemotron', 'scout',
-    'opencode', 'muse-spark', 'mimo',
-    'openrouter', 'ling',
-    'nvidia', 'diffusiongemma', 'llama',
-    'groq',
-    'gemini',
-    'dahl', 'deepseek', 'glm',
+    'localai', 'bonsai',
+    'opencode', 'deepseek', 'mimo',
+    'cloudflare', 'qwen', 'gemma', 'scout',
+    'groq', 'gpt-oss',
+    'dreamprompting',
+    'openrouter', 'nemotron', 'super', 'ultra',
+    'gemini', 'flash-lite',
     'vision',
     // Backwards compatibility aliases
-    'nano', 'lightning', 'omni', 'super', 'ultra', 'minimax', 'cohere', 'free', 'codex', 'antigravity', 'laguna', 'opencode-laguna', 'opencode-mimo'
+    'nano', 'lightning', 'omni', 'free', 'codex', 'antigravity', 'opencode-mimo'
   ];
 
   const [showHistoryModal, setShowHistoryModal] = useState(false);
@@ -933,8 +929,8 @@ export default function TerminalAI({ onClose } = {}) {
       telemetry.logEvent('ai_query_sent', currentChosenModel, userQuery.slice(0, 100));
 
       // Format model name & provider for message header
-      const actualModel = data.model || currentChosenModel || 'nemotron-3-nano:30b';
-      const providerName = data.provider || (actualModel.includes('nano') ? 'Ollama Cloud SOTA Engine' : 'AI Gateway');
+      const actualModel = data.model || currentChosenModel || 'opencode/deepseek-v4.1-flash-free';
+      const providerName = data.provider || 'OpenCode Inference';
       const isAuto = !currentChosenModel || currentChosenModel === 'auto';
       const headerModelName = isAuto
         ? `Auto Router -> ${actualModel.toUpperCase().replace(/^NVIDIA\//i, '')}`

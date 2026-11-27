@@ -5,7 +5,7 @@ import Reveal from '../ui/Reveal.jsx';
 
 const MARQUEE_ROW_1 = [
   "PyTorch Core",
-  "Prompt Engineering",
+  "Multi-Provider LLM Failover",
   "Sentence-Transformers",
   "IndoBERT & RoBERTa",
   "Whisper AI Audio",
@@ -18,6 +18,7 @@ const MARQUEE_ROW_1 = [
 ];
 
 const MARQUEE_ROW_2 = [
+  "Rust (Win32 & DirectX 11)",
   "MikroTik RouterOS v7",
   "MTCNA Certified",
   "Static & Dynamic Routing",
@@ -25,7 +26,7 @@ const MARQUEE_ROW_2 = [
   "Flask-SocketIO",
   "Supabase Postgres RAG",
   "TypeScript & Node.js",
-  "JavaScript ES2024",
+  "React 19 & Vite",
   "RESTful APIs Architecture",
   "Linux & Git Workflow",
 ];
@@ -295,7 +296,7 @@ export default function SkillsBento() {
             {t('skills.catFullstack')}
           </h3>
           <div className="flex flex-wrap gap-2 relative z-10">
-            {["React.js", "TypeScript", "Tailwind CSS", "Framer Motion", "Supabase DB", "Node.js API", "Flask API"].map((tech, i) => (
+            {["React 19", "TypeScript", "Rust (Win32/D3D11)", "Tailwind CSS v4", "Vite & Vercel Serverless", "Supabase PostgreSQL", "Node.js API", "Flask API"].map((tech, i) => (
               <span key={i} className="px-3.5 py-1.5 rounded-full stitch-skill-tag text-xs sm:text-sm text-zinc-200 font-medium">
                 {tech}
               </span>

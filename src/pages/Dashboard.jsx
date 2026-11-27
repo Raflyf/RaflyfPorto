@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { Link } from 'react-router-dom';
+import { Link } from '../lib/router.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
-import InteractiveScrollBackground from '../components/ui/interactive-scroll-background.jsx';
+const InteractiveScrollBackground = React.lazy(() => import('../components/ui/interactive-scroll-background.jsx'));
 import { telemetry } from '../lib/telemetry';
 import {
   Lock,
@@ -78,175 +78,186 @@ function storedAdminSession() {
   } catch { return null; }
 }
 
-// 16 Individual AI Models Definition (Sinkron dengan Rantai 8-Tier SOTA Pool)
+// 16 Individual -> Synced 1:1 with FreeAiBot (chat-bot v0.93.0) 6-Tier Cloud + Optional Local AI VPS Matrix
 const INDIVIDUAL_MODELS = [
   // ==========================================================================
-  // 16 MODEL DARI SISTEM AI AGENT AKTIF (disinkronkan 17 Okt 2026)
-  // Sumber kebenaran: api/_providers.js (pool dari proyek chatbot)
-  //   Tier 1 DreamPrompting -> Tier 2 Cloudflare -> Tier 3 OpenCode
-  //   -> Tier 4 OpenRouter -> Tier 5 NVIDIA NIM -> Tier 6 Groq
-  //   -> Tier 7 Google Gemini -> Tier 8 Dahl Global
-  // Matcher mencocokkan string "via" / target dari server (format: "provider:model").
+  // KATALOG MODEL AKTIF (Sinkron 1:1 dengan api/_providers.js & chat-bot)
+  //   [Opsional] Local AI VPS (Ternary Bonsai 2 9B - primary/fallback)
+  //   Tier 1: OpenCode Inference (https://opencode.ai/inference/v1/chat/completions)
+  //   Tier 2: Cloudflare Workers AI (https://api.cloudflare.com/client/v4/accounts/{id}/ai/v1)
+  //   Tier 3: Groq Cloud API (https://api.groq.com/openai/v1)
+  //   Tier 4: DreamPrompting (https://dreamprompting.com/api/v1)
+  //   Tier 5: OpenRouter Free Pool (https://openrouter.ai/api/v1)
+  //   Tier 6: Google Gemini API (https://generativelanguage.googleapis.com/v1beta)
+  // Matcher mendukung format "provider/model" (chatbot) maupun "provider:model" (legacy).
   // ==========================================================================
 
-  // --- TIER 1: DreamPrompting (100 RPM Rolling Free Tier, balapan paralel) ---
+  // --- TIER 1: OpenCode Inference (DeepSeek V4.1 Flash + MiMo V2.6 Flash) ---
   {
-    id: 'dp-qwen-36',
-    name: 'Qwen 3.6 27B (DreamPrompting)',
-    desc: 'Tier 1 - Primary LPU, rolling free tier 100 RPM (~400ms)',
-    provider: 'DREAMPROMPTING',
+    id: 'opencode/deepseek-v4.1-flash-free',
+    name: 'DeepSeek V4.1 Flash (OpenCode)',
+    desc: 'Tier 1 Primary - opencode.ai/inference/v1 (Text, Code & Vision)',
+    provider: 'OPENCODE',
+    tier: 1,
+    endpoint: 'opencode.ai/inference/v1',
     badgeClass: 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 border-emerald-300 dark:border-emerald-500/30',
     iconColor: 'text-emerald-600 dark:text-emerald-400',
-    matcher: (s) => s.includes('qwen3.6-27b') || (s.includes('dreamprompting') && s.includes('qwen')) || (s.includes('qwen') && !s.includes('3.8') && !s.includes('@cf') && !s.includes('groq:'))
+    matcher: (s) => s.includes('deepseek-v4.1-flash') || s.includes('deepseek-v4-flash') || (s.includes('opencode') && s.includes('deepseek'))
   },
   {
-    id: 'dp-gpt-oss',
-    name: 'GPT-OSS 120B (DreamPrompting)',
-    desc: 'Tier 1 backup - Open-weight dense 120B via DreamPrompting',
-    provider: 'DREAMPROMPTING',
+    id: 'opencode/mimo-v2.6-flash-free',
+    name: 'MiMo v2.6 Flash (OpenCode)',
+    desc: 'Tier 1 Backup - opencode.ai/inference/v1 (Fast Multimodal)',
+    provider: 'OPENCODE',
+    tier: 1,
+    endpoint: 'opencode.ai/inference/v1',
     badgeClass: 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 border-emerald-300 dark:border-emerald-500/30',
     iconColor: 'text-emerald-600 dark:text-emerald-400',
-    matcher: (s) => (s.includes('dreamprompting') && s.includes('gpt-oss')) || s.includes('dp-gpt')
+    matcher: (s) => s.includes('mimo-v2.6') || s.includes('mimo-v2.5') || (s.includes('opencode') && s.includes('mimo')) || s.includes('muse-spark')
   },
 
-  // --- TIER 2: Cloudflare Workers AI (Global Edge Inference) ---
+  // --- TIER 2: Cloudflare Workers AI (Global Edge + Native Vision) ---
   {
-    id: 'cf-qwen-38',
+    id: 'cloudflare/@cf/qwen/qwen3.8-27b',
     name: 'Qwen 3.8 27B (Cloudflare Edge)',
-    desc: 'Tier 2 - Workers AI Global Edge, kepatuhan penuh & hemat (~600ms)',
+    desc: 'Tier 2 Primary - Workers AI Edge 10K Neuron/hari (Text & Vision)',
     provider: 'CLOUDFLARE',
+    tier: 2,
+    endpoint: 'api.cloudflare.com/.../ai/v1',
     badgeClass: 'bg-orange-100 dark:bg-orange-500/20 text-orange-800 dark:text-orange-300 border-orange-300 dark:border-orange-500/30',
     iconColor: 'text-orange-600 dark:text-orange-400',
-    matcher: (s) => s.includes('@cf/qwen') || (s.includes('cloudflare') && s.includes('qwen')) || s.includes('scout')
+    matcher: (s) => s.includes('@cf/qwen/qwen3.8') || s.includes('@cf/qwen') || (s.includes('cloudflare') && s.includes('qwen'))
   },
   {
-    id: 'cf-nemotron-120b',
-    name: 'Nemotron 3 120B (Cloudflare Edge)',
-    desc: 'Tier 2 backup - Dense MoE 120B via Workers AI Serverless',
+    id: 'cloudflare/@cf/google/gemma-4-26b-a4b-it',
+    name: 'Gemma 4 26B (Cloudflare Edge)',
+    desc: 'Tier 2 Backup - Workers AI Gemma 4 26B MoE Serverless',
     provider: 'CLOUDFLARE',
+    tier: 2,
+    endpoint: 'api.cloudflare.com/.../ai/v1',
     badgeClass: 'bg-orange-100 dark:bg-orange-500/20 text-orange-800 dark:text-orange-300 border-orange-300 dark:border-orange-500/30',
     iconColor: 'text-orange-600 dark:text-orange-400',
-    matcher: (s) => s.includes('@cf/nvidia/nemotron-3-120b') || s.includes('nemotron-3-120b-a12b') || (s.includes('cloudflare') && s.includes('nemotron'))
+    matcher: (s) => s.includes('@cf/google/gemma-4') || (s.includes('cloudflare') && (s.includes('gemma') || s.includes('nemotron')))
+  },
+  {
+    id: 'cloudflare/@cf/meta/llama-3.2-11b-vision-instruct',
+    name: 'Llama 3.2 11B Vision (Cloudflare)',
+    desc: 'Tier 2 Vision - Workers AI /ai/run Native Multimodal OCR',
+    provider: 'CLOUDFLARE',
+    tier: 2,
+    endpoint: 'api.cloudflare.com/.../ai/run',
+    badgeClass: 'bg-orange-100 dark:bg-orange-500/20 text-orange-800 dark:text-orange-300 border-orange-300 dark:border-orange-500/30',
+    iconColor: 'text-orange-600 dark:text-orange-400',
+    matcher: (s) => s.includes('llama-3.2-11b-vision')
+  },
+  {
+    id: 'cloudflare/@cf/meta/llama-4-scout-17b-16e-instruct',
+    name: 'Llama 4 Scout 17B (Cloudflare)',
+    desc: 'Tier 2 Vision - Workers AI Llama 4 Scout Multimodal Backup',
+    provider: 'CLOUDFLARE',
+    tier: 2,
+    endpoint: 'api.cloudflare.com/.../ai/v1',
+    badgeClass: 'bg-orange-100 dark:bg-orange-500/20 text-orange-800 dark:text-orange-300 border-orange-300 dark:border-orange-500/30',
+    iconColor: 'text-orange-600 dark:text-orange-400',
+    matcher: (s) => s.includes('llama-4-scout') || s.includes('scout')
   },
 
-  // --- TIER 3: OpenCode Free (Direct Gateway) ---
+  // --- TIER 3: Groq Cloud API (LPU Ultra-Fast Inference) ---
   {
-    id: 'opencode-muse-spark',
-    name: 'Muse Spark 1.3 (OpenCode)',
-    desc: 'Tier 3 - SOTA Coding & reasoning via opencode.ai direct (~780ms)',
-    provider: 'OPENCODE',
-    badgeClass: 'bg-blue-100 dark:bg-blue-500/20 text-blue-800 dark:text-blue-300 border-blue-300 dark:border-blue-500/30',
-    iconColor: 'text-blue-600 dark:text-blue-400',
-    matcher: (s) => s.includes('muse-spark') || (s.includes('opencode') && !s.includes('mimo'))
-  },
-  {
-    id: 'opencode-mimo',
-    name: 'Mimo v2.6 Flash (OpenCode)',
-    desc: 'Tier 3 backup - Model cepat hemat latensi via OpenCode Free',
-    provider: 'OPENCODE',
-    badgeClass: 'bg-blue-100 dark:bg-blue-500/20 text-blue-800 dark:text-blue-300 border-blue-300 dark:border-blue-500/30',
-    iconColor: 'text-blue-600 dark:text-blue-400',
-    matcher: (s) => s.includes('mimo-v2.6') || s.includes('mimo')
-  },
-
-  // --- TIER 4: OpenRouter Free Pool ---
-  {
-    id: 'or-nemotron-ultra',
-    name: 'Nemotron 3 Ultra 550B (OpenRouter)',
-    desc: 'Tier 4 - Frontier MoE 550B parameter penuh (:free pool) (~650ms)',
-    provider: 'OPENROUTER',
-    badgeClass: 'bg-purple-100 dark:bg-purple-500/20 text-purple-800 dark:text-purple-300 border-purple-300 dark:border-purple-500/30',
-    iconColor: 'text-purple-600 dark:text-purple-400',
-    matcher: (s) => (s.includes('openrouter') && s.includes('ultra-550b')) || s.includes('nemotron-3-ultra') || (s.includes('ultra') && s.includes('openrouter'))
-  },
-  {
-    id: 'or-ling-flash',
-    name: 'Ling 3.0 Flash (OpenRouter)',
-    desc: 'Tier 4 backup - InclusionAI Ling 3.0 Flash Sante (:free pool)',
-    provider: 'OPENROUTER',
-    badgeClass: 'bg-purple-100 dark:bg-purple-500/20 text-purple-800 dark:text-purple-300 border-purple-300 dark:border-purple-500/30',
-    iconColor: 'text-purple-600 dark:text-purple-400',
-    matcher: (s) => s.includes('ling-3.0-flash') || s.includes('ling')
-  },
-
-  // --- TIER 5: NVIDIA NIM (1.000 Free Credits / Key) ---
-  {
-    id: 'nvidia-diffusiongemma',
-    name: 'DiffusionGemma 26B (NVIDIA NIM)',
-    desc: 'Tier 5 - Google DiffusionGemma 26B A4B IT via NIM cloud (~590ms)',
-    provider: 'NVIDIA',
-    badgeClass: 'bg-lime-100 dark:bg-lime-500/20 text-lime-800 dark:text-lime-300 border-lime-300 dark:border-lime-500/30',
-    iconColor: 'text-lime-600 dark:text-lime-400',
-    matcher: (s) => s.includes('diffusiongemma') || (s.includes('nvidia') && (s.includes('gemma') || s.includes('diffusion')))
-  },
-  {
-    id: 'nvidia-llama-vision',
-    name: 'Llama 3.2 11B Vision (NVIDIA NIM)',
-    desc: 'Tier 5 backup / Vision - Multimodal OCR 11B via NVIDIA NIM',
-    provider: 'NVIDIA',
-    badgeClass: 'bg-lime-100 dark:bg-lime-500/20 text-lime-800 dark:text-lime-300 border-lime-300 dark:border-lime-500/30',
-    iconColor: 'text-lime-600 dark:text-lime-400',
-    matcher: (s) => (s.includes('nvidia') && s.includes('llama')) || (s.includes('llama-3.2-11b-vision') && !s.includes('@cf'))
-  },
-
-  // --- TIER 6: Groq Cloud API (LPU Ultra-Fast Inference) ---
-  {
-    id: 'groq-qwen-38',
+    id: 'groq/qwen/qwen3.8-27b',
     name: 'Qwen 3.8 27B (Groq LPU)',
-    desc: 'Tier 6 - LPU ultra-fast hardware inference (~480ms)',
+    desc: 'Tier 3 Primary - api.groq.com/openai/v1 (Text & Vision, 1K RPD)',
     provider: 'GROQ',
-    badgeClass: 'bg-rose-100 dark:bg-rose-500/20 text-rose-800 dark:text-rose-300 border-rose-300 dark:border-rose-500/30',
-    iconColor: 'text-rose-600 dark:text-rose-400',
-    matcher: (s) => (s.includes('groq') && s.includes('qwen3.8-27b')) || (s.includes('groq') && !s.includes('dreamprompting') && s.includes('qwen'))
+    tier: 3,
+    endpoint: 'api.groq.com/openai/v1',
+    badgeClass: 'bg-cyan-100 dark:bg-cyan-500/20 text-cyan-800 dark:text-cyan-300 border-cyan-300 dark:border-cyan-500/30',
+    iconColor: 'text-cyan-600 dark:text-cyan-400',
+    matcher: (s) => (s.includes('groq/qwen/qwen3.8') || (s.includes('groq') && s.includes('qwen3.8') && !s.includes('dreamprompting'))) || (s.includes('groq:') && s.includes('qwen'))
   },
   {
-    id: 'groq-gpt-oss',
+    id: 'groq/openai/gpt-oss-120b',
     name: 'GPT-OSS 120B (Groq LPU)',
-    desc: 'Tier 6 backup - Open-weight 120B LPU hardware acceleration',
+    desc: 'Tier 3 Backup - Open-weight 120B Reasoning LPU Acceleration',
     provider: 'GROQ',
-    badgeClass: 'bg-rose-100 dark:bg-rose-500/20 text-rose-800 dark:text-rose-300 border-rose-300 dark:border-rose-500/30',
-    iconColor: 'text-rose-600 dark:text-rose-400',
-    matcher: (s) => (s.includes('groq') && s.includes('gpt-oss-120b')) || (s.includes('gpt-oss') && !s.includes('dreamprompting'))
+    tier: 3,
+    endpoint: 'api.groq.com/openai/v1',
+    badgeClass: 'bg-cyan-100 dark:bg-cyan-500/20 text-cyan-800 dark:text-cyan-300 border-cyan-300 dark:border-cyan-500/30',
+    iconColor: 'text-cyan-600 dark:text-cyan-400',
+    matcher: (s) => s.includes('gpt-oss-120b') || s.includes('gpt-oss')
   },
 
-  // --- TIER 7: Google Gemini API (1M Konteks Multimodal) ---
+  // --- TIER 4: DreamPrompting (Account-Scoped 100 RPM Gateway) ---
   {
-    id: 'gemini-flash',
-    name: 'Gemini 3.8 Flash (Google)',
-    desc: 'Tier 7 - Jaring 1M context window & multimodal frontier (~850ms)',
-    provider: 'GEMINI',
-    badgeClass: 'bg-sky-100 dark:bg-sky-500/20 text-sky-800 dark:text-sky-300 border-sky-300 dark:border-sky-500/30',
-    iconColor: 'text-sky-600 dark:text-sky-400',
-    matcher: (s) => s.includes('gemini-3.8-flash') || (s.includes('gemini') && !s.includes('lite') && !s.includes('3.6'))
+    id: 'dreamprompting/groq/qwen/qwen3.8-27b',
+    name: 'Qwen 3.8 27B (DreamPrompting)',
+    desc: 'Tier 4 Primary - dreamprompting.com/api/v1 (500K Token/hari)',
+    provider: 'DREAMPROMPTING',
+    tier: 4,
+    endpoint: 'dreamprompting.com/api/v1',
+    badgeClass: 'bg-violet-100 dark:bg-violet-500/20 text-violet-800 dark:text-violet-300 border-violet-300 dark:border-violet-500/30',
+    iconColor: 'text-violet-600 dark:text-violet-400',
+    matcher: (s) => s.includes('dreamprompting') || s.includes('qwen3.6-27b')
+  },
+
+  // --- TIER 5: OpenRouter Free Pool ---
+  {
+    id: 'openrouter/nvidia/nemotron-3.5-super-vl:free',
+    name: 'Nemotron 3.5 Super VL (OpenRouter)',
+    desc: 'Tier 5 Primary - openrouter.ai/api/v1 (:free Multimodal VL)',
+    provider: 'OPENROUTER',
+    tier: 5,
+    endpoint: 'openrouter.ai/api/v1',
+    badgeClass: 'bg-purple-100 dark:bg-purple-500/20 text-purple-800 dark:text-purple-300 border-purple-300 dark:border-purple-500/30',
+    iconColor: 'text-purple-600 dark:text-purple-400',
+    matcher: (s) => s.includes('nemotron-3.5-super-vl') || s.includes('nemotron-3-nano') || s.includes('nemotron-3.5-lightning') || s.includes('nemotron-3-super')
   },
   {
-    id: 'gemini-flash-lite',
+    id: 'openrouter/nvidia/nemotron-3-ultra-550b-a55b:free',
+    name: 'Nemotron 3 Ultra 550B (OpenRouter)',
+    desc: 'Tier 5 Backup - Frontier MoE 550B (:free Pool, 50 RPD/key)',
+    provider: 'OPENROUTER',
+    tier: 5,
+    endpoint: 'openrouter.ai/api/v1',
+    badgeClass: 'bg-purple-100 dark:bg-purple-500/20 text-purple-800 dark:text-purple-300 border-purple-300 dark:border-purple-500/30',
+    iconColor: 'text-purple-600 dark:text-purple-400',
+    matcher: (s) => s.includes('nemotron-3-ultra') || s.includes('ultra-550b') || (s.includes('openrouter') && !s.includes('super-vl'))
+  },
+
+  // --- TIER 6: Google Gemini API (1M Context Multimodal) ---
+  {
+    id: 'gemini/gemini-2.5-flash',
+    name: 'Gemini 2.5 Flash (Google)',
+    desc: 'Tier 6 Primary - generativelanguage.googleapis.com (1M Context & Vision)',
+    provider: 'GEMINI',
+    tier: 6,
+    endpoint: 'generativelanguage.googleapis.com/v1beta',
+    badgeClass: 'bg-sky-100 dark:bg-sky-500/20 text-sky-800 dark:text-sky-300 border-sky-300 dark:border-sky-500/30',
+    iconColor: 'text-sky-600 dark:text-sky-400',
+    matcher: (s) => s.includes('gemini-2.5-flash') || s.includes('gemini-3.8-flash') || (s.includes('gemini') && !s.includes('lite'))
+  },
+  {
+    id: 'gemini/gemini-flash-lite-latest',
     name: 'Gemini Flash Lite (Google)',
-    desc: 'Tier 7 backup - Latensi ultra-rendah & kuota tinggi Google Cloud',
+    desc: 'Tier 6 Backup - Low-latency Google Gemini Multimodal (1.5K RPD)',
     provider: 'GEMINI',
+    tier: 6,
+    endpoint: 'generativelanguage.googleapis.com/v1beta',
     badgeClass: 'bg-sky-100 dark:bg-sky-500/20 text-sky-800 dark:text-sky-300 border-sky-300 dark:border-sky-500/30',
     iconColor: 'text-sky-600 dark:text-sky-400',
-    matcher: (s) => s.includes('gemini-flash-lite') || s.includes('flash-lite') || s.includes('gemini-3.6-flash')
+    matcher: (s) => s.includes('gemini-flash-lite') || s.includes('flash-lite')
   },
 
-  // --- TIER 8: Dahl Global (Saldo 1 Miliar Token Reservoir) ---
+  // --- OPTIONAL SELF-HOSTED LOCAL AI VPS (Primary or Last Fallback) ---
   {
-    id: 'dahl-deepseek',
-    name: 'DeepSeek V4 Flash (Dahl Global)',
-    desc: 'Tier 8 - Saldo 1M token reservoir, deep reasoning (~1.2s)',
-    provider: 'DAHL',
-    badgeClass: 'bg-violet-100 dark:bg-violet-500/20 text-violet-800 dark:text-violet-300 border-violet-300 dark:border-violet-500/30',
-    iconColor: 'text-violet-600 dark:text-violet-400',
-    matcher: (s) => s.includes('deepseek-v4-flash') || (s.includes('dahl') && s.includes('deepseek')) || s.includes('deepseek')
-  },
-  {
-    id: 'dahl-glm',
-    name: 'GLM 5.3 Flash (Dahl Global)',
-    desc: 'Tier 8 backup - Zhipu GLM 5.3 Flash via Dahl Global API',
-    provider: 'DAHL',
-    badgeClass: 'bg-violet-100 dark:bg-violet-500/20 text-violet-800 dark:text-violet-300 border-violet-300 dark:border-violet-500/30',
-    iconColor: 'text-violet-600 dark:text-violet-400',
-    matcher: (s) => s.includes('glm-5.3-flash') || (s.includes('dahl') && s.includes('glm')) || s.includes('glm')
+    id: 'localai/ternary-bonsai-2-9b',
+    name: 'Ternary Bonsai 2 9B (Local AI VPS)',
+    desc: 'Optional Local VPS - Fail-closed Self-Hosted Endpoint (Text & Vision)',
+    provider: 'LOCAL AI VPS',
+    tier: 0,
+    endpoint: 'LOCAL_AI_URL/chat/completions',
+    badgeClass: 'bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300 border-amber-300 dark:border-amber-500/30',
+    iconColor: 'text-amber-600 dark:text-amber-400',
+    matcher: (s) => s.includes('localai') || s.includes('ternary-bonsai') || s.includes('bonsai')
   }
 ];
 
@@ -409,6 +420,7 @@ export default function Dashboard({ isStitch = true } = {}) {
 
   const [events, setEvents] = useState([]);
   const [memories, setMemories] = useState([]);
+  const [aiStatusMeta, setAiStatusMeta] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isLiveConnected, setIsLiveConnected] = useState(true);
 
@@ -603,6 +615,9 @@ export default function Dashboard({ isStitch = true } = {}) {
         watermarkRef.current = payload.server_max || watermarkRef.current;
         setEvents(nextEvents);
         setMemories(nextMemories);
+        if (payload.ai_status && typeof setAiStatusMeta === 'function') {
+          setAiStatusMeta(payload.ai_status);
+        }
         setIsLiveConnected(true);
       } catch (error) {
         if (mountedRef.current && generation === authGenerationRef.current && error?.name !== 'AbortError') {
@@ -1022,23 +1037,27 @@ export default function Dashboard({ isStitch = true } = {}) {
     ]
   }), [deviceStats]);
 
-  // 2. Top Projects Ranked
+  // 2. Top Projects Ranked (Synced with latest public GitHub repos)
   const topProjects = useMemo(() => {
     const projMap = {
-      'Plagiarism Checker Skripsi': 0,
-      'Spam Email AI Classifier': 0,
-      'Laser PPT Controller Hardware': 0,
-      'FotoKita Studio Platform': 0,
-      'Portfolio Observability Dashboard': 0
+      'OpenPlagiarismChecker': 0,
+      'Spam-Email Detection System': 0,
+      'FreeAiBot (chat-bot)': 0,
+      'Tata Surya 3D (1:1 Scale)': 0,
+      'Ferric & LivelyDesk Suite': 0,
+      'Laser PPT & FotoKitaBlur': 0,
+      'Web Portfolio & AI Lab': 0
     };
 
     gridFilteredEvents.forEach(e => {
-      const target = (e.event_target || '').toLowerCase();
-      if (target.includes('plagiarism') || target.includes('skripsi')) projMap['Plagiarism Checker Skripsi']++;
-      else if (target.includes('spam') || target.includes('email')) projMap['Spam Email AI Classifier']++;
-      else if (target.includes('laser') || target.includes('ppt')) projMap['Laser PPT Controller Hardware']++;
-      else if (target.includes('fotokita') || target.includes('studio')) projMap['FotoKita Studio Platform']++;
-      else if (target.includes('dashboard') || target.includes('telemetry')) projMap['Portfolio Observability Dashboard']++;
+      const target = `${e.event_target || ''} ${e.event_label || ''}`.toLowerCase();
+      if (target.includes('plagiarism') || target.includes('skripsi')) projMap['OpenPlagiarismChecker']++;
+      else if (target.includes('spam') || target.includes('email-classifier')) projMap['Spam-Email Detection System']++;
+      else if (target.includes('chat-bot') || target.includes('freeaibot')) projMap['FreeAiBot (chat-bot)']++;
+      else if (target.includes('solar')) projMap['Tata Surya 3D (1:1 Scale)']++;
+      else if (target.includes('ferric') || target.includes('wallpaper') || target.includes('transparent') || target.includes('livelydesk')) projMap['Ferric & LivelyDesk Suite']++;
+      else if (target.includes('laser') || target.includes('ppt') || target.includes('fotokita')) projMap['Laser PPT & FotoKitaBlur']++;
+      else if (target.includes('portofolio') || target.includes('portfolio') || target.includes('dashboard') || target.includes('telemetry')) projMap['Web Portfolio & AI Lab']++;
     });
 
     const sorted = Object.entries(projMap).map(([name, count]) => ({
@@ -1053,23 +1072,23 @@ export default function Dashboard({ isStitch = true } = {}) {
     }));
   }, [gridFilteredEvents]);
 
-  // 3. Top Certificates Ranked
+  // 3. Top Certificates Ranked (Synced with authentic credentials in src/data.js)
   const topCertificates = useMemo(() => {
     const certMap = {
-      'MikroTik MTCNA Network Engineer': 0,
-      'Deep Learning & NLP Specialist': 0,
-      'Cloud Architecture & DevOps': 0,
-      'Cybersecurity & Network Defense': 0,
-      'Fullstack Web Architecture': 0
+      'BNSP Analis Program (2025)': 0,
+      'MikroTik MTCNA (2025)': 0,
+      'Cisco PCAP Python (2024)': 0,
+      'IT Bootcamp Software & Security': 0,
+      'Kominfo Digital Talent & Cloud': 0
     };
 
     gridFilteredEvents.forEach(e => {
-      const target = (e.event_target || '').toLowerCase();
-      if (target.includes('mtcna') || target.includes('mikrotik')) certMap['MikroTik MTCNA Network Engineer']++;
-      else if (target.includes('deep learning') || target.includes('nlp')) certMap['Deep Learning & NLP Specialist']++;
-      else if (target.includes('cloud') || target.includes('devops')) certMap['Cloud Architecture & DevOps']++;
-      else if (target.includes('cyber') || target.includes('security')) certMap['Cybersecurity & Network Defense']++;
-      else if (target.includes('fullstack') || target.includes('react')) certMap['Fullstack Web Architecture']++;
+      const target = `${e.event_target || ''} ${e.event_label || ''}`.toLowerCase();
+      if (target.includes('bnsp') || target.includes('analis')) certMap['BNSP Analis Program (2025)']++;
+      else if (target.includes('mtcna') || target.includes('mikrotik')) certMap['MikroTik MTCNA (2025)']++;
+      else if (target.includes('pcap') || target.includes('python') || target.includes('cisco')) certMap['Cisco PCAP Python (2024)']++;
+      else if (target.includes('bootcamp') || target.includes('security')) certMap['IT Bootcamp Software & Security']++;
+      else if (target.includes('kominfo') || target.includes('cloud') || target.includes('harisenin') || target.includes('tailwind')) certMap['Kominfo Digital Talent & Cloud']++;
     });
 
     const sorted = Object.entries(certMap).map(([name, count]) => ({
@@ -1154,10 +1173,11 @@ export default function Dashboard({ isStitch = true } = {}) {
           }
         }
         // Atribusi riwayat lama: jika tidak ada matcher spesifik, atribusikan ke
-        // prioritas default #1 sistem baru (DreamPrompting Qwen 3.6 27B - Tier 1 pool).
+        // prioritas default #1 sistem aktif (Tier 1 OpenCode DeepSeek V4.1 Flash).
         if (!matched) {
-          modelCounts['dp-qwen-36']++;
-          if (ts > modelLastUsed['dp-qwen-36']) modelLastUsed['dp-qwen-36'] = ts;
+          const fallbackId = INDIVIDUAL_MODELS[0].id;
+          modelCounts[fallbackId]++;
+          if (ts > modelLastUsed[fallbackId]) modelLastUsed[fallbackId] = ts;
         }
       }
     });
@@ -1238,9 +1258,9 @@ export default function Dashboard({ isStitch = true } = {}) {
     return filteredActivityEvents.slice(start, start + tablePageSize);
   }, [filteredActivityEvents, tableCurrentPage, tablePageSize]);
 
-  // FIX M4: animation disabled to avoid blink/re-init on every 15s poll update.
+  // FIX M4: animation disabled & memoized to avoid blink/re-init on every 30s poll update.
   // Standard Chart Options
-  const chartOptions = {
+  const chartOptions = useMemo(() => ({
     responsive: true,
     maintainAspectRatio: false,
     animation: false,
@@ -1254,9 +1274,9 @@ export default function Dashboard({ isStitch = true } = {}) {
       x: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#64748b', font: { size: 10 } } },
       y: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#64748b', font: { size: 10 } } }
     }
-  };
+  }), []);
 
-  const barChartOptions = {
+  const barChartOptions = useMemo(() => ({
     responsive: true,
     maintainAspectRatio: false,
     animation: false,
@@ -1267,7 +1287,7 @@ export default function Dashboard({ isStitch = true } = {}) {
       x: { grid: { display: false }, ticks: { color: '#94a3b8', font: { size: 10 } } },
       y: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#64748b', font: { size: 10 } } }
     }
-  };
+  }), []);
 
   // ==========================================
   // RENDER AUTH GATEWAY (IF NOT AUTHENTICATED)
@@ -1275,7 +1295,11 @@ export default function Dashboard({ isStitch = true } = {}) {
   if (!isAuthenticated) {
     return (
       <>
-        {!isStitch && <InteractiveScrollBackground />}
+        {!isStitch && (
+          <React.Suspense fallback={null}>
+            <InteractiveScrollBackground />
+          </React.Suspense>
+        )}
         <main className="w-full min-h-screen relative z-10 flex items-center justify-center p-4 pt-24 bg-transparent text-zinc-900 dark:text-white font-sans">
           {/* Auth Glass Card */}
         <div className="w-full max-w-md liquid-glass-strong p-8 relative overflow-hidden group">
@@ -1452,7 +1476,11 @@ export default function Dashboard({ isStitch = true } = {}) {
   // ==========================================
   return (
     <>
-      {!isStitch && <InteractiveScrollBackground />}
+      {!isStitch && (
+        <React.Suspense fallback={null}>
+          <InteractiveScrollBackground />
+        </React.Suspense>
+      )}
       <main className="w-full min-h-screen relative z-10 pb-20 bg-transparent text-zinc-900 dark:text-white font-sans">
 
 
@@ -1918,13 +1946,17 @@ export default function Dashboard({ isStitch = true } = {}) {
                 <span className="px-2.5 py-0.5 rounded-md text-[10px] font-mono font-bold bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-500/30">
                   SMART AUTO GATEWAY
                 </span>
-                <span className="text-xs font-mono text-zinc-600 dark:text-zinc-400">Automatic Load-Balancing & Failover</span>
+                <span className="text-xs font-mono text-zinc-600 dark:text-zinc-400">
+                  {aiStatusMeta?.tiers?.length
+                    ? `${aiStatusMeta.tiers.length} Active Tiers${aiStatusMeta.localAiEnabled ? ' (incl. Local AI VPS)' : ' (6-Tier Cloud Failover)'}`
+                    : '6-Tier Cloud + Optional Local AI VPS Failover'}
+                </span>
               </div>
               <h3 className="text-base font-bold text-zinc-900 dark:text-white">Auto Gateway Router (Smart Cascades)</h3>
               <p className="text-xs text-zinc-700 dark:text-zinc-300 max-w-2xl">
                 {language === 'id'
-                  ? 'Routing otomatis cerdas yang mendeteksi latensi, kuota, dan kapabilitas kueri pengguna untuk mengarahkan ke model AI terbaik secara real-time.'
-                  : 'Intelligent automatic routing evaluating latency, quota, and query capabilities to route to optimal AI models in real-time.'}
+                  ? 'Sinkron dengan FreeAiBot: OpenCode Inference -> Cloudflare Edge -> Groq LPU -> DreamPrompting -> OpenRouter -> Google Gemini (+ Local AI VPS opsional).'
+                  : 'Synced with FreeAiBot: OpenCode Inference -> Cloudflare Edge -> Groq LPU -> DreamPrompting -> OpenRouter -> Google Gemini (+ optional Local AI VPS).'}
               </p>
             </div>
 

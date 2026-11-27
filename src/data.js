@@ -9,12 +9,12 @@ export const DEVELOPER_PROFILE_I18N = {
   id: {
     name: "Rafly Firmansyah",
     handle: "@Raflyf",
-    title: "Software Developer, AI/ML & Prompt Engineer",
-    degree: "Program Sarjana (S1) Informatika",
+    title: "Software & AI Application Engineer",
+    degree: "Program Sarjana (S1) Informatika (IPK 3.93/4.00)",
     institution: "Universitas Bina Sarana Informatika (UBSI), Sukabumi",
     location: "Cianjur / Sukabumi, Indonesia",
     status: "Tersedia untuk proyek & kolaborasi AI/ML",
-    bio: "Mahasiswa Program Sarjana (S1) Informatika di Universitas Bina Sarana Informatika (UBSI) dan Pengembang Perangkat Lunak dengan keahlian mendalam pada riset kecerdasan buatan (NLP, Machine Learning, Computer Vision, dan Prompt Engineering), arsitektur jaringan komputer MikroTik, serta rekayasa sistem agen AI dan web modern yang beretika privasi.",
+    bio: "Lulusan Program Sarjana (S1) Informatika di Universitas Bina Sarana Informatika (UBSI) dengan IPK 3.93/4.00 dan Software & AI Application Engineer. Berfokus pada integrasi multi-provider LLM, riset kecerdasan buatan (NLP, Machine Learning, Computer Vision), aplikasi desktop native Rust, arsitektur jaringan MikroTik (MTCNA), serta sistem web modern yang cepat dan mengutamakan privasi.",
     github: "https://github.com/Raflyf",
     email: "raflyfirmansyah02@gmail.com",
     whatsapp: "08991333323",
@@ -24,12 +24,12 @@ export const DEVELOPER_PROFILE_I18N = {
   en: {
     name: "Rafly Firmansyah",
     handle: "@Raflyf",
-    title: "Software Developer, AI/ML & Prompt Engineer",
-    degree: "Informatics Engineering (B.Sc)",
+    title: "Software & AI Application Engineer",
+    degree: "B.Sc. in Informatics (GPA 3.93/4.00)",
     institution: "Bina Sarana Informatika University (UBSI), Sukabumi",
     location: "Cianjur / Sukabumi, Indonesia",
     status: "Available for projects & AI/ML collaborations",
-    bio: "Informatics undergraduate student at Bina Sarana Informatika University (UBSI) and Software Developer with deep expertise in artificial intelligence research (NLP, Machine Learning, Computer Vision, and Prompt Engineering), MikroTik network architecture, and modern privacy-first AI agent & web systems engineering.",
+    bio: "B.Sc. in Informatics graduate from Bina Sarana Informatika University (UBSI) with a 3.93/4.00 GPA and Software & AI Application Engineer. Focused on multi-provider LLM systems, artificial intelligence research (NLP, Machine Learning, Computer Vision), native Rust Windows applications, MikroTik networking (MTCNA), and fast privacy-first web systems.",
     github: "https://github.com/Raflyf",
     email: "raflyfirmansyah02@gmail.com",
     whatsapp: "08991333323",
@@ -78,7 +78,7 @@ export const PROJECTS_DATA_I18N = {
       techStack: ["Python", "Scikit-Learn", "XGBoost", "Flask", "Pandas", "Chart.js"],
       githubUrl: "https://github.com/Raflyf/Spam-Email",
       demoUrl: null,
-      stars: 3
+      stars: 1
     },
     {
       id: "solar-system",
@@ -107,19 +107,19 @@ export const PROJECTS_DATA_I18N = {
       category: "ai-ml",
       categoryLabel: "AI Agent & Multimodal",
       badge: "WhatsApp & Telegram Agent",
-      description: "Asisten AI multimodal cerdas 24/7 di WhatsApp dan Telegram dengan transkripsi suara Whisper, pemrosesan dokumen PDF/Word, dan rantai failover otomatis 4 provider LLM.",
-      longDescription: "FreeAiBot adalah agen kecerdasan buatan multimodal mandiri yang dirancang untuk beroperasi 24/7 pada platform pesan instan WhatsApp (via Baileys) dan Telegram Bot API dengan backend Vercel Serverless dan Supabase PostgreSQL. Dilengkapi pengelolaan memori percakapan kontekstual dengan koreksi /salah, pipeline ekspor dataset prompt-completion (JSONL/CSV) untuk fine-tuning LLM, transkripsi suara OpenAI Whisper (~500ms), serta rotasi failover multi-provider (xKiro Gateway, Groq, Google Gemini, OpenRouter).",
+      description: "Asisten AI multimodal 24/7 di WhatsApp dan Telegram dengan rantai failover 6-tier Cloud LLM + opsional Self-Hosted Local AI VPS, transkripsi Whisper STT, balasan suara TTS, dan analisis dokumen.",
+      longDescription: "FreeAiBot adalah agen kecerdasan buatan multimodal mandiri yang beroperasi 24/7 di WhatsApp (Baileys & Meta Cloud API) serta Telegram Bot API dengan backend TypeScript, Vercel Serverless, dan Supabase PostgreSQL. Dilengkapi rantai failover otomatis 6-tier Cloud (OpenCode Inference, Cloudflare Workers AI, Groq, DreamPrompting, OpenRouter, Google Gemini) plus dukungan opsional Self-Hosted Local AI VPS (Ternary Bonsai 2 9B), memori percakapan kontekstual dengan koreksi /salah, transkripsi suara Whisper STT, balasan suara Supertonic 3 / Gemini TTS, serta ekspor dataset fine-tuning JSONL/CSV.",
       keyFeatures: [
-        "Pipeline ekspor dataset prompt-completion (JSONL/CSV) untuk fine-tuning LLM",
-        "Multimodal menyeluruh: transkripsi audio Whisper, analisis dokumen PDF/Word, dan pemahaman gambar",
-        "Rantai failover otomatis 4 provider LLM (xKiro, Groq, Google Gemini, OpenRouter)",
-        "Memori percakapan berkelanjutan dengan dukungan perintah koreksi interaktif /salah",
-        "Arsitektur serverless 24/7 di Vercel terhubung ke Supabase PostgreSQL untuk telemetri logging"
+        "Rantai failover 6-tier Cloud LLM (OpenCode, Cloudflare, Groq, DreamPrompting, OpenRouter, Gemini) + Local AI VPS opsional",
+        "Multimodal lengkap: gambar Vision, dokumen PDF/Word, transkripsi Whisper STT, dan balasan suara TTS",
+        "Pipeline ekspor dataset prompt-completion (JSONL/CSV) siap pakai untuk fine-tuning LLM",
+        "Memori percakapan berkelanjutan lintas sesi dengan perintah koreksi interaktif /salah",
+        "Observabilitas kuota live per-key, cooldown adaptif, dan dashboard telemetri Supabase PostgreSQL"
       ],
       techStack: ["TypeScript", "Vercel Serverless", "Supabase PostgreSQL", "WhatsApp Baileys", "Telegram API", "Whisper AI"],
       githubUrl: "https://github.com/Raflyf/chat-bot",
       demoUrl: "https://free-chatbot-ai.vercel.app",
-      stars: 1
+      stars: 2
     },
     {
       id: "laser-pointer-ppt",
@@ -165,16 +165,16 @@ export const PROJECTS_DATA_I18N = {
       category: "web",
       categoryLabel: "Frontend & Systems",
       badge: "Live Production",
-      description: "Platform portofolio web modern dan riset interaktif. Dibangun dengan React 19, Vite, Tailwind CSS, Framer Motion (Liquid Glassmorphism), Vercel Serverless Functions, dan Supabase Telemetry & RAG Memory.",
-      longDescription: "Situs web portofolio profesional berarsitektur modern dengan integrasi AI interaktif. Menggabungkan frontend React 19 yang responsif, animasi fisik scrollytelling Framer Motion, Terminal AI interaktif berbasis Auto Router Gateway, backend serverless Node.js di Vercel, serta telemetri observabilitas dan memori percakapan real-time di Supabase PostgreSQL.",
+      description: "Platform portofolio web modern dan riset interaktif. Dibangun dengan React 19, Vite, Tailwind CSS v4 (Liquid Glassmorphism), Vercel Serverless Functions, 6-Tier AI Gateway, dan Supabase Telemetry & RAG Memory.",
+      longDescription: "Situs web portofolio profesional berarsitektur modern dengan integrasi AI interaktif dan prerender SSR statis. Menggabungkan frontend React 19 berkinerja tinggi, desain Liquid Glassmorphism 60fps, Terminal AI dengan rantai failover 6-tier Cloud + Local AI VPS, backend serverless Node.js di Vercel, serta dashboard observabilitas telemetri real-time di Supabase PostgreSQL.",
       keyFeatures: [
-        "Arsitektur modern: React 19, Vite, Tailwind CSS, dan Framer Motion",
-        "Terminal AI interaktif dengan Auto Router Gateway & RAG Memory",
-        "Backend serverless Vercel Node.js untuk pemrosesan inferensi & pencarian global",
-        "Database Supabase PostgreSQL untuk telemetri pengunjung dan riwayat percakapan",
-        "Desain Liquid Glassmorphism, Horizon Scrollytelling, dan kepatuhan WCAG 2.2 AA"
+        "Arsitektur modern: React 19, Vite, Tailwind CSS v4, dan SSR Prerender instan",
+        "Terminal AI interaktif dengan 6-Tier Cloud Failover + Local AI VPS & RAG Memory",
+        "Backend serverless Vercel Node.js untuk inferensi multi-provider & pencarian live",
+        "Database Supabase PostgreSQL untuk telemetri pengunjung dan audit observabilitas",
+        "Desain Liquid Glassmorphism 60fps, Horizon Scrollytelling, dan kepatuhan WCAG 2.2 AA"
       ],
-      techStack: ["React 19", "Vite", "Tailwind CSS", "Framer Motion", "Vercel Serverless", "Supabase PostgreSQL"],
+      techStack: ["React 19", "Vite", "Tailwind CSS", "Vercel Serverless", "Supabase PostgreSQL", "SSR Prerender"],
       githubUrl: "https://github.com/Raflyf/RaflyfPorto",
       demoUrl: "https://raflyf.vercel.app/",
       stars: 2
@@ -196,8 +196,8 @@ export const PROJECTS_DATA_I18N = {
       ],
       techStack: ["Rust", "Win32", "libmpv", "D3D11"],
       githubUrl: "https://github.com/Raflyf/WallpaperLive",
-      demoUrl: null,
-      stars: 1
+      demoUrl: "https://livelydesk.vercel.app/wallpaperlive",
+      stars: 2
     },
     {
       id: "transparent-bar",
@@ -216,7 +216,7 @@ export const PROJECTS_DATA_I18N = {
       ],
       techStack: ["Rust", "Win32", "Windows XAML", "Inno Setup"],
       githubUrl: "https://github.com/Raflyf/TransparentBar",
-      demoUrl: null,
+      demoUrl: "https://livelydesk.vercel.app/transparentbar",
       stars: 1
     },
     {
@@ -224,19 +224,39 @@ export const PROJECTS_DATA_I18N = {
       title: "LivelyDesk",
       category: "web",
       categoryLabel: "Portal Produk Web",
-      badge: "WallpaperLive & TransparentBar",
-      description: "Portal web untuk WallpaperLive dan TransparentBar dengan pratinjau produk, pilihan bahasa Indonesia/Inggris, tema terang/gelap, dan tautan unduhan dari rilis GitHub.",
-      longDescription: "LivelyDesk menyatukan informasi dua aplikasi desktop dalam situs React dan TypeScript. Pengunjung dapat menonton video demo, melihat screenshot aplikasi, membaca fitur, dan membuka unduhan yang mengikuti metadata rilis GitHub. Situs mendukung bahasa Indonesia dan Inggris, tema terang/gelap, serta smooth scrolling melalui Lenis.",
+      badge: "Desktop Suite Portal",
+      description: "Portal produk web untuk ekosistem aplikasi desktop Rust (WallpaperLive, TransparentBar, dan Ferric) dengan pratinjau interaktif, bahasa ID/EN, tema terang/gelap, dan unduhan otomatis rilis GitHub.",
+      longDescription: "LivelyDesk menyatukan informasi tiga aplikasi desktop Windows native (WallpaperLive, TransparentBar, dan Ferric) dalam situs React 19 dan TypeScript. Pengunjung dapat menonton video demo, melihat screenshot aplikasi, membaca fitur, dan membuka tautan unduhan yang mengikuti metadata rilis GitHub secara real-time.",
       keyFeatures: [
-        "Video demo dan screenshot WallpaperLive serta TransparentBar",
+        "Halaman produk, demo, dan screenshot untuk WallpaperLive, TransparentBar, dan Ferric",
         "Pergantian bahasa Indonesia dan Inggris",
         "Pilihan tema terang dan gelap",
-        "Versi dan tautan unduhan mengikuti rilis GitHub",
+        "Versi dan tautan unduhan mengikuti metadata GitHub Releases",
         "Smooth scrolling dan kontrol visibilitas video"
       ],
       techStack: ["React 19", "TypeScript", "Vite", "Tailwind CSS", "Lenis"],
       githubUrl: "https://github.com/Raflyf/LivelyDesk",
       demoUrl: "https://livelydesk.vercel.app",
+      stars: 1
+    },
+    {
+      id: "ferric",
+      title: "Ferric",
+      category: "tools",
+      categoryLabel: "Aplikasi Desktop Windows",
+      badge: "Rust Music Player",
+      description: "Pemutar musik desktop native Windows berbasis Rust dengan rendering GPU DirectX 11 (Makepad), mesin audio dual-deck pure-Rust (lossless FLAC/Opus/AAC/MP3), lirik sinkron, serta integrasi Spotify, YouTube Music, dan OpenSubsonic.",
+      longDescription: "Ferric adalah pemutar musik desktop native untuk Windows yang dibangun penuh dengan Rust tanpa Electron/WebView. Menggabungkan antarmuka GPU DirectX 11 berbasis Makepad dengan material Windows 11 Acrylic, engine audio dual-deck gapless pure-Rust, indeks pustaka SQLite lokal, tampilan lirik tersinkronisasi, serta dukungan sign-in Spotify Free & Premium, YouTube Music, dan server OpenSubsonic/Navidrome.",
+      keyFeatures: [
+        "Antarmuka GPU DirectX 11 native berbasis Rust & Makepad dengan Windows 11 Acrylic",
+        "Mesin audio dual-deck pure-Rust mendukung FLAC lossless, MP3, Opus, dan AAC",
+        "Integrasi pustaka Spotify (Free & Premium), YouTube Music, dan OpenSubsonic/Navidrome",
+        "Pencarian pustaka cepat berbasis SQLite dan tampilan lirik tersinkronisasi real-time",
+        "Integrasi kontrol media Windows SMTC dan instalasi ringan tanpa runtime browser"
+      ],
+      techStack: ["Rust", "DirectX 11", "Makepad", "SQLite", "Spotify API", "OpenSubsonic"],
+      githubUrl: "https://github.com/Raflyf/Ferric",
+      demoUrl: "https://livelydesk.vercel.app/ferric",
       stars: 1
     }
   ],
@@ -279,7 +299,7 @@ export const PROJECTS_DATA_I18N = {
       techStack: ["Python", "Scikit-Learn", "XGBoost", "Flask", "Pandas", "Chart.js"],
       githubUrl: "https://github.com/Raflyf/Spam-Email",
       demoUrl: null,
-      stars: 3
+      stars: 1
     },
     {
       id: "solar-system",
@@ -308,19 +328,19 @@ export const PROJECTS_DATA_I18N = {
       category: "ai-ml",
       categoryLabel: "AI Agent & Multimodal",
       badge: "WhatsApp & Telegram Agent",
-      description: "Intelligent 24/7 multimodal AI assistant operating on WhatsApp and Telegram featuring Whisper voice transcription, PDF/Word document processing, and a 4-tier LLM provider failover cascade.",
-      longDescription: "FreeAiBot is a self-hosted multimodal conversational AI agent engineered for 24/7 reliability across WhatsApp (via Baileys) and Telegram Bot API, powered by Vercel Serverless and Supabase PostgreSQL. Features include contextual conversational memory with interactive /salah correction commands, prompt-completion dataset export pipelines (JSONL/CSV) for LLM fine-tuning, ultra-fast Whisper voice transcription (~500ms), and resilient multi-provider failover routing (xKiro Gateway, Groq, Google Gemini, OpenRouter).",
+      description: "24/7 multimodal AI assistant on WhatsApp and Telegram featuring a 6-tier Cloud LLM failover chain plus optional Self-Hosted Local AI VPS, Whisper STT, TTS voice replies, and document analysis.",
+      longDescription: "FreeAiBot is a self-hosted multimodal AI agent built for 24/7 reliability across WhatsApp (Baileys & Meta Cloud API) and Telegram Bot API, powered by TypeScript, Vercel Serverless, and Supabase PostgreSQL. Features include a 6-tier Cloud failover chain (OpenCode Inference, Cloudflare Workers AI, Groq, DreamPrompting, OpenRouter, Google Gemini) plus optional Self-Hosted Local AI VPS (Ternary Bonsai 2 9B), persistent conversational memory with /salah corrections, Whisper STT transcription, Supertonic 3 / Gemini TTS voice notes, and JSONL/CSV fine-tuning dataset export.",
       keyFeatures: [
-        "Prompt-completion dataset export pipeline (JSONL/CSV) for LLM fine-tuning",
-        "Comprehensive multimodality: Whisper voice transcription, PDF/Word document parsing, and vision",
-        "Intelligent 4-tier LLM provider failover cascade (xKiro Gateway, Groq, Gemini, OpenRouter)",
-        "Continuous conversational memory with real-time /salah correction command support",
-        "24/7 Serverless architecture on Vercel backed by Supabase PostgreSQL for telemetry & audit logs"
+        "6-tier Cloud LLM failover (OpenCode, Cloudflare, Groq, DreamPrompting, OpenRouter, Gemini) + optional Local AI VPS",
+        "Full multimodality: vision image analysis, PDF/Word parsing, Whisper STT, and TTS voice replies",
+        "Prompt-completion dataset export pipeline (JSONL/CSV) ready for LLM fine-tuning",
+        "Persistent cross-session memory with real-time /salah interactive correction",
+        "Live per-key quota observability, adaptive cooldowns, and Supabase PostgreSQL telemetry dashboard"
       ],
       techStack: ["TypeScript", "Vercel Serverless", "Supabase PostgreSQL", "WhatsApp Baileys", "Telegram API", "Whisper AI"],
       githubUrl: "https://github.com/Raflyf/chat-bot",
       demoUrl: "https://free-chatbot-ai.vercel.app",
-      stars: 1
+      stars: 2
     },
     {
       id: "laser-pointer-ppt",
@@ -366,16 +386,16 @@ export const PROJECTS_DATA_I18N = {
       category: "web",
       categoryLabel: "Frontend & Systems",
       badge: "Live Production",
-      description: "Modern portfolio platform and interactive research lab built with React 19, Vite, Tailwind CSS, Framer Motion (Liquid Glassmorphism), Vercel Serverless, and Supabase Telemetry & RAG Memory.",
-      longDescription: "High-performance bespoke portfolio web system with embedded AI intelligence. Combines responsive React 19 components, inertia physics scrollytelling via Lenis, interactive Terminal AI with Auto Router Gateway, Node.js serverless functions, and Supabase PostgreSQL for real-time observability telemetry.",
+      description: "Modern portfolio platform and interactive research lab built with React 19, Vite, Tailwind CSS v4 (Liquid Glassmorphism), Vercel Serverless, 6-Tier AI Gateway, and Supabase Telemetry & RAG Memory.",
+      longDescription: "High-performance bespoke portfolio web system with embedded AI intelligence and static SSR prerendering. Combines responsive React 19 components, 60fps Liquid Glassmorphism UI, interactive Terminal AI backed by a 6-tier Cloud + Local AI VPS failover router, Node.js serverless endpoints, and Supabase PostgreSQL observability telemetry.",
       keyFeatures: [
-        "Cutting-edge architecture: React 19, Vite, Tailwind CSS, and Framer Motion",
-        "Interactive Terminal AI with Auto Router Gateway & Continuous RAG Memory",
-        "Vercel Node.js serverless endpoints for inference routing and global search",
-        "Supabase PostgreSQL database for visitor telemetry and forensic audit logs",
-        "Liquid Glassmorphism aesthetic, Horizon Scrollytelling, and WCAG 2.2 AA compliance"
+        "Modern architecture: React 19, Vite, Tailwind CSS v4, and instant static SSR prerendering",
+        "Interactive Terminal AI with 6-Tier Cloud Failover + Local AI VPS & Continuous RAG Memory",
+        "Vercel Node.js serverless endpoints for multi-provider inference routing and live search",
+        "Supabase PostgreSQL database for visitor telemetry and forensic audit observability",
+        "60fps Liquid Glassmorphism aesthetic, Horizon Scrollytelling, and WCAG 2.2 AA compliance"
       ],
-      techStack: ["React 19", "Vite", "Tailwind CSS", "Framer Motion", "Vercel Serverless", "Supabase PostgreSQL"],
+      techStack: ["React 19", "Vite", "Tailwind CSS", "Vercel Serverless", "Supabase PostgreSQL", "SSR Prerender"],
       githubUrl: "https://github.com/Raflyf/RaflyfPorto",
       demoUrl: "https://raflyf.vercel.app/",
       stars: 2
@@ -397,8 +417,8 @@ export const PROJECTS_DATA_I18N = {
       ],
       techStack: ["Rust", "Win32", "libmpv", "D3D11"],
       githubUrl: "https://github.com/Raflyf/WallpaperLive",
-      demoUrl: null,
-      stars: 1
+      demoUrl: "https://livelydesk.vercel.app/wallpaperlive",
+      stars: 2
     },
     {
       id: "transparent-bar",
@@ -417,7 +437,7 @@ export const PROJECTS_DATA_I18N = {
       ],
       techStack: ["Rust", "Win32", "Windows XAML", "Inno Setup"],
       githubUrl: "https://github.com/Raflyf/TransparentBar",
-      demoUrl: null,
+      demoUrl: "https://livelydesk.vercel.app/transparentbar",
       stars: 1
     },
     {
@@ -425,19 +445,39 @@ export const PROJECTS_DATA_I18N = {
       title: "LivelyDesk",
       category: "web",
       categoryLabel: "Web Product Portal",
-      badge: "WallpaperLive & TransparentBar",
-      description: "Web portal for WallpaperLive and TransparentBar with product previews, Indonesian/English language switching, light/dark themes, and downloads sourced from GitHub releases.",
-      longDescription: "LivelyDesk brings information about both desktop apps into a React and TypeScript website. Visitors can watch a demo video, view app screenshots, read features, and open downloads backed by GitHub release metadata. The site supports Indonesian and English, light/dark themes, and smooth scrolling through Lenis.",
+      badge: "Desktop Suite Portal",
+      description: "Web product portal for the native Rust desktop suite (WallpaperLive, TransparentBar, and Ferric) with interactive previews, ID/EN localization, light/dark themes, and GitHub release downloads.",
+      longDescription: "LivelyDesk brings all three native Windows desktop applications (WallpaperLive, TransparentBar, and Ferric) into one React 19 and TypeScript portal. Visitors can watch demo videos, inspect app screenshots, explore features, and access downloads backed live by GitHub release metadata.",
       keyFeatures: [
-        "Demo video and screenshots of WallpaperLive and TransparentBar",
+        "Product pages, demos, and screenshots for WallpaperLive, TransparentBar, and Ferric",
         "Indonesian and English language switching",
         "Light and dark theme options",
-        "Versions and download links follow GitHub releases",
+        "Versions and download links sourced live from GitHub Releases",
         "Smooth scrolling and video visibility controls"
       ],
       techStack: ["React 19", "TypeScript", "Vite", "Tailwind CSS", "Lenis"],
       githubUrl: "https://github.com/Raflyf/LivelyDesk",
       demoUrl: "https://livelydesk.vercel.app",
+      stars: 1
+    },
+    {
+      id: "ferric",
+      title: "Ferric",
+      category: "tools",
+      categoryLabel: "Windows Desktop App",
+      badge: "Rust Music Player",
+      description: "Native Rust Windows desktop music player powered by DirectX 11 GPU rendering (Makepad), a pure-Rust dual-deck lossless audio engine (FLAC/Opus/AAC/MP3), synced lyrics, and Spotify, YouTube Music, and OpenSubsonic integration.",
+      longDescription: "Ferric is a native Windows music player built entirely in Rust without Electron or WebView overhead. It pairs a DirectX 11 GPU-accelerated Makepad interface and Windows 11 Acrylic styling with a pure-Rust gapless dual-deck audio engine, SQLite library index, real-time synced lyrics, and integrated Spotify Free & Premium, YouTube Music, and OpenSubsonic/Navidrome streaming.",
+      keyFeatures: [
+        "Native Rust DirectX 11 GPU UI via Makepad with Windows 11 Acrylic backdrop",
+        "Pure-Rust dual-deck audio engine supporting lossless FLAC, MP3, Opus, and AAC",
+        "Unified library integration for Spotify (Free & Premium), YouTube Music, and OpenSubsonic/Navidrome",
+        "Fast SQLite library indexing with real-time synced lyrics display",
+        "Native Windows SMTC media controls with lightweight non-Electron footprint"
+      ],
+      techStack: ["Rust", "DirectX 11", "Makepad", "SQLite", "Spotify API", "OpenSubsonic"],
+      githubUrl: "https://github.com/Raflyf/Ferric",
+      demoUrl: "https://livelydesk.vercel.app/ferric",
       stars: 1
     }
   ]
@@ -818,10 +858,10 @@ export const TIMELINE_DATA_I18N = {
   id: [
     {
       type: "education",
-      period: "2022 - Sekarang",
-      title: "Mahasiswa S1 Informatika",
+      period: "2022 - 2026",
+      title: "Sarjana Komputer (S1 Informatika - IPK 3.93/4.00)",
       institution: "Universitas Bina Sarana Informatika (UBSI), Kampus Sukabumi",
-      description: "Fokus mendalami kecerdasan buatan (NLP, Machine Learning, Computer Vision), arsitektur jaringan MikroTik (MTCNA), pemrograman Python, arsitektur basis data, dan rekayasa perangkat lunak."
+      description: "Lulus dengan fokus riset kecerdasan buatan (NLP, Machine Learning, Computer Vision), arsitektur jaringan MikroTik (MTCNA), pemrograman Python & Rust, arsitektur basis data, dan rekayasa perangkat lunak."
     },
     {
       period: "Feb - Jun 2024",
@@ -851,10 +891,10 @@ export const TIMELINE_DATA_I18N = {
   en: [
     {
       type: "education",
-      period: "2022 - Present",
-      title: "Undergraduate Student in Informatics Engineering",
+      period: "2022 - 2026",
+      title: "B.Sc. in Informatics (GPA 3.93/4.00)",
       institution: "Bina Sarana Informatika University (UBSI), Sukabumi Campus",
-      description: "Deepening research in Artificial Intelligence (NLP, Machine Learning, Computer Vision), MikroTik network architecture (MTCNA), Python systems programming, database architecture, and software engineering."
+      description: "Graduated with research focus on Artificial Intelligence (NLP, Machine Learning, Computer Vision), MikroTik network architecture (MTCNA), Python & Rust systems programming, database design, and software engineering."
     },
     {
       period: "Feb - Jun 2024",

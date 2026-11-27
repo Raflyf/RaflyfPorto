@@ -53,8 +53,15 @@ const HERO_SHOWCASE_PROJECTS_I18N = {
       id: "chat-bot",
       tag: "AI Agent · WhatsApp & Telegram",
       title: "FreeAiBot (chat-bot)",
-      desc: "Asisten AI multimodal 24/7 di WhatsApp & Telegram dengan failover otomatis 4 provider LLM, transkripsi suara Whisper, dan pemrosesan dokumen.",
-      spec: "TypeScript & Vercel Serverless"
+      desc: "Asisten AI multimodal 24/7 di WhatsApp & Telegram dengan failover otomatis 6-tier Cloud LLM + Local AI VPS, Whisper STT, dan balasan suara TTS.",
+      spec: "TypeScript & 6-Tier LLM"
+    },
+    {
+      id: "ferric",
+      tag: "Rust Desktop · DirectX 11",
+      title: "Ferric",
+      desc: "Pemutar musik desktop native Windows berbasis Rust & Makepad dengan mesin audio dual-deck lossless serta integrasi Spotify, YT Music, dan OpenSubsonic.",
+      spec: "Rust & DirectX 11"
     },
     {
       id: "solar-system",
@@ -67,8 +74,8 @@ const HERO_SHOWCASE_PROJECTS_I18N = {
       id: "web-portofolio",
       tag: "Frontend & Systems",
       title: "Web Portofolio & AI Platform",
-      desc: "Arsitektur antarmuka web modern React 19, Tailwind CSS, Framer Motion, observabilitas telemetri, dan integrasi AI.",
-      spec: "React 19 & Framer Motion"
+      desc: "Arsitektur antarmuka web modern React 19, Vite, Tailwind CSS v4, SSR prerender, observabilitas telemetri, dan integrasi 6-tier AI Lab.",
+      spec: "React 19 & Tailwind v4"
     }
   ],
   en: [
@@ -104,8 +111,15 @@ const HERO_SHOWCASE_PROJECTS_I18N = {
       id: "chat-bot",
       tag: "AI Agent · WhatsApp & Telegram",
       title: "FreeAiBot (chat-bot)",
-      desc: "24/7 multimodal AI assistant on WhatsApp & Telegram with 4-provider LLM failover, Whisper transcription, and document processing.",
-      spec: "TypeScript & Vercel Serverless"
+      desc: "24/7 multimodal AI assistant on WhatsApp & Telegram with 6-tier Cloud LLM failover + optional Local AI VPS, Whisper STT, and TTS voice notes.",
+      spec: "TypeScript & 6-Tier LLM"
+    },
+    {
+      id: "ferric",
+      tag: "Rust Desktop · DirectX 11",
+      title: "Ferric",
+      desc: "Native Rust Windows music player powered by DirectX 11 Makepad UI, pure-Rust dual-deck lossless audio, and Spotify, YT Music & OpenSubsonic sync.",
+      spec: "Rust & DirectX 11"
     },
     {
       id: "solar-system",
@@ -118,8 +132,8 @@ const HERO_SHOWCASE_PROJECTS_I18N = {
       id: "web-portofolio",
       tag: "Frontend & Systems",
       title: "Web Portfolio & AI Platform",
-      desc: "Modern bespoke web architecture built with React 19, Tailwind CSS, Framer Motion, integrated AI lab, and real-time telemetry.",
-      spec: "React 19 & Framer Motion"
+      desc: "Modern bespoke web architecture built with React 19, Vite, Tailwind CSS v4, static SSR prerender, integrated 6-tier AI lab, and real-time telemetry.",
+      spec: "React 19 & Tailwind v4"
     }
   ]
 };
@@ -127,11 +141,12 @@ const HERO_SHOWCASE_PROJECTS_I18N = {
 const STACK_BADGES = [
   { name: "PyTorch", icon: Hexagon },
   { name: "Transformers", icon: Triangle },
+  { name: "Rust & DirectX 11", icon: Cpu },
   { name: "MikroTik", icon: Command },
   { name: "OpenCV", icon: Ghost },
   { name: "Supabase", icon: Gem },
   { name: "React 19", icon: Cpu },
-  { name: "Sentence-Transformers", icon: Sparkles },
+  { name: "Multi-Tier LLM", icon: Sparkles },
   { name: "Flask & WebSockets", icon: Command }
 ];
 
@@ -400,7 +415,7 @@ export default function HorizonHero() {
                     href="#projects" 
                     className="px-3.5 py-1.5 rounded-full stitch-btn-glass text-cyan-300 hover:text-white font-medium text-xs inline-flex items-center gap-1 transition-all"
                   >
-                    Detail Proyek &rarr;
+                    {language === 'id' ? 'Detail Proyek' : 'Project Details'} &rarr;
                   </a>
                 </div>
               </div>

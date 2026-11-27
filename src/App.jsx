@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useRef } from 'react';
-import { Routes, Route, useLocation } from 'react-router-dom';
+import { Routes, Route, useLocation } from './lib/router.jsx';
 import { Terminal } from 'lucide-react';
 const Home = React.lazy(() => import('./pages/Home'));
 // Dashboard is heavy (Chart.js) - code-split so the landing bundle stays light.

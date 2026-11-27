@@ -33,29 +33,28 @@ export default function ProjectsGrid() {
     ? filteredProjects.filter(p => p.id !== 'open-plagiarism-checker')
     : filteredProjects;
 
-  // Real-time Dynamic GitHub Stars State with SWR Cache
-  const [starsMap, setStarsMap] = useState(() => {
-    if (typeof window === 'undefined') return {};
+  // Real-time Dynamic GitHub Stars State with hydration-safe SWR Cache
+  const [starsMap, setStarsMap] = useState({});
+
+  useEffect(() => {
+    let isMounted = true;
+
     try {
       const cached = localStorage.getItem(GITHUB_STARS_CACHE_KEY);
       if (cached) {
         const { data } = JSON.parse(cached);
         if (data && typeof data === 'object') {
-          return data;
+          setStarsMap(data);
         }
       }
     } catch {}
-    return {};
-  });
-
-  useEffect(() => {
-    let isMounted = true;
 
     async function fetchStars() {
       // 1. Coba fetch dari endpoint internal /api/github-stars (Bebas rate-limit browser & di-cache di Vercel Edge)
       try {
         const res = await fetch('/api/github-stars');
-        if (res.ok) {
+        const ct = (res.headers.get('content-type') || '').toLowerCase();
+        if (res.ok && ct.includes('application/json')) {
           const json = await res.json();
           if (json && json.stars && typeof json.stars === 'object' && isMounted) {
             setStarsMap(json.stars);

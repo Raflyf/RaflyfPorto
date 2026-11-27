@@ -1,12 +1,12 @@
 import { createServer } from 'vite';
 import React from 'react';
 import { renderToString } from 'react-dom/server';
-import { StaticRouter } from 'react-router-dom';
 import { readFile, writeFile } from 'node:fs/promises';
 
 const server = await createServer({ server: { middlewareMode: true }, appType: 'custom' });
 try {
   const { default: App } = await server.ssrLoadModule('/src/App.jsx');
+  const { StaticRouter } = await server.ssrLoadModule('/src/lib/router.jsx');
   const { LanguageProvider } = await server.ssrLoadModule('/src/context/LanguageContext.jsx');
   const { TerminalProvider } = await server.ssrLoadModule('/src/context/TerminalContext.jsx');
   // Snapshot controls need JavaScript; disable them until React hydrates to avoid losing early input.

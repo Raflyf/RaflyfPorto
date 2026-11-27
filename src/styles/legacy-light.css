@@ -1,0 +1,280 @@
+/* ==========================================================================
+   LEGACY ARCHIVE-V1 LIGHT-MODE OVERRIDES
+   Loaded lazily only by /archive-v1 (Home.jsx & LegacyFloatingNavbar.jsx).
+   Main Stitch portfolio (/) and /dashboard stay permanently obsidian dark.
+   ========================================================================== */
+
+:root:not(.dark) .liquid-glass,
+:root:not(.dark) .liquid-glass-hover {
+  background: var(--glass-bg-light);
+  border: var(--glass-border-light);
+  box-shadow: var(--glass-shadow-light);
+}
+
+:root:not(.dark) .liquid-glass-strong {
+  background: var(--glass-bg-light-strong);
+  border: var(--glass-border-light-strong);
+  box-shadow: var(--glass-shadow-light-strong);
+}
+
+:root:not(.dark) .liquid-glass-nav {
+  background: var(--glass-bg-light-nav);
+  border-bottom: var(--glass-border-light);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+:root:not(.dark) .liquid-glass-inset {
+  background: linear-gradient(135deg, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.6) 100%);
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.06), inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+}
+
+:root:not(.dark) .liquid-glass,
+:root:not(.dark) .liquid-glass-strong,
+:root:not(.dark) .liquid-glass-nav,
+:root:not(.dark) .liquid-glass-inset {
+  color: rgb(24 24 27);
+}
+
+:root:not(.dark) .liquid-glass .text-white,
+:root:not(.dark) .liquid-glass-strong .text-white,
+:root:not(.dark) .liquid-glass-nav .text-white,
+:root:not(.dark) .liquid-glass-inset .text-white,
+:root:not(.dark) .liquid-glass .text-zinc-100,
+:root:not(.dark) .liquid-glass-strong .text-zinc-100,
+:root:not(.dark) .liquid-glass-nav .text-zinc-100,
+:root:not(.dark) .liquid-glass-inset .text-zinc-100 {
+  color: rgb(24 24 27);
+}
+
+:root:not(.dark) .liquid-glass .text-zinc-200,
+:root:not(.dark) .liquid-glass-strong .text-zinc-200,
+:root:not(.dark) .liquid-glass-nav .text-zinc-200,
+:root:not(.dark) .liquid-glass-inset .text-zinc-200,
+:root:not(.dark) .liquid-glass .text-slate-200,
+:root:not(.dark) .liquid-glass-strong .text-slate-200,
+:root:not(.dark) .liquid-glass-nav .text-slate-200,
+:root:not(.dark) .liquid-glass-inset .text-slate-200 {
+  color: rgb(39 39 42);
+}
+
+:root:not(.dark) .liquid-glass .text-zinc-300,
+:root:not(.dark) .liquid-glass-strong .text-zinc-300,
+:root:not(.dark) .liquid-glass-nav .text-zinc-300,
+:root:not(.dark) .liquid-glass-inset .text-zinc-300,
+:root:not(.dark) .liquid-glass .text-slate-300,
+:root:not(.dark) .liquid-glass-strong .text-slate-300,
+:root:not(.dark) .liquid-glass-nav .text-slate-300,
+:root:not(.dark) .liquid-glass-inset .text-slate-300 {
+  color: rgb(39 39 42);
+}
+
+:root:not(.dark) .liquid-glass .text-zinc-400,
+:root:not(.dark) .liquid-glass-strong .text-zinc-400,
+:root:not(.dark) .liquid-glass-nav .text-zinc-400,
+:root:not(.dark) .liquid-glass-inset .text-zinc-400 {
+  color: rgb(63 63 70);
+}
+
+:root:not(.dark) .liquid-glass .text-zinc-500,
+:root:not(.dark) .liquid-glass-strong .text-zinc-500,
+:root:not(.dark) .liquid-glass-nav .text-zinc-500,
+:root:not(.dark) .liquid-glass-inset .text-zinc-500 {
+  color: rgb(82 82 91);
+}
+
+:root:not(.dark) .liquid-glass .text-cyan-300,
+:root:not(.dark) .liquid-glass-strong .text-cyan-300,
+:root:not(.dark) .liquid-glass-nav .text-cyan-300,
+:root:not(.dark) .liquid-glass-inset .text-cyan-300 {
+  color: rgb(8 145 178);
+}
+
+:root:not(.dark) .liquid-glass .text-emerald-300,
+:root:not(.dark) .liquid-glass-strong .text-emerald-300,
+:root:not(.dark) .liquid-glass-nav .text-emerald-300,
+:root:not(.dark) .liquid-glass-inset .text-emerald-300 {
+  color: rgb(5 150 105);
+}
+
+:root:not(.dark) .liquid-glass .text-indigo-300,
+:root:not(.dark) .liquid-glass-strong .text-indigo-300,
+:root:not(.dark) .liquid-glass-nav .text-indigo-300,
+:root:not(.dark) .liquid-glass-inset .text-indigo-300 {
+  color: rgb(67 56 202);
+}
+
+:root:not(.dark) .liquid-glass .text-purple-300,
+:root:not(.dark) .liquid-glass-strong .text-purple-300,
+:root:not(.dark) .liquid-glass-nav .text-purple-300,
+:root:not(.dark) .liquid-glass-inset .text-purple-300 {
+  color: rgb(147 51 234);
+}
+
+:root:not(.dark) .liquid-glass .text-pink-300,
+:root:not(.dark) .liquid-glass-strong .text-pink-300,
+:root:not(.dark) .liquid-glass-nav .text-pink-300,
+:root:not(.dark) .liquid-glass-inset .text-pink-300 {
+  color: rgb(219 39 119);
+}
+
+:root:not(.dark) .liquid-glass .bg-white\/5,
+:root:not(.dark) .liquid-glass-strong .bg-white\/5,
+:root:not(.dark) .liquid-glass-nav .bg-white\/5,
+:root:not(.dark) .liquid-glass-inset .bg-white\/5 {
+  background-color: rgba(15, 23, 42, 0.06);
+}
+
+:root:not(.dark) .liquid-glass .hover\:bg-white\/10:hover,
+:root:not(.dark) .liquid-glass-strong .hover\:bg-white\/10:hover,
+:root:not(.dark) .liquid-glass-nav .hover\:bg-white\/10:hover,
+:root:not(.dark) .liquid-glass-inset .hover\:bg-white\/10:hover {
+  background-color: rgba(15, 23, 42, 0.1);
+}
+
+:root:not(.dark) body {
+  background-color: #eef2f8;
+  color: rgb(24 24 27);
+}
+
+:root:not(.dark) .bg-zinc-950 { background-color: #eef2f8; }
+:root:not(.dark) .bg-slate-950 { background-color: #f6f8fc; }
+:root:not(.dark) .bg-slate-950\/60,
+:root:not(.dark) .bg-slate-950\/70 { background-color: rgba(255, 255, 255, 0.6); }
+:root:not(.dark) .bg-slate-950\/80,
+:root:not(.dark) .bg-slate-950\/90,
+:root:not(.dark) .bg-slate-900\/95 { background-color: rgba(255, 255, 255, 0.85); }
+:root:not(.dark) .bg-slate-900 { background-color: #ffffff; }
+:root:not(.dark) .bg-slate-900\/40,
+:root:not(.dark) .bg-slate-900\/50,
+:root:not(.dark) .bg-slate-900\/60,
+:root:not(.dark) .bg-slate-900\/70,
+:root:not(.dark) .bg-slate-900\/80 { background-color: rgba(255, 255, 255, 0.72); }
+:root:not(.dark) .bg-slate-800 { background-color: #ffffff; }
+
+:root:not(.dark) .text-white,
+:root:not(.dark) .text-zinc-50,
+:root:not(.dark) .text-zinc-100,
+:root:not(.dark) .text-zinc-200,
+:root:not(.dark) .text-slate-200 { color: rgb(24 24 27); }
+
+:root:not(.dark) .text-zinc-300,
+:root:not(.dark) .text-slate-300 { color: rgb(39 39 42); }
+:root:not(.dark) .text-zinc-400 { color: rgb(63 63 70); }
+:root:not(.dark) .text-zinc-500 { color: rgb(82 82 91); }
+
+:root:not(.dark) .text-cyan-300,
+:root:not(.dark) .text-cyan-400 { color: rgb(8 145 178); }
+:root:not(.dark) .text-emerald-300,
+:root:not(.dark) .text-emerald-400 { color: rgb(5 150 105); }
+:root:not(.dark) .text-indigo-300,
+:root:not(.dark) .text-indigo-400 { color: rgb(67 56 202); }
+:root:not(.dark) .text-purple-300,
+:root:not(.dark) .text-purple-400 { color: rgb(147 51 234); }
+:root:not(.dark) .text-pink-300,
+:root:not(.dark) .text-pink-400 { color: rgb(219 39 119); }
+
+:root:not(.dark) .bg-white\/5 { background-color: rgba(15, 23, 42, 0.06); }
+:root:not(.dark) .bg-white\/10,
+:root:not(.dark) .bg-white\/15 { background-color: rgba(15, 23, 42, 0.09); }
+:root:not(.dark) .bg-white\/20 { background-color: rgba(15, 23, 42, 0.14); }
+:root:not(.dark) .hover\:bg-white\/10:hover { background-color: rgba(15, 23, 42, 0.1); }
+:root:not(.dark) .hover\:bg-white\/15:hover,
+:root:not(.dark) .hover\:bg-white\/20:hover { background-color: rgba(15, 23, 42, 0.14); }
+
+:root:not(.dark) .bg-black\/40 { background-color: rgba(15, 23, 42, 0.05); }
+:root:not(.dark) .bg-black\/50 { background-color: rgba(15, 23, 42, 0.07); }
+:root:not(.dark) .bg-black\/60 { background-color: rgba(15, 23, 42, 0.09); }
+:root:not(.dark) .bg-black\/70,
+:root:not(.dark) .bg-black\/80 { background-color: rgba(15, 23, 42, 0.12); }
+
+:root:not(.dark) .border-white\/10 { border-color: rgba(15, 23, 42, 0.12); }
+:root:not(.dark) .border-white\/15 { border-color: rgba(15, 23, 42, 0.16); }
+:root:not(.dark) .border-white\/20 { border-color: rgba(15, 23, 42, 0.2); }
+:root:not(.dark) .border-white\/5 { border-color: rgba(15, 23, 42, 0.08); }
+
+:root:not(.dark) a.bg-linear-to-b.text-white,
+:root:not(.dark) button.bg-linear-to-b.text-white,
+:root:not(.dark) a.bg-linear-to-b.text-slate-200,
+:root:not(.dark) a.bg-linear-to-b.text-slate-300,
+:root:not(.dark) button.bg-linear-to-b.text-slate-200,
+:root:not(.dark) button.bg-linear-to-b.text-slate-300,
+:root:not(.dark) a.bg-gradient-to-b.text-white,
+:root:not(.dark) button.bg-gradient-to-b.text-white,
+:root:not(.dark) a.bg-gradient-to-b.text-slate-200,
+:root:not(.dark) a.bg-gradient-to-b.text-slate-300,
+:root:not(.dark) button.bg-gradient-to-b.text-slate-200,
+:root:not(.dark) button.bg-gradient-to-b.text-slate-300 {
+  color: #ffffff;
+}
+
+:root:not(.dark) .bg-linear-to-br.text-transparent,
+:root:not(.dark) .bg-gradient-to-br.text-transparent {
+  background-image: linear-gradient(to bottom right, rgb(24 24 27), rgb(63 63 70), rgb(113 113 122));
+}
+
+:root:not(.dark) .markdown-body,
+:root:not(.dark) .markdown-body li,
+:root:not(.dark) .markdown-body em,
+:root:not(.dark) .liquid-glass-inset .markdown-body,
+:root:not(.dark) .liquid-glass .markdown-body,
+:root:not(.dark) .liquid-glass-strong .markdown-body {
+  color: rgb(39 39 42);
+}
+
+:root:not(.dark) .markdown-body h1,
+:root:not(.dark) .markdown-body h2,
+:root:not(.dark) .markdown-body h3,
+:root:not(.dark) .markdown-body h4,
+:root:not(.dark) .markdown-body th,
+:root:not(.dark) .liquid-glass-inset .markdown-body h1,
+:root:not(.dark) .liquid-glass-inset .markdown-body h2,
+:root:not(.dark) .liquid-glass-inset .markdown-body h3,
+:root:not(.dark) .liquid-glass-inset .markdown-body h4,
+:root:not(.dark) .liquid-glass-inset .markdown-body th,
+:root:not(.dark) .liquid-glass .markdown-body h1,
+:root:not(.dark) .liquid-glass .markdown-body h2,
+:root:not(.dark) .liquid-glass .markdown-body h3,
+:root:not(.dark) .liquid-glass .markdown-body h4,
+:root:not(.dark) .liquid-glass .markdown-body th,
+:root:not(.dark) .liquid-glass-strong .markdown-body h1,
+:root:not(.dark) .liquid-glass-strong .markdown-body h2,
+:root:not(.dark) .liquid-glass-strong .markdown-body h3,
+:root:not(.dark) .liquid-glass-strong .markdown-body h4,
+:root:not(.dark) .liquid-glass-strong .markdown-body th {
+  color: #09090b;
+}
+
+:root:not(.dark) .markdown-body strong,
+:root:not(.dark) .liquid-glass-inset .markdown-body strong,
+:root:not(.dark) .liquid-glass .markdown-body strong,
+:root:not(.dark) .liquid-glass-strong .markdown-body strong {
+  color: #09090b;
+}
+
+:root:not(.dark) .markdown-body a,
+:root:not(.dark) .liquid-glass-inset .markdown-body a,
+:root:not(.dark) .liquid-glass .markdown-body a,
+:root:not(.dark) .liquid-glass-strong .markdown-body a {
+  color: rgb(8 145 178);
+}
+
+:root:not(.dark) .markdown-body code,
+:root:not(.dark) .liquid-glass-inset .markdown-body code,
+:root:not(.dark) .liquid-glass .markdown-body code,
+:root:not(.dark) .liquid-glass-strong .markdown-body code {
+  color: #18181b;
+  background-color: rgba(0, 0, 0, 0.06);
+  border-color: rgba(0, 0, 0, 0.12);
+}
+
+:root:not(.dark) .markdown-body pre {
+  background: rgba(15, 23, 42, 0.07);
+  border-color: rgba(15, 23, 42, 0.12);
+}
+
+:root:not(.dark) .markdown-body blockquote {
+  border-left-color: rgba(0, 0, 0, 0.25);
+  color: #52525b;
+  background: rgba(0, 0, 0, 0.02);
+}

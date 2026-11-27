@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
+import React, { createContext, useContext, useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { telemetry } from '../lib/telemetry';
 
 export const DICTIONARY = {
@@ -38,7 +38,7 @@ export const DICTIONARY = {
       badge: 'Profil & Visi',
       title: 'Dedikasi pada Rekayasa Perangkat Lunak & Riset Terbuka',
       subtitle: 'Membangun sistem cerdas dan aplikasi web dengan kode yang bersih, terstruktur, dan mengutamakan privasi data.',
-      bioP1: 'Saya adalah seorang pengembang perangkat lunak dan mahasiswa Program Sarjana (S1) Informatika di Universitas Bina Sarana Informatika (UBSI) yang mendalami bidang Kecerdasan Buatan (NLP, Machine Learning, Computer Vision) serta Arsitektur Jaringan Komputer & Web Modern.',
+      bioP1: 'Saya adalah Software & AI Application Engineer lulusan Program Sarjana (S1) Informatika di Universitas Bina Sarana Informatika (UBSI, IPK 3.93/4.00) yang mendalami bidang Kecerdasan Buatan (Multi-Provider LLM, NLP, Machine Learning, Computer Vision), Aplikasi Desktop Rust, serta Arsitektur Jaringan Komputer & Web Modern.',
       bioP2: 'Melalui proyek riset seperti OpenPlagiarismChecker, saya mengembangkan alternatif mesin pemeriksa dokumen akademik yang menggabungkan pencocokan eksak N-Gram Shingling dan embedding semantik Sentence Transformers tanpa kompromi privasi data. Di bidang klasifikasi, saya merancang evaluasi model Complement Naive Bayes vs XGBoost serta metode Domain Adaptation untuk mengatasi Concept Drift pada email spam modern.',
       pillarAiTitle: 'AI & NLP Research',
       pillarAiDesc: 'Pengolahan bahasa alami, deteksi parafrasa semantik, embedding transformer, dan komparasi algoritma ML.',
@@ -293,7 +293,7 @@ export const DICTIONARY = {
       badge: 'Profile & Vision',
       title: 'Dedication to Software Engineering & Open Research',
       subtitle: 'Building intelligent systems and web applications with clean, structured architecture and privacy-first engineering.',
-      bioP1: 'I am a software developer and undergraduate student of Informatics Engineering (B.Sc) at Bina Sarana Informatika University (UBSI), specializing in Artificial Intelligence (NLP, Machine Learning, Computer Vision) as well as Computer Network Architecture & Modern Web Systems.',
+      bioP1: 'I am a Software & AI Application Engineer and B.Sc. in Informatics graduate from Bina Sarana Informatika University (UBSI, GPA 3.93/4.00), specializing in Artificial Intelligence (Multi-Provider LLM, NLP, Machine Learning, Computer Vision), Native Rust Desktop Apps, and Modern Web Systems.',
       bioP2: 'Through research initiatives such as OpenPlagiarismChecker, I engineer privacy-preserving academic document similarity engines combining exact 5-word N-Gram Shingling with semantic Sentence Transformers embeddings. In machine learning classification, I designed comparative evaluations between Complement Naive Bayes and XGBoost alongside Domain Adaptation techniques to resolve Concept Drift in contemporary email datasets.',
       pillarAiTitle: 'AI & NLP Research',
       pillarAiDesc: 'Natural language processing, semantic paraphrase detection, transformer embeddings, and ML algorithm benchmarks.',
@@ -539,18 +539,21 @@ export function LanguageProvider({ children }) {
     } catch {}
   }, [language]);
 
-  const setLanguage = (lang) => {
+  const setLanguage = useCallback((lang) => {
     if (lang !== 'id' && lang !== 'en') return;
     setLanguageState(lang);
     telemetry.logEvent('language_toggle', lang, `Ganti Bahasa ke ${lang.toUpperCase()}`);
-  };
+  }, []);
 
-  const toggleLanguage = () => {
-    const nextLang = language === 'id' ? 'en' : 'id';
-    setLanguage(nextLang);
-  };
+  const toggleLanguage = useCallback(() => {
+    setLanguageState((prev) => {
+      const nextLang = prev === 'id' ? 'en' : 'id';
+      telemetry.logEvent('language_toggle', nextLang, `Ganti Bahasa ke ${nextLang.toUpperCase()}`);
+      return nextLang;
+    });
+  }, []);
 
-  const t = (path, params = {}) => {
+  const t = useCallback((path, params = {}) => {
     const keys = path.split('.');
     let cur = DICTIONARY[language] || DICTIONARY.id;
     for (const key of keys) {
@@ -575,10 +578,15 @@ export function LanguageProvider({ children }) {
       return cur.replace(/\{(\w+)\}/g, (_, k) => (params[k] !== undefined ? params[k] : `{${k}}`));
     }
     return cur;
-  };
+  }, [language]);
+
+  const contextValue = useMemo(
+    () => ({ language, setLanguage, toggleLanguage, t }),
+    [language, setLanguage, toggleLanguage, t]
+  );
 
   return (
-    <LanguageContext.Provider value={{ language, setLanguage, toggleLanguage, t }}>
+    <LanguageContext.Provider value={contextValue}>
       {children}
     </LanguageContext.Provider>
   );

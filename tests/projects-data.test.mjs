@@ -6,21 +6,22 @@ const existingIds = [
   'open-plagiarism-checker', 'spam-email-classifier', 'solar-system',
   'chat-bot', 'laser-pointer-ppt', 'fotokita-blur', 'web-portofolio',
 ];
-const additions = [
-  { id: 'wallpaper-live', title: 'WallpaperLive', category: 'tools', demoUrl: null },
-  { id: 'transparent-bar', title: 'TransparentBar', category: 'tools', demoUrl: null },
-  { id: 'livelydesk', title: 'LivelyDesk', category: 'web', demoUrl: 'https://livelydesk.vercel.app' },
+const desktopSuite = [
+  { id: 'wallpaper-live', title: 'WallpaperLive', category: 'tools', demoUrl: 'https://livelydesk.vercel.app/wallpaperlive', stars: 2 },
+  { id: 'transparent-bar', title: 'TransparentBar', category: 'tools', demoUrl: 'https://livelydesk.vercel.app/transparentbar', stars: 1 },
+  { id: 'livelydesk', title: 'LivelyDesk', category: 'web', demoUrl: 'https://livelydesk.vercel.app', stars: 1 },
+  { id: 'ferric', title: 'Ferric', category: 'tools', demoUrl: 'https://livelydesk.vercel.app/ferric', stars: 1 },
 ];
 const fields = [
   'id', 'title', 'category', 'categoryLabel', 'badge', 'description', 'longDescription',
   'keyFeatures', 'techStack', 'githubUrl', 'demoUrl', 'stars',
 ].sort();
 
-test('both languages retain existing projects and append the three approved public projects', () => {
-  const expectedIds = [...existingIds, ...additions.map(project => project.id)];
+test('both languages retain existing projects and include the synced public Rust/LivelyDesk suite', () => {
+  const expectedIds = [...existingIds, ...desktopSuite.map(project => project.id)];
   for (const lang of ['id', 'en']) {
     const projects = getProjectsData(lang);
-    assert.equal(projects.length, 10, lang);
+    assert.equal(projects.length, 11, lang);
     assert.deepEqual(projects.map(project => project.id), expectedIds, lang);
     assert.equal(new Set(projects.map(project => project.id)).size, projects.length, lang);
     assert.equal(new Set(projects.map(project => project.githubUrl.toLowerCase())).size, projects.length, lang);
@@ -56,16 +57,15 @@ test('both languages retain existing projects and append the three approved publ
   assert.strictEqual(getProjectsData('unknown'), PROJECTS_DATA_I18N.id);
 });
 
-test('new project links, categories and star defaults match the public snapshot without fake native demos', () => {
+test('desktop suite links, categories, and star defaults match verified public GitHub snapshot', () => {
   for (const lang of ['id', 'en']) {
-    for (const expected of additions) {
+    for (const expected of desktopSuite) {
       const project = getProjectsData(lang).find(value => value.id === expected.id);
       assert.ok(project, `${lang}/${expected.id}`);
-      for (const field of ['title', 'category', 'demoUrl']) {
+      for (const field of ['title', 'category', 'demoUrl', 'stars']) {
         assert.equal(project[field], expected[field], `${lang}/${expected.id}/${field}`);
       }
       assert.equal(project.githubUrl, `https://github.com/Raflyf/${expected.title}`);
-      assert.equal(project.stars, 1, 'Public GitHub snapshot: 2026-11-09');
       assert.deepEqual(project.techStack, PROJECTS_DATA_I18N.id.find(value => value.id === expected.id).techStack);
     }
     const portfolio = getProjectsData(lang).find(value => value.id === 'web-portofolio');

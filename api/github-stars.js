@@ -6,14 +6,17 @@
 
 const FALLBACK_GROUND_TRUTH = {
   'openplagiarismchecker': 4,
-  'spam-email': 3,
+  'spam-email': 1,
+  'chat-bot': 2,
+  'solar_system': 1,
   'laser_pointer_ppt': 2,
   'fotokitablur': 2,
   'raflyfporto': 2,
   'web-portofolio': 2,
-  'wallpaperlive': 1,
+  'wallpaperlive': 2,
   'transparentbar': 1,
   'livelydesk': 1,
+  'ferric': 1,
   'project-landing-page-hari-senin': 0,
   'raflyf': 0
 };

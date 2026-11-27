@@ -1,5 +1,6 @@
 import { applyCors, databaseRequest, enforceRateLimit, httpError } from './_security.js';
 import { requireAdmin } from './_admin-auth.js';
+import { providerStatus } from './_providers.js';
 
 export default async function handler(req, res) {
   if (!applyCors(req, res)) return;
@@ -37,7 +38,8 @@ export default async function handler(req, res) {
     if (incremental && memories.length === 1000) boundaries.push(memories.at(-1).created_at);
     const serverMax = boundaries.sort()[0];
     // gte replays the boundary timestamp; client merges by id so ties are not lost.
-    return res.status(200).json({ success: true, incremental, events, memories, server_max: serverMax });
+    const aiStatus = typeof providerStatus === 'function' ? providerStatus() : null;
+    return res.status(200).json({ success: true, incremental, events, memories, server_max: serverMax, ai_status: aiStatus });
   } catch (error) {
     return res.status(error.statusCode || 502).json({ success: false, message: 'Gagal mengambil data dashboard.' });
   }

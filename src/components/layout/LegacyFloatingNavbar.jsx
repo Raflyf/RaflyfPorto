@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useRef } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import '../../styles/legacy-light.css';
+import { Link, useLocation } from '../../lib/router.jsx';
 import { Shield, Menu, X, Sun, Moon, Globe } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext.jsx';
 import { telemetry } from '../../lib/telemetry';
