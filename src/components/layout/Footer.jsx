@@ -43,7 +43,7 @@ export default function Footer() {
                   Rafly Firmansyah
                 </p>
                 <p className="text-[11px] text-zinc-400 font-mono flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_6px_#34d399]" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse will-change-opacity shadow-[0_0_6px_#34d399]" />
                   {t('footer.available')}
                 </p>
               </div>

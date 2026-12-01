@@ -11,8 +11,8 @@ function start() {
   let hasInteracted = false;
 
   const updateBounds = () => {
-    if (!winH) winH = window.innerHeight || 1;
-    if (!bodyH) bodyH = document.documentElement.scrollHeight;
+    winH = window.innerHeight || 1;
+    bodyH = document.documentElement.scrollHeight;
     maxScroll = Math.max(1, bodyH - winH);
   };
 
@@ -20,6 +20,7 @@ function start() {
     rafId = 0;
     if (!hasInteracted) return;
     const progress = Math.min(1, Math.max(0, scrollY / maxScroll));
+    if (lastState.scrollY === scrollY && lastState.progress === progress) return;
     lastState = { scrollY, progress };
     for (const fn of subscribers) fn(lastState);
   };
@@ -35,27 +36,17 @@ function start() {
     schedule();
   };
 
+  let resizeRaf = 0;
   const onResize = () => {
     hasInteracted = true;
-    winH = window.innerHeight || 1;
-    bodyH = document.documentElement.scrollHeight;
-    maxScroll = Math.max(1, bodyH - winH);
-    schedule();
+    if (resizeRaf) return;
+    resizeRaf = requestAnimationFrame(() => {
+      resizeRaf = 0;
+      updateBounds();
+      schedule();
+    });
   };
 
-  const ro = typeof ResizeObserver !== 'undefined'
-    ? new ResizeObserver((entries) => {
-        const h = entries[0]?.contentRect?.height;
-        if (typeof h === 'number') {
-          bodyH = h;
-          if (winH) {
-            maxScroll = Math.max(1, bodyH - winH);
-          }
-          if (hasInteracted) schedule();
-        }
-      })
-    : null;
-  if (ro && document.body) ro.observe(document.body);
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onResize, { passive: true });
 
@@ -85,7 +76,7 @@ function start() {
     }
     if (restoreTimer) clearTimeout(restoreTimer);
     if (rafId) cancelAnimationFrame(rafId);
-    ro?.disconnect();
+    if (resizeRaf) cancelAnimationFrame(resizeRaf);
     window.removeEventListener('scroll', onScroll);
     window.removeEventListener('resize', onResize);
   };

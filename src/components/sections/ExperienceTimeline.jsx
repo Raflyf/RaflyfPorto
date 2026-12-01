@@ -10,6 +10,9 @@ function TimelineProgressBeam({ containerRef }) {
   const boundsRef = useRef({ top: 0, height: 1, winH: 0 });
 
   useEffect(() => {
+    let lastProgress = -1;
+    let resizeRaf = 0;
+
     const measureBounds = () => {
       const el = containerRef.current;
       if (!el) return;
@@ -25,7 +28,9 @@ function TimelineProgressBeam({ containerRef }) {
       if (!beamRef.current) return;
       const { top, height, winH } = boundsRef.current;
       const progress = Math.min(1, Math.max(0, (scrollY + winH * 0.5 - top) / height));
-      beamRef.current.style.transform = `scaleY(${progress})`;
+      if (Math.abs(progress - lastProgress) < 0.0005) return;
+      lastProgress = progress;
+      beamRef.current.style.transform = `scale3d(1, ${progress}, 1)`;
     };
 
     const rafId = requestAnimationFrame(() => {
@@ -33,18 +38,22 @@ function TimelineProgressBeam({ containerRef }) {
       updateBeam(window.scrollY || 0);
     });
 
-    const ro = typeof ResizeObserver !== 'undefined'
-      ? new ResizeObserver(() => {
-          measureBounds();
-          updateBeam(window.scrollY || 0);
-        })
-      : null;
-    if (ro && document.body) ro.observe(document.body);
+    const onResize = () => {
+      if (resizeRaf) return;
+      resizeRaf = requestAnimationFrame(() => {
+        resizeRaf = 0;
+        measureBounds();
+        lastProgress = -1;
+        updateBeam(window.scrollY || 0);
+      });
+    };
 
+    window.addEventListener('resize', onResize, { passive: true });
     const unsub = subscribeScrollProgress(({ scrollY }) => updateBeam(scrollY));
     return () => {
       cancelAnimationFrame(rafId);
-      ro?.disconnect();
+      if (resizeRaf) cancelAnimationFrame(resizeRaf);
+      window.removeEventListener('resize', onResize);
       unsub();
     };
   }, [containerRef]);
@@ -52,8 +61,8 @@ function TimelineProgressBeam({ containerRef }) {
   return (
     <div
       ref={beamRef}
-      style={{ transform: 'scaleY(0)' }}
-      className="absolute left-8 sm:left-1/2 top-0 bottom-0 w-0.5 bg-linear-to-b from-cyan-400 via-indigo-500 to-emerald-400 origin-top transform sm:-translate-x-1/2 shadow-[0_0_12px_rgba(34,211,238,0.8)] z-0"
+      style={{ transform: 'scale3d(1, 0, 1)' }}
+      className="absolute left-8 sm:left-1/2 top-0 bottom-0 w-0.5 bg-linear-to-b from-cyan-400 via-indigo-500 to-emerald-400 origin-top will-change-transform sm:-translate-x-1/2 shadow-[0_0_10px_rgba(34,211,238,0.75)] z-0"
     />
   );
 }
@@ -86,7 +95,7 @@ export default function ExperienceTimeline() {
   return (
     <section id="timeline" ref={containerRef} className="relative px-4 sm:px-6 w-full max-w-4xl mx-auto pt-24 pb-24">
       <Reveal className="text-center space-y-4 mb-16">
-        <div className="inline-flex items-center gap-2 rounded-full stitch-btn-glass px-3.5 py-1.5">
+        <div className="inline-flex items-center gap-2 rounded-full stitch-badge-crystal px-3.5 py-1.5">
           <span className="text-xs font-semibold uppercase tracking-wider text-zinc-300">{t('timeline.badge')}</span>
         </div>
         <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white">
@@ -115,7 +124,7 @@ export default function ExperienceTimeline() {
                 className={`relative flex flex-col sm:flex-row items-start sm:items-center ${isLeft ? 'sm:justify-start' : 'sm:justify-end'} group`}
               >
                 {/* Timeline Dot */}
-                <div className="absolute left-0 sm:left-1/2 w-8 h-8 rounded-full border border-white/20 liquid-glass-inset liquid-glass-pill flex items-center justify-center transform -translate-x-1/2 sm:-translate-x-1/2 z-10 shadow-[0_0_15px_rgba(0,0,0,0.8)] group-hover:scale-125 transition-all duration-300">
+                <div className="absolute left-0 sm:left-1/2 w-8 h-8 rounded-full stitch-timeline-orb flex items-center justify-center transform -translate-x-1/2 sm:-translate-x-1/2 z-10 group-hover:scale-125 transition-transform duration-300">
                   <div className={`w-3 h-3 rounded-full ${isEducation ? 'bg-indigo-400 shadow-[0_0_10px_rgba(129,140,248,1)]' : 'bg-cyan-400 shadow-[0_0_10px_rgba(34,211,238,1)]'}`} />
                 </div>
 

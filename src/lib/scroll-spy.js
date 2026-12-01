@@ -55,7 +55,6 @@ function start() {
   const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(onResize) : null;
   observer?.observe(document.body);
   // Section sizes can change while the total document height stays the same.
-  // ponytail: sections mount synchronously; rebind observers if sections become lazy-mounted.
   for (const id of SECTION_IDS) {
     const el = document.getElementById(id);
     if (el) observer?.observe(el);

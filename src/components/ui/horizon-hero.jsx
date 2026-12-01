@@ -189,7 +189,7 @@ const LiveWibClock = React.memo(function LiveWibClock({ language, active }) {
   }, [language, active]);
 
   return (
-    <div className="inline-flex items-center gap-2 rounded-full stitch-btn-glass px-3.5 py-1.5 transition-all">
+    <div className="inline-flex items-center gap-2 rounded-full stitch-badge-crystal px-3.5 py-1.5">
       <Clock className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
       <span className="text-[11px] sm:text-xs font-mono font-semibold text-cyan-300 tabular-nums inline-block min-w-[22ch]">
         {clockTime}
@@ -225,8 +225,11 @@ export default function HorizonHero() {
 
   // Drive subtle hero parallax on composite transform only without framer-motion bundle weight.
   useEffect(() => {
+    let lastProgress = -1;
     return subscribeScrollProgress(({ scrollY }) => {
       const progress = Math.min(1, Math.max(0, scrollY / 800));
+      if (Math.abs(progress - lastProgress) < 0.0005) return;
+      lastProgress = progress;
       if (heroTextRef.current) {
         heroTextRef.current.style.transform = `translate3d(0, ${(progress * 56).toFixed(2)}px, 0)`;
       }
@@ -273,10 +276,10 @@ export default function HorizonHero() {
           >
             <Reveal className="flex flex-col justify-center space-y-8">
               <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
-                <div className="inline-flex items-center gap-2 rounded-full stitch-btn-glass px-3.5 py-1.5 transition-all">
+                <div className="inline-flex items-center gap-2 rounded-full stitch-badge-crystal px-3.5 py-1.5">
                   <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-zinc-200 flex items-center gap-2">
                     {t('hero.badge')}
-                    <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse shadow-[0_0_8px_#22d3ee]" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse will-change-opacity shadow-[0_0_8px_#22d3ee]" />
                   </span>
                 </div>
                 <LiveWibClock language={language} active={isHeroInView} />
@@ -326,22 +329,22 @@ export default function HorizonHero() {
             onBlur={() => setIsPaused(false)}
           >
             {/* Dynamic Project Showcase Canvas */}
-            <Reveal delay={0.08} className="relative overflow-hidden liquid-glass-strong liquid-glass-hover p-6 sm:p-7 rounded-3xl">
+            <Reveal delay={0.08} className="relative overflow-hidden liquid-glass-strong stitch-hero-lens-card liquid-glass-hover p-6 sm:p-7 rounded-3xl">
               {/* Showcase Window Header */}
-              <div className="flex items-center justify-between pb-5 border-b border-white/10 mb-5 relative z-10">
-                <div className="flex items-center gap-3">
-                  <div className="flex gap-1.5">
+              <div className="flex items-center justify-between gap-2 pb-5 border-b border-white/10 mb-5 relative z-10">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <div className="flex gap-1.5 shrink-0">
                     <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80 inline-block shadow-[0_0_6px_rgba(244,63,94,0.6)]" />
                     <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80 inline-block shadow-[0_0_6px_rgba(245,158,11,0.6)]" />
                     <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80 inline-block shadow-[0_0_6px_rgba(16,185,129,0.6)]" />
                   </div>
-                  <div className="text-[11px] font-mono font-semibold text-emerald-400 tracking-tight truncate max-w-50 sm:max-w-62.5">
+                  <div className="text-[11px] font-mono font-semibold text-emerald-400 tracking-tight truncate">
                     rafly@node-ubsi-s1: ~/research-deck
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full stitch-btn-glass text-zinc-300 font-medium">
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full stitch-btn-glass text-zinc-300 font-medium whitespace-nowrap">
                     0{currentSlide + 1} / 0{showcaseProjects.length}
                   </span>
                   <div className="flex gap-1.5">
@@ -436,9 +439,9 @@ export default function HorizonHero() {
                   {[...STACK_BADGES, ...STACK_BADGES].map((tech, i) => (
                     <div 
                       key={i}
-                      className="flex items-center gap-2 opacity-70 transition-all hover:opacity-100 hover:scale-105 cursor-default"
+                      className="flex items-center gap-2 opacity-80 transition-[opacity,transform] duration-200 hover:opacity-100 hover:scale-105 cursor-default"
                     >
-                      <tech.icon className="h-4 w-4 text-cyan-400 drop-shadow-[0_0_6px_rgba(34,211,238,0.5)]" />
+                      <tech.icon className="h-4 w-4 text-cyan-300" />
                       <span className="text-xs font-semibold text-zinc-200 tracking-tight">
                         {tech.name}
                       </span>

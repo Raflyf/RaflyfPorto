@@ -3,6 +3,7 @@ import './stitch.css';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import { telemetry } from '../lib/telemetry.js';
 import StitchCausticsBackdrop from './components/StitchCausticsBackdrop.jsx';
+import FerricOpticalFilters from './components/FerricOpticalFilters.jsx';
 import StitchNav from './components/StitchNav.jsx';
 import ScrollStoryline from '../components/ui/scroll-storyline.jsx';
 import HorizonHero from '../components/ui/horizon-hero.jsx';
@@ -26,8 +27,9 @@ export default function StitchPortfolio({ terminalComponent = null } = {}) {
 
   return (
     <div className="stitch-liquid-theme min-h-screen bg-[#06080d] text-slate-100 selection:bg-cyan-500/20 font-sans relative overflow-x-clip">
-      {/* 1. Liquid Caustics & Organic Mesh Backdrop (Google Stitch) */}
+      {/* 1. Liquid Caustics & Organic Mesh Backdrop + Procedural Ferric Optical Lenses */}
       <StitchCausticsBackdrop />
+      <FerricOpticalFilters />
 
       {/* 2. Floating Refractive Navigation Pill */}
       <StitchNav />
@@ -52,7 +54,7 @@ export default function StitchPortfolio({ terminalComponent = null } = {}) {
         {/* Terminal & Interactive AI Lab */}
         <section className="relative px-4 sm:px-6 w-full max-w-7xl mx-auto pt-12 pb-24 section-contain" id="lab">
           <Reveal className="text-center space-y-4 mb-12">
-            <div className="inline-flex items-center gap-2 liquid-glass-inset liquid-glass-pill px-3.5 py-1.5">
+            <div className="inline-flex items-center gap-2 stitch-badge-crystal px-3.5 py-1.5">
               <span className="text-xs font-semibold uppercase tracking-wider text-cyan-300 font-mono">{t('lab.badge')}</span>
             </div>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white">

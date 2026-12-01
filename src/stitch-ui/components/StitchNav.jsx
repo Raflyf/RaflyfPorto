@@ -127,7 +127,7 @@ export default function StitchNav() {
             </span>
           </a>
           <div className="hidden md:flex items-center gap-2 pl-3 border-l border-white/15 text-[11px] font-mono text-slate-300">
-            <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(111,246,255,0.85)] animate-pulse" />
+            <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(111,246,255,0.85)] animate-pulse will-change-opacity" />
             <span>{language === 'id' ? 'Tersedia untuk Riset & Rekayasa' : 'Available for Research & Eng'}</span>
           </div>
         </div>

@@ -2390,11 +2390,14 @@ export default function Dashboard({ isStitch = true } = {}) {
         }}
         style={{
           opacity: showDashboardBackToTop ? 1 : 0,
-          transform: showDashboardBackToTop ? 'translateY(0) scale(1)' : 'translateY(16px) scale(0.65)',
+          visibility: showDashboardBackToTop ? 'visible' : 'hidden',
+          transform: showDashboardBackToTop ? 'translate3d(0, 0, 0) scale(1)' : 'translate3d(0, 14px, 0) scale(0.72)',
           pointerEvents: showDashboardBackToTop ? 'auto' : 'none',
-          transition: 'opacity 400ms cubic-bezier(0.16, 1, 0.3, 1), transform 400ms cubic-bezier(0.16, 1, 0.3, 1)'
+          transition: showDashboardBackToTop
+            ? 'opacity 320ms cubic-bezier(0.22, 1, 0.36, 1), transform 360ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s'
+            : 'opacity 220ms ease, transform 260ms ease, visibility 0s linear 260ms'
         }}
-        className="fixed bottom-6 sm:bottom-8 right-5 sm:right-8 z-50 w-11 h-11 sm:w-12 sm:h-12 rounded-full stitch-floating-fab-backtotop flex items-center justify-center cursor-pointer select-none will-change-[transform,opacity] text-slate-200 hover:text-white"
+        className={`fixed bottom-6 sm:bottom-8 right-5 sm:right-8 z-50 w-11 h-11 sm:w-12 sm:h-12 rounded-full stitch-floating-fab-backtotop flex items-center justify-center cursor-pointer select-none text-slate-200 hover:text-white ${showDashboardBackToTop ? '' : 'fab-hidden'}`}
         aria-label={t('dashboard.backToTop')}
         title={t('dashboard.backToTop')}
       >

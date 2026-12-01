@@ -1,16 +1,42 @@
 import React, { useEffect, useRef } from 'react';
 
 /**
- * Shared IntersectionObserver Pool with Threshold Hysteresis (Zero React Re-Renders, 60fps Compositor-Only)
- * - Satu observer (`rootMargin: '0px'`, `threshold: [0, 0.05, 0.14]`) dipakai bersama seluruh halaman.
- * - Mengaktifkan `.revealed` saat >= 14% tinggi kartu sudah masuk ke dalam viewport
- *   (atau untuk section tinggi, segera saat melewati >= 5% / > 70px ke dalam layar), sehingga
- *   gerakan meluncur 46px dari bawah ke atas (scroll down) maupun dari atas ke bawah (scroll up)
- *   terlihat jelas di area pandang mata dan tidak pernah gagal memicu elemen di ujung paling bawah halaman.
- * - Mereset `.revealed` dan menyetel arah `.reveal-from-top` HANYA saat kartu 100% keluar dari
- *   viewport (`!entry.isIntersecting`) dengan `transition: none` (biaya GPU 0ms).
+ * Shared IntersectionObserver Pool with rAF-Batched Writes (Zero React Re-Renders, 60/120fps Compositor-Only)
+ * - Satu observer (`threshold: [0, 0.12]`) dipakai bersama seluruh halaman.
+ * - Status footer di-cache di WeakMap agar tidak memanggil `el.closest('footer')` setiap scroll tick.
+ * - Mutasi class digabung dalam satu `requestAnimationFrame` dan melewati node yang state-nya belum berubah.
  */
 let sharedObserver = null;
+const footerCache = typeof WeakMap !== 'undefined' ? new WeakMap() : null;
+const pendingWrites = new Map();
+let flushRaf = 0;
+
+function flushWrites() {
+  flushRaf = 0;
+  pendingWrites.forEach(({ reveal, fromTop }, el) => {
+    if (reveal) {
+      if (!el.classList.contains('revealed')) {
+        el.classList.add('revealed');
+      }
+    } else {
+      if (el.classList.contains('revealed')) {
+        el.classList.remove('revealed');
+      }
+      const hasTop = el.classList.contains('reveal-from-top');
+      if (hasTop !== fromTop) {
+        el.classList.toggle('reveal-from-top', fromTop);
+      }
+    }
+  });
+  pendingWrites.clear();
+}
+
+function getIsFooterItem(el) {
+  if (footerCache && footerCache.has(el)) return footerCache.get(el);
+  const val = Boolean(el.closest && el.closest('footer'));
+  if (footerCache) footerCache.set(el, val);
+  return val;
+}
 
 function getSharedObserver() {
   if (sharedObserver) {
@@ -19,40 +45,35 @@ function getSharedObserver() {
 
   sharedObserver = new IntersectionObserver(
     (entries) => {
-      const actions = [];
+      let dirty = false;
       for (let i = 0; i < entries.length; i++) {
         const entry = entries[i];
         const el = entry.target;
 
         if (!entry.isIntersecting || entry.intersectionRatio <= 0) {
-          actions.push({ el, reveal: false, fromTop: entry.boundingClientRect.top < 0 });
+          pendingWrites.set(el, { reveal: false, fromTop: entry.boundingClientRect.top < 0 });
+          dirty = true;
         } else {
           const vh = entry.rootBounds ? entry.rootBounds.height : 800;
           const visiblePx = entry.intersectionRect ? entry.intersectionRect.height : 0;
-          const isFooterItem = el.closest && Boolean(el.closest('footer'));
           if (
-            isFooterItem ||
-            entry.intersectionRatio >= 0.14 ||
+            getIsFooterItem(el) ||
+            entry.intersectionRatio >= 0.12 ||
             visiblePx >= 64 ||
             entry.boundingClientRect.height > vh * 0.5
           ) {
-            actions.push({ el, reveal: true });
+            pendingWrites.set(el, { reveal: true, fromTop: false });
+            dirty = true;
           }
         }
       }
 
-      for (let i = 0; i < actions.length; i++) {
-        const { el, reveal, fromTop } = actions[i];
-        if (reveal) {
-          el.classList.add('revealed');
-        } else {
-          el.classList.remove('revealed');
-          el.classList.toggle('reveal-from-top', fromTop);
-        }
+      if (dirty && !flushRaf) {
+        flushRaf = requestAnimationFrame(flushWrites);
       }
     },
     {
-      threshold: [0, 0.05, 0.14],
+      threshold: [0, 0.12],
       rootMargin: '0px',
     }
   );
@@ -86,6 +107,7 @@ export default function Reveal({
     const io = getSharedObserver();
     io.observe(el);
     return () => {
+      pendingWrites.delete(el);
       io.unobserve(el);
     };
   }, [amount]);

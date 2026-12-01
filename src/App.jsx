@@ -17,9 +17,12 @@ function GlobalScrollProgressBar() {
   const barRef = useRef(null);
 
   useEffect(() => {
+    let lastProgress = -1;
     return subscribeScrollProgress(({ progress }) => {
+      if (Math.abs(progress - lastProgress) < 0.0005) return;
+      lastProgress = progress;
       if (barRef.current) {
-        barRef.current.style.transform = `scaleX(${progress})`;
+        barRef.current.style.transform = `scale3d(${progress}, 1, 1)`;
       }
     });
   }, []);
@@ -27,8 +30,8 @@ function GlobalScrollProgressBar() {
   return (
     <div
       ref={barRef}
-      style={{ transform: 'scaleX(0)' }}
-      className="fixed top-0 left-0 right-0 h-[3.5px] bg-linear-to-r from-cyan-400 via-indigo-500 to-emerald-400 z-100 origin-left shadow-[0_1px_14px_rgba(34,211,238,1),0_0_24px_rgba(99,102,241,0.7)] pointer-events-none"
+      style={{ transform: 'scale3d(0, 1, 1)' }}
+      className="fixed top-0 left-0 right-0 h-[3px] bg-linear-to-r from-cyan-400 via-indigo-400 to-emerald-400 z-100 origin-left will-change-transform shadow-[0_0_8px_rgba(56,189,248,0.65)] pointer-events-none"
     />
   );
 }
@@ -45,16 +48,21 @@ function BackToTopButton({ t }) {
 
   return (
     <button 
-      onClick={() => smoothScrollTo(0, { duration: 1.2 })}
+      onClick={() => smoothScrollTo(0, { duration: 0.95 })}
       style={{
         opacity: showBackToTop ? 1 : 0,
-        transform: showBackToTop ? 'translateY(0) scale(1)' : 'translateY(16px) scale(0.65)',
+        visibility: showBackToTop ? 'visible' : 'hidden',
+        transform: showBackToTop ? 'translate3d(0, 0, 0) scale(1)' : 'translate3d(0, 14px, 0) scale(0.72)',
         pointerEvents: showBackToTop ? 'auto' : 'none',
-        transition: 'opacity 450ms cubic-bezier(0.16, 1, 0.3, 1), transform 450ms cubic-bezier(0.16, 1, 0.3, 1)'
+        transition: showBackToTop
+          ? 'opacity 320ms cubic-bezier(0.22, 1, 0.36, 1), transform 360ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s'
+          : 'opacity 220ms ease, transform 260ms ease, visibility 0s linear 260ms'
       }}
-      className="w-12 h-12 rounded-full stitch-floating-fab-backtotop flex items-center justify-center cursor-pointer select-none will-change-[transform,opacity] text-slate-200 hover:text-white"
+      className={`w-12 h-12 rounded-full stitch-floating-fab-backtotop flex items-center justify-center cursor-pointer select-none text-slate-200 hover:text-white ${showBackToTop ? '' : 'fab-hidden'}`}
       aria-label={t('nav.backToTop')}
       title={t('nav.backToTop')}
+      aria-hidden={!showBackToTop}
+      tabIndex={showBackToTop ? 0 : -1}
     >
       <svg className="w-5 h-5 text-cyan-300" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M5 15l7-7 7 7" /></svg>
     </button>
@@ -90,6 +98,7 @@ export default function App() {
   const isLegacyArchiveRoute = location.pathname.startsWith('/archive-v1');
 
   useEffect(() => {
+    document.documentElement.classList.toggle('stitch-active', !isLegacyArchiveRoute);
     if (!isLegacyArchiveRoute && !document.documentElement.classList.contains('dark')) {
       document.documentElement.classList.add('dark');
       document.documentElement.style.colorScheme = 'dark';

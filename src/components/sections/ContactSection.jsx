@@ -133,7 +133,7 @@ export default function ContactSection() {
     <section id="contact" className="relative px-4 sm:px-6 w-full max-w-7xl mx-auto pt-24">
       {/* Header Section */}
       <Reveal className="text-center space-y-4 mb-16">
-        <div className="inline-flex items-center gap-2 rounded-full stitch-btn-glass px-3.5 py-1.5">
+        <div className="inline-flex items-center gap-2 rounded-full stitch-badge-crystal px-3.5 py-1.5">
           <span className="text-xs font-semibold uppercase tracking-wider text-zinc-300">{t('contact.badge')}</span>
         </div>
         <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white">
