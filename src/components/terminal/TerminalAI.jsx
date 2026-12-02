@@ -13,16 +13,15 @@ const COMMAND_REGISTRY = {
   about: () => [
     "--- ABOUT ME ---",
     "Rafly Firmansyah",
-    "Software & AI Application Engineer | S1 Informatika UBSI (IPK 3.93/4.00)",
-    "Fokus pada Multi-Provider LLM Systems, NLP/ML, Native Rust Desktop Apps, dan Web Performance."
+    "AI Application & Software Engineer | S1 Informatika UBSI (IPK 3.93/4.00)",
+    "Fokus: AI-Powered Apps, Prompt Engineering, Multi-Provider LLM, NLP/ML, QA & Web/Native Rust."
   ],
   skills: () => [
     "--- TECH SKILLS ---",
-    "Frontend: React 19, TypeScript, Vite, Tailwind CSS v4",
-    "Backend & Systems: Python, Node.js, Rust (Win32 & DirectX 11), Flask-SocketIO, Vercel Serverless",
-    "Jaringan & Infrastruktur: MikroTik RouterOS v7 (MTCNA Certified), Linux",
-    "Database: PostgreSQL, Supabase RLS, SQLite",
-    "AI/ML: PyTorch, Sentence-Transformers, Multi-Provider LLM Failover, Scikit-Learn, XGBoost, MediaPipe"
+    "AI & Prompting: Prompt Engineering, LLM APIs (Gemini, Groq, OpenRouter), RAG, PyTorch, Sentence-Transformers, Scikit-Learn, XGBoost, Whisper",
+    "Web & Systems: React 19, TypeScript, JavaScript, Tailwind CSS v4, Vite, Flask, Node.js, Vercel Serverless, SQL & Supabase PostgreSQL",
+    "Native & Vision: Rust (Win32, D3D11, Makepad), Kotlin Jetpack Compose/Oboe, libmpv, Three.js/GLSL, MediaPipe, OpenCV, Flask-SocketIO",
+    "QA & Infrastructure: API Testing (Postman), Manual & Integration Testing, MikroTik RouterOS (MTCNA), Windows/Linux Admin, Workspace Automation"
   ],
   projects: () => [
     "--- OPEN SOURCE PROJECTS & RESEARCH ---",

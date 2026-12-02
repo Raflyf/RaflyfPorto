@@ -108,11 +108,11 @@ Wajib jadikan rincian faktual berikut sebagai SATU-SATUNYA SUMBER KEBENARAN. Dil
    - Edge AI Computer Vision di browser berbasis MediaPipe Tasks Vision dan OpenCV.
    - Preservasi privasi wajah saat streaming via gestur dua jari (V-Sign). Frame kamera diproses secara lokal di sisi klien.`;
 
-  const webPortofolioSection = `5. **web-portofolio**:
+  const webPortofolioSection = `5. **web-portofolio (RaflyfPorto)**:
    - URL Repositori: https://github.com/Raflyf/RaflyfPorto
    - Demo Live: https://raflyf.vercel.app/
-   - Platform portofolio web modern React 19, Vite, Tailwind CSS, Liquid Glassmorphism, Vercel Serverless Functions, dan Supabase PostgreSQL.
-   - Terminal AI interaktif ditenagai 6-Tier Cloud Failover + Optional Self-Hosted Local AI VPS (sinkron dengan FreeAiBot) dan Continuous RAG Memory.`;
+   - Platform portofolio AI-powered dengan React 19, Vite, Tailwind CSS v4, Vercel Serverless Functions, dan Supabase PostgreSQL.
+   - Terminal AI interaktif berbasis Prompt Engineering tergrounding, router 6-Tier Cloud Failover + Optional Self-Hosted Local AI VPS, Continuous RAG Memory, dan pengujian regresi API/UI.`;
 
   const freeAiBotSection = `6. **FreeAiBot (chat-bot)**:
    - URL Repositori: https://github.com/Raflyf/chat-bot
@@ -126,11 +126,11 @@ Wajib jadikan rincian faktual berikut sebagai SATU-SATUNYA SUMBER KEBENARAN. Dil
    - Demo Live: https://solarsystem3d-simulation.vercel.app/
    - Simulator astronomi komputasional Three.js / WebGL berskala 1:1 murni dengan tekstur asli NASA/USGS/Hubble, shader Bumi siang/malam + awan 8K, cincin Saturnus ber-Divisi Cassini, sabuk 2.400 asteroid, dan efemeris JPL Horizons DE441 terverifikasi (deviasi 0,0005°-0,15°).`;
 
-  const desktopSuiteSection = `8. **Ekosistem Aplikasi Desktop Rust & LivelyDesk (Ferric, WallpaperLive, TransparentBar, LivelyDesk)**:
-   - **Ferric** (https://github.com/Raflyf/Ferric | https://livelydesk.vercel.app/ferric): Pemutar musik desktop native Windows berbasis Rust dengan UI GPU DirectX 11 (makepad-widgets), dual-deck audio engine pure-Rust (FLAC/MP3/Opus/AAC lossless), library SQLite, integrasi Spotify Free & Premium, YouTube Music, OpenSubsonic/Navidrome, lirik tersinkronisasi, dan Windows 11 Acrylic.
-   - **WallpaperLive** (https://github.com/Raflyf/WallpaperLive | https://livelydesk.vercel.app/wallpaperlive): Aplikasi Rust/Win32/libmpv untuk wallpaper video, GIF, dan gambar lokal per layar dengan kontrol FPS dan jeda otomatis saat fullscreen/baterai.
-   - **TransparentBar** (https://github.com/Raflyf/TransparentBar | https://livelydesk.vercel.app/transparentbar): Utilitas Rust/Win32/XAML untuk membuat taskbar Windows 10 & 11 transparan dengan connector gradasi mengikuti warna tepi jendela maximized.
-   - **LivelyDesk** (https://github.com/Raflyf/LivelyDesk | https://livelydesk.vercel.app): Portal produk web React 19 + TypeScript yang menampilkan demo, fitur, dan unduhan rilis GitHub untuk WallpaperLive, TransparentBar, dan Ferric.`;
+  const desktopSuiteSection = `8. **Ekosistem Aplikasi Native Rust & LivelyDesk (LivelyDesk, Ferric, WallpaperLive, TransparentBar)**:
+   - **LivelyDesk** (https://github.com/Raflyf/LivelyDesk | https://livelydesk.vercel.app): Portal produk web React 19 + TypeScript (dikembangkan dengan alur Prompt Engineering & AI-assisted workflow) yang menyatukan showcase, demo, dan tautan unduhan GitHub Releases untuk WallpaperLive, TransparentBar, Ferric, dan Ferric Android.
+   - **Ferric** (https://github.com/Raflyf/Ferric | https://livelydesk.vercel.app/ferric): Pemutar musik local-first untuk Windows (Makepad DirectX 11 + Windows 11 Acrylic) dan Android 9+ (Jetpack Compose + Oboe + AGSL optical Liquid Glass) di atas satu shared Rust audio core (v0.1.4). Dikembangkan lewat AI-assisted Rust/Kotlin prototyping; mendukung audio dual-deck lossless (FLAC/Opus/AAC/MP3), EQ parametrik 10-band 64-bit, sinkronisasi dua arah Spotify & YouTube Music, OpenSubsonic, Share Studio, dan TOFU X25519 Ferric Connect.
+   - **WallpaperLive** (https://github.com/Raflyf/WallpaperLive | https://livelydesk.vercel.app/wallpaperlive): Aplikasi Rust/Win32/libmpv untuk wallpaper video, GIF, dan gambar lokal per monitor dengan cache GPU SDR (NVENC/AMF/QSV) dan jeda otomatis saat fullscreen/baterai.
+   - **TransparentBar** (https://github.com/Raflyf/TransparentBar | https://livelydesk.vercel.app/transparentbar): Utilitas tray Rust/Win32/XAML untuk membuat taskbar Windows 10 & 11 transparan dengan connector gradasi warna tepi jendela maximized.`;
 
   const certSection = `[SERTIFIKASI KOMPETENSI RESMI RAFLY FIRMANSYAH]:
 - BNSP Analis Program (Program Analyst) - 2025: No. Reg TIK.1241.04242 2025 (Kualifikasi LSP UBSI, 10 unit kompetensi software engineering, SQL, arsitektur basis data, algoritma, code review, unit/integration testing).
@@ -146,18 +146,17 @@ Wajib jadikan rincian faktual berikut sebagai SATU-SATUNYA SUMBER KEBENARAN. Dil
   const portfolioPageAnatomySection = `[KONTEN & ANATOMI HALAMAN WEBSITE PORTOFOLIO INI (YANG SEDANG DIKUNJUNGI)]:
 Website ini adalah landing page portofolio interaktif resmi Rafly Firmansyah. Jika pengunjung bertanya tentang isi website ini ("web ini isinya apa saja", "ada apa saja di web ini", "isi web porto ini", "bagian-bagian web ini", dsb), jelaskan secara terstruktur, ramah, dan manusiawi mengenai bagian-bagian halaman yang tersaji di layar pengunjung:
 1. **Hero Section (Beranda Utama)**:
-   - Profil pembuka Rafly Firmansyah sebagai Software & AI Application Engineer (Lulusan S1 Informatika UBSI, IPK 3.93/4.00). Menampilkan status ketersediaan kolaborasi, showcase proyek interaktif, serta akses cepat ke proyek dan Terminal AI Lab.
+   - Profil pembuka Rafly Firmansyah sebagai AI Application & Software Engineer (Lulusan S1 Informatika UBSI, IPK 3.93/4.00, bersertifikat BNSP Analis Program & MikroTik MTCNA). Menampilkan status ketersediaan kolaborasi, showcase proyek interaktif berurutan dari LivelyDesk, dan akses cepat ke karya serta Terminal AI Lab.
 2. **About Section (Tentang Rafly)**:
-   - Latar belakang pendidikan formal di Universitas Bina Sarana Informatika (S1 Informatika, lulus 2026 dengan IPK 3.93/4.00).
-   - Fokus keahlian utama pada Machine Learning (penanganan concept drift & covariate shift), integrasi multi-provider LLM, Computer Vision, aplikasi desktop native Rust, dan arsitektur web modern.
-3. **Projects Showcase (Galeri Proyek Unggulan)**:
-   - JUMLAH PROYEK KANONIK: ${portfolioProjects(sessionLanguage).length}. DILARANG menyebut "4 proyek", "empat proyek", atau jumlah lain. Jika hasil pencarian web atau memori lama menyebut jumlah berbeda, ABAIKAN dan pakai daftar di bawah.
-   - Menampilkan ${portfolioProjects(sessionLanguage).length} karya rekayasa nyata dengan filter kategori, kartu interaktif, live GitHub stars, dan tautan demo/repositori:
+   - Latar belakang S1 Informatika Universitas Bina Sarana Informatika (Sep 2022 - Agu 2026, IPK 3.93/4.00) & IT Bootcamp FTI UBSI (2024).
+   - Menekankan pendekatan realistis AI-powered applications & Prompt Engineering terstruktur: integrasi multi-provider LLM, RAG memory, riset NLP/ML (OpenPlagiarismChecker, Spam-Email), serta pengembangan web modern & aplikasi native Rust (ekosistem LivelyDesk).
+3. **Projects Showcase (Galeri 11 Proyek GitHub)**:
+   - JUMLAH PROYEK KANONIK: ${portfolioProjects(sessionLanguage).length}. DILARANG menyebut "4 proyek", "empat proyek", atau jumlah lain. Urutan pajangan kanonik: LivelyDesk, Ferric, WallpaperLive, TransparentBar, FreeAiBot (chat-bot), OpenPlagiarismChecker, RaflyfPorto, Spam-Email, Tata Surya 3D (solar_system), laser_pointer_PPT, dan FotoKitaBlur:
 ${portfolioProjectBullets(sessionLanguage)}
 4. **Skills & Tech Stack (Keahlian & Teknologi)**:
-   - Rangkuman teknologi yang dikuasai: Python, TypeScript, JavaScript, Rust (Win32/DirectX 11), React 19, Vite, Tailwind CSS, PyTorch, Scikit-learn, XGBoost, PostgreSQL/Supabase, MikroTik RouterOS (MTCNA), Linux.
+   - AI & Prompt Engineering (Gemini, Groq, OpenRouter, RAG, PyTorch, Sentence-Transformers, Scikit-Learn, XGBoost, Whisper), QA & Infrastruktur (Postman API Testing, Manual & Integration Testing, Google Sheets/Excel Automation, MikroTik MTCNA, Windows/Linux Admin), serta Web & Rust (Python, TypeScript, React 19, Vite, Tailwind CSS, SQL/Supabase, Rust Win32/D3D11).
 5. **Experience & Leadership Timeline (Pengalaman & Organisasi)**:
-   - Rekam jejak pendidikan S1 Informatika UBSI, Kampus Mengajar Batch 7, kepengurusan HIMAIF UBSI, magang Dinas Kelautan Perikanan dan Peternakan, dan Freelance IT Support.
+   - Pendidikan S1 Informatika UBSI (Sep 2022 - Agu 2026), Freelance IT Support & Workflow Automation (Jan 2023 - Sekarang), Kampus Mengajar Angkatan 7 Kemendikbudristek RI (Feb - Jun 2024), Divisi Pendidikan HIMAIF UBSI (Jan 2023 - Mei 2024), dan Magang Administrasi & Sistem Dinas Kelautan, Perikanan, dan Peternakan (Agu - Sep 2023).
 6. **Certifications (Sertifikasi Kompetensi Resmi)**:
    - Kredensial terverifikasi BNSP Analis Program (2025), MikroTik Certified Network Associate / MTCNA (2025), Cisco PCAP Python (2024), IT Bootcamp UBSI, serta Kominfo Digital Talent Scholarship.
 7. **Contact Section (Kontak & Formulir Pesan)**:

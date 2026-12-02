@@ -2,23 +2,24 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { DEVELOPER_PROFILE_I18N, PROJECTS_DATA, PROJECTS_DATA_I18N, getProjectsData } from '../src/data.js';
 
-const existingIds = [
-  'open-plagiarism-checker', 'spam-email-classifier', 'solar-system',
-  'chat-bot', 'laser-pointer-ppt', 'fotokita-blur', 'web-portofolio',
+const canonicalOrderIds = [
+  'livelydesk', 'ferric', 'wallpaper-live', 'transparent-bar',
+  'chat-bot', 'open-plagiarism-checker', 'web-portofolio',
+  'spam-email-classifier', 'solar-system', 'laser-pointer-ppt', 'fotokita-blur',
 ];
 const desktopSuite = [
-  { id: 'wallpaper-live', title: 'WallpaperLive', category: 'tools', demoUrl: 'https://livelydesk.vercel.app/wallpaperlive', stars: 2 },
-  { id: 'transparent-bar', title: 'TransparentBar', category: 'tools', demoUrl: 'https://livelydesk.vercel.app/transparentbar', stars: 1 },
   { id: 'livelydesk', title: 'LivelyDesk', category: 'web', demoUrl: 'https://livelydesk.vercel.app', stars: 1 },
   { id: 'ferric', title: 'Ferric', category: 'tools', demoUrl: 'https://livelydesk.vercel.app/ferric', stars: 1 },
+  { id: 'wallpaper-live', title: 'WallpaperLive', category: 'tools', demoUrl: 'https://livelydesk.vercel.app/wallpaperlive', stars: 3 },
+  { id: 'transparent-bar', title: 'TransparentBar', category: 'tools', demoUrl: 'https://livelydesk.vercel.app/transparentbar', stars: 1 },
 ];
 const fields = [
   'id', 'title', 'category', 'categoryLabel', 'badge', 'description', 'longDescription',
   'keyFeatures', 'techStack', 'githubUrl', 'demoUrl', 'stars',
 ].sort();
 
-test('both languages retain existing projects and include the synced public Rust/LivelyDesk suite', () => {
-  const expectedIds = [...existingIds, ...desktopSuite.map(project => project.id)];
+test('both languages retain all 11 projects in canonical showcase order', () => {
+  const expectedIds = canonicalOrderIds;
   for (const lang of ['id', 'en']) {
     const projects = getProjectsData(lang);
     assert.equal(projects.length, 11, lang);

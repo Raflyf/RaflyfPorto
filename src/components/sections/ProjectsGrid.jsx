@@ -27,10 +27,10 @@ export default function ProjectsGrid() {
   });
 
   const isAllFilter = filter === 'all';
-  const featuredProject = isAllFilter ? projects.find(p => p.id === 'open-plagiarism-checker') : null;
+  const featuredProject = isAllFilter ? (projects[0] || null) : null;
 
-  const displayProjects = isAllFilter 
-    ? filteredProjects.filter(p => p.id !== 'open-plagiarism-checker')
+  const displayProjects = isAllFilter
+    ? filteredProjects.slice(1)
     : filteredProjects;
 
   // Real-time Dynamic GitHub Stars State with hydration-safe SWR Cache
@@ -226,12 +226,24 @@ export default function ProjectsGrid() {
                   href={featuredProject.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() => telemetry.logEvent('link_click', 'github_openplagiarismchecker', 'Kunjungi Repositori: OpenPlagiarismChecker')}
+                  onClick={() => telemetry.logEvent('link_click', `github_${featuredProject.id}`, `Kunjungi Repositori: ${featuredProject.title}`)}
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-full stitch-btn-primary font-semibold text-sm transition-all shadow-md"
                 >
                   <GithubIcon className="w-4 h-4" />
                   {t('projects.viewRepo')}
                 </a>
+                {featuredProject.demoUrl && (
+                  <a
+                    href={featuredProject.demoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => telemetry.logEvent('link_click', `demo_${featuredProject.id}`, `Buka Demo: ${featuredProject.title}`)}
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full stitch-btn-glass font-semibold text-sm text-cyan-300 hover:text-white transition-all shadow-md"
+                  >
+                    <span>{t('projects.liveDemo')}</span>
+                    <ExternalLink className="w-4 h-4" />
+                  </a>
+                )}
               </div>
             </div>
 
@@ -240,12 +252,20 @@ export default function ProjectsGrid() {
                 {t('projects.indexedDbs')}
               </div>
               <div className="grid grid-cols-2 gap-2 text-xs text-zinc-300 font-mono">
-                <span className="p-2 rounded bg-white/5 border border-white/5">GARUDA</span>
-                <span className="p-2 rounded bg-white/5 border border-white/5">OneSearch</span>
-                <span className="p-2 rounded bg-white/5 border border-white/5">Neliti</span>
-                <span className="p-2 rounded bg-white/5 border border-white/5">BASE (Bielefeld)</span>
-                <span className="p-2 rounded bg-white/5 border border-white/5">OpenAlex</span>
-                <span className="p-2 rounded bg-white/5 border border-white/5">Semantic Scholar</span>
+                {featuredProject.id === 'livelydesk' ? (
+                  <>
+                    <span className="p-2 rounded bg-white/5 border border-white/5">WallpaperLive (Rust)</span>
+                    <span className="p-2 rounded bg-white/5 border border-white/5">TransparentBar (Win32)</span>
+                    <span className="p-2 rounded bg-white/5 border border-white/5">Ferric Desktop (DX11)</span>
+                    <span className="p-2 rounded bg-white/5 border border-white/5">Ferric Android (Oboe)</span>
+                    <span className="p-2 rounded bg-white/5 border border-white/5">GitHub Releases Sync</span>
+                    <span className="p-2 rounded bg-white/5 border border-white/5">Prompt-Built Web</span>
+                  </>
+                ) : (
+                  featuredProject.techStack.slice(0, 6).map((item, idx) => (
+                    <span key={idx} className="p-2 rounded bg-white/5 border border-white/5">{item}</span>
+                  ))
+                )}
               </div>
             </div>
           </div>

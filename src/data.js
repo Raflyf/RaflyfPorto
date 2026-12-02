@@ -9,12 +9,12 @@ export const DEVELOPER_PROFILE_I18N = {
   id: {
     name: "Rafly Firmansyah",
     handle: "@Raflyf",
-    title: "Software & AI Application Engineer",
+    title: "AI Application & Software Engineer",
     degree: "Program Sarjana (S1) Informatika (IPK 3.93/4.00)",
     institution: "Universitas Bina Sarana Informatika (UBSI), Sukabumi",
     location: "Cianjur / Sukabumi, Indonesia",
-    status: "Tersedia untuk proyek & kolaborasi AI/ML",
-    bio: "Lulusan Program Sarjana (S1) Informatika di Universitas Bina Sarana Informatika (UBSI) dengan IPK 3.93/4.00 dan Software & AI Application Engineer. Berfokus pada integrasi multi-provider LLM, riset kecerdasan buatan (NLP, Machine Learning, Computer Vision), aplikasi desktop native Rust, arsitektur jaringan MikroTik (MTCNA), serta sistem web modern yang cepat dan mengutamakan privasi.",
+    status: "Tersedia untuk proyek AI-powered & kolaborasi Software Engineering",
+    bio: "Lulusan S1 Informatika UBSI (IPK 3.93/4.00) dan AI Application & Software Engineer yang berfokus membangun aplikasi berbasis AI (AI-powered apps), Prompt Engineering, integrasi multi-provider LLM, riset NLP/ML, serta sistem web dan utilitas desktop/mobile native (TypeScript, React, Python, SQL, dan Rust) bersama infrastruktur IT terstandar BNSP Analis Program & MikroTik MTCNA.",
     github: "https://github.com/Raflyf",
     email: "raflyfirmansyah02@gmail.com",
     whatsapp: "08991333323",
@@ -24,12 +24,12 @@ export const DEVELOPER_PROFILE_I18N = {
   en: {
     name: "Rafly Firmansyah",
     handle: "@Raflyf",
-    title: "Software & AI Application Engineer",
-    degree: "B.Sc. in Informatics (GPA 3.93/4.00)",
+    title: "AI Application & Software Engineer",
+    degree: "Bachelor of Informatics (S.Kom), GPA 3.93/4.00",
     institution: "Bina Sarana Informatika University (UBSI), Sukabumi",
     location: "Cianjur / Sukabumi, Indonesia",
-    status: "Available for projects & AI/ML collaborations",
-    bio: "B.Sc. in Informatics graduate from Bina Sarana Informatika University (UBSI) with a 3.93/4.00 GPA and Software & AI Application Engineer. Focused on multi-provider LLM systems, artificial intelligence research (NLP, Machine Learning, Computer Vision), native Rust Windows applications, MikroTik networking (MTCNA), and fast privacy-first web systems.",
+    status: "Available for AI-powered applications & Software Engineering roles",
+    bio: "Informatics Bachelor graduate (GPA 3.93/4.00) and AI Application & Software Engineer focused on building AI-powered applications, Prompt Engineering, multi-provider LLM integrations, NLP/ML workflows, and responsive web or native Rust utilities using Python, TypeScript, React, SQL, and Rust alongside BNSP Program Analyst and MikroTik MTCNA fundamentals.",
     github: "https://github.com/Raflyf",
     email: "raflyfirmansyah02@gmail.com",
     whatsapp: "08991333323",
@@ -41,200 +41,21 @@ export const DEVELOPER_PROFILE_I18N = {
 export const PROJECTS_DATA_I18N = {
   id: [
     {
-      id: "open-plagiarism-checker",
-      title: "OpenPlagiarismChecker",
-      category: "ai-ml",
-      categoryLabel: "AI / NLP Research",
-      badge: "Open Source Engine",
-      description: "Mesin pemeriksa kesamaan teks akademik lokal mengutamakan privasi. Menggabungkan 5-word N-Gram Shingling dan Multilingual Sentence Transformers untuk deteksi kecocokan persis dan parafrasa kontekstual.",
-      longDescription: "OpenPlagiarismChecker adalah mesin riset pemeriksa kesamaan dokumen lokal yang memproses file PDF, DOCX, dan TXT secara terisolasi. Sistem merujuk silang dokumen ke lebih dari 15 pangkalan data akademik terbuka (GARUDA, Indonesia OneSearch/Neliti, BASE, OpenAlex, Semantic Scholar) dengan perbandingan struktural dan semantik transparan.",
-      keyFeatures: [
-        "5-Word N-Gram Shingling untuk pencocokan teks persis",
-        "Multilingual Sentence Transformers untuk deteksi parafrasa",
-        "Ekstraksi teks otomatis dari file PDF, DOCX, dan TXT",
-        "Pencarian konkuren ke 15+ basis data literatur riset publik",
-        "Arsitektur terisolasi lokal demi keamanan dan privasi data dokumen"
-      ],
-      techStack: ["Python", "Flask", "PyTorch", "Sentence-Transformers", "N-Gram", "Web Scraping"],
-      githubUrl: "https://github.com/Raflyf/OpenPlagiarismChecker",
-      demoUrl: null,
-      stars: 4
-    },
-    {
-      id: "spam-email-classifier",
-      title: "Spam-Email Detection System",
-      category: "ai-ml",
-      categoryLabel: "Machine Learning",
-      badge: "Skripsi / ML Research",
-      description: "Aplikasi web evaluasi dan klasifikasi email spam berbasis Machine Learning. Membandingkan performa Complement Naive Bayes (CNB) vs XGBoost dengan penerapan Domain Adaptation untuk mengatasi fenomena Concept Drift pada dataset email modern.",
-      longDescription: "Aplikasi web penelitian untuk mengklasifikasikan email spam vs ham yang dibangun dengan Flask dan antarmuka web modern. Mengkomparasikan Complement Naive Bayes (CNB) yang dirancang khusus untuk dataset teks tidak seimbang dengan XGBoost, dilengkapi metode Domain Adaptation untuk memitigasi Concept Drift, pengujian massal via file .csv, serta visualisasi Confusion Matrix interaktif.",
-      keyFeatures: [
-        "Komparasi performa: Complement Naive Bayes (CNB) vs XGBoost",
-        "Penerapan Domain Adaptation dalam mengatasi fenomena Concept Drift",
-        "Mode evaluasi batch dataset via file .csv untuk pengujian massal",
-        "Tuning fleksibel rasio kelas data (10:90 hingga 90:10)",
-        "Visualisasi interaktif Confusion Matrix, Precision, Recall, & F1-Score"
-      ],
-      techStack: ["Python", "Scikit-Learn", "XGBoost", "Flask", "Pandas", "Chart.js"],
-      githubUrl: "https://github.com/Raflyf/Spam-Email",
-      demoUrl: null,
-      stars: 1
-    },
-    {
-      id: "solar-system",
-      title: "Tata Surya 3D - Simulasi Skala 1:1",
-      category: "tools",
-      categoryLabel: "Computational Astronomy / WebGL",
-      badge: "Real-Scale NASA Simulation",
-      description: "Simulator tata surya 3D berskala 1:1 sebenarnya dengan tekstur asli NASA/USGS/Hubble. Dilengkapi dengan efemeris JPL terverifikasi untuk pergerakan benda langit yang akurat.",
-      longDescription: "Proyek edukasi astronomi berbasis three.js yang memodelkan Matahari, 8 planet, 12 satelit alami, cincin Saturnus ber-Divisi Cassini, sabuk asteroid 2.400 batuan, serta Bima Sakti nyata sebagai latar. Seluruh jarak dan radius memakai skala 1:1 tanpa pembesaran - diverifikasi langsung terhadap JPL Horizons, IAU WGCCRE, dan katalog HYG v3.8. Posisi planet cocok dalam selisih 0,0005°–0,15°, Bulan dalam 3–13 detik busur, dan 16 gerhana terdeteksi penuh vs katalog NASA.",
-      keyFeatures: [
-        "Skala 1:1 murni tanpa pembesaran - verifikasi terukur vs JPL Horizons (selisih sudut 0,0005°–0,15°)",
-        "Tekstur permukaan asli NASA/USGS/Hubble resolusi tinggi + normal map relief kawah",
-        "Shader khusus Bumi siang/malam dengan lampu kota & awan 8K bergerak",
-        "Cincin Saturnus dengan Divisi Cassini (ketebalan, pencahayaan, bayangan planet)",
-        "Efemeris Keplerian valid 1800–2050 + resonansi Laplace Io-Europa-Ganymede (simpangan maks 0,018°)",
-        "Tur terpandu keliling tata surya dengan navigasi ruang angkasa"
-      ],
-      techStack: ["JavaScript ES Modules", "Three.js", "GLSL Shader", "JPL Horizons DE441", "IAU WGCCRE 2015", "Katalog HYG v3.8", "Node.js Build Pipeline"],
-      githubUrl: "https://github.com/Raflyf/solar_system",
-      demoUrl: "https://solarsystem3d-simulation.vercel.app/",
-      stars: 1
-    },
-    {
-      id: "chat-bot",
-      title: "FreeAiBot (chat-bot)",
-      category: "ai-ml",
-      categoryLabel: "AI Agent & Multimodal",
-      badge: "WhatsApp & Telegram Agent",
-      description: "Asisten AI multimodal 24/7 di WhatsApp dan Telegram dengan rantai failover 6-tier Cloud LLM + opsional Self-Hosted Local AI VPS, transkripsi Whisper STT, balasan suara TTS, dan analisis dokumen.",
-      longDescription: "FreeAiBot adalah agen kecerdasan buatan multimodal mandiri yang beroperasi 24/7 di WhatsApp (Baileys & Meta Cloud API) serta Telegram Bot API dengan backend TypeScript, Vercel Serverless, dan Supabase PostgreSQL. Dilengkapi rantai failover otomatis 6-tier Cloud (OpenCode Inference, Cloudflare Workers AI, Groq, DreamPrompting, OpenRouter, Google Gemini) plus dukungan opsional Self-Hosted Local AI VPS (Ternary Bonsai 2 9B), memori percakapan kontekstual dengan koreksi /salah, transkripsi suara Whisper STT, balasan suara Supertonic 3 / Gemini TTS, serta ekspor dataset fine-tuning JSONL/CSV.",
-      keyFeatures: [
-        "Rantai failover 6-tier Cloud LLM (OpenCode, Cloudflare, Groq, DreamPrompting, OpenRouter, Gemini) + Local AI VPS opsional",
-        "Multimodal lengkap: gambar Vision, dokumen PDF/Word, transkripsi Whisper STT, dan balasan suara TTS",
-        "Pipeline ekspor dataset prompt-completion (JSONL/CSV) siap pakai untuk fine-tuning LLM",
-        "Memori percakapan berkelanjutan lintas sesi dengan perintah koreksi interaktif /salah",
-        "Observabilitas kuota live per-key, cooldown adaptif, dan dashboard telemetri Supabase PostgreSQL"
-      ],
-      techStack: ["TypeScript", "Vercel Serverless", "Supabase PostgreSQL", "WhatsApp Baileys", "Telegram API", "Whisper AI"],
-      githubUrl: "https://github.com/Raflyf/chat-bot",
-      demoUrl: "https://free-chatbot-ai.vercel.app",
-      stars: 2
-    },
-    {
-      id: "laser-pointer-ppt",
-      title: "laser_pointer_PPT",
-      category: "tools",
-      categoryLabel: "Computer Vision / IoT",
-      badge: "Interactive Remote",
-      description: "Pengendali presentasi PowerPoint nirsentuh dari smartphone menggunakan sensor gyroscope dan touchpad web via WebSocket (Flask-SocketIO) dan PyAutoGUI.",
-      longDescription: "Aplikasi yang mengubah laptop menjadi server presentasi dan smartphone menjadi touchpad serta laser pointer virtual di layar slide PowerPoint. Memanfaatkan DeviceOrientationEvent pada peramban mobile tanpa perlu memasang aplikasi tambahan pada handphone pengguna.",
-      keyFeatures: [
-        "Touchpad virtual dan sensor orientasi gyroscope mobile",
-        "Transmisi real-time ultra-low-latency via Flask-SocketIO",
-        "Sistem pairing cepat berbasis pemindaian QR-code lokal",
-        "Keamanan akses dengan token dinamis (secrets.token_urlsafe)"
-      ],
-      techStack: ["Python", "Flask-SocketIO", "PyAutoGUI", "WebSockets", "JavaScript DeviceOrientation"],
-      githubUrl: "https://github.com/Raflyf/laser_pointer_PPT",
-      demoUrl: null,
-      stars: 2
-    },
-    {
-      id: "fotokita-blur",
-      title: "FotoKitaBlur",
-      category: "tools",
-      categoryLabel: "Edge AI / Vision",
-      badge: "Interactive Privacy",
-      description: "Sistem deteksi gestur tangan realtime berbasis browser menggunakan MediaPipe Tasks Vision dan OpenCV untuk privasi kamera dan filter visual interaktif.",
-      longDescription: "Aplikasi deteksi gestur tangan langsung di browser (Edge AI inference). Gestur dua jari (V-Sign) secara otomatis mendeteksi dan menyamarkan wajah demi privasi kamera, dilengkapi kamus gestur interaktif dan modul mandiri Python OpenCV.",
-      keyFeatures: [
-        "Deteksi landmark tangan dan wajah lokal via MediaPipe Tasks Vision",
-        "Preservasi privasi: frame kamera diproses di sisi klien tanpa pengiriman data",
-        "Kamus gestur interaktif terintegrasi",
-        "Fallback mandiri menggunakan script CLI OpenCV"
-      ],
-      techStack: ["JavaScript", "MediaPipe Vision", "OpenCV", "Flask", "WebRTC"],
-      githubUrl: "https://github.com/Raflyf/FotoKitaBlur",
-      demoUrl: null,
-      stars: 2
-    },
-    {
-      id: "web-portofolio",
-      title: "Bespoke Web Portfolio & AI Platform",
-      category: "web",
-      categoryLabel: "Frontend & Systems",
-      badge: "Live Production",
-      description: "Platform portofolio web modern dan riset interaktif. Dibangun dengan React 19, Vite, Tailwind CSS v4 (Liquid Glassmorphism), Vercel Serverless Functions, 6-Tier AI Gateway, dan Supabase Telemetry & RAG Memory.",
-      longDescription: "Situs web portofolio profesional berarsitektur modern dengan integrasi AI interaktif dan prerender SSR statis. Menggabungkan frontend React 19 berkinerja tinggi, desain Liquid Glassmorphism 60fps, Terminal AI dengan rantai failover 6-tier Cloud + Local AI VPS, backend serverless Node.js di Vercel, serta dashboard observabilitas telemetri real-time di Supabase PostgreSQL.",
-      keyFeatures: [
-        "Arsitektur modern: React 19, Vite, Tailwind CSS v4, dan SSR Prerender instan",
-        "Terminal AI interaktif dengan 6-Tier Cloud Failover + Local AI VPS & RAG Memory",
-        "Backend serverless Vercel Node.js untuk inferensi multi-provider & pencarian live",
-        "Database Supabase PostgreSQL untuk telemetri pengunjung dan audit observabilitas",
-        "Desain Liquid Glassmorphism 60fps, Horizon Scrollytelling, dan kepatuhan WCAG 2.2 AA"
-      ],
-      techStack: ["React 19", "Vite", "Tailwind CSS", "Vercel Serverless", "Supabase PostgreSQL", "SSR Prerender"],
-      githubUrl: "https://github.com/Raflyf/RaflyfPorto",
-      demoUrl: "https://raflyf.vercel.app/",
-      stars: 2
-    },
-    {
-      id: "wallpaper-live",
-      title: "WallpaperLive",
-      category: "tools",
-      categoryLabel: "Aplikasi Desktop Windows",
-      badge: "Wallpaper Media Lokal",
-      description: "Aplikasi Windows native untuk menjadikan video, GIF, dan gambar lokal sebagai wallpaper. Mendukung pengaturan per layar, kontrol FPS, dan jeda otomatis saat aplikasi fullscreen atau dimaksimalkan.",
-      longDescription: "WallpaperLive memakai Rust, Win32, dan libmpv untuk memutar media lokal di desktop. Pengguna dapat mengatur wallpaper berbeda pada tiap layar, memilih media dari library thumbnail, serta mengatur FPS, penempatan, dan suara. Pemutaran dapat dijeda otomatis saat memakai baterai, sesi terkunci, atau aplikasi lain memenuhi layar. File media asli tetap tersimpan di lokasinya.",
-      keyFeatures: [
-        "Wallpaper video, GIF, dan gambar dari file lokal",
-        "Pengaturan wallpaper terpisah untuk setiap layar",
-        "Library thumbnail dengan pencarian dan filter folder",
-        "Kontrol FPS, penempatan Fill/Fit, dan suara",
-        "Jeda otomatis untuk fullscreen, baterai, dan sesi terkunci"
-      ],
-      techStack: ["Rust", "Win32", "libmpv", "D3D11"],
-      githubUrl: "https://github.com/Raflyf/WallpaperLive",
-      demoUrl: "https://livelydesk.vercel.app/wallpaperlive",
-      stars: 2
-    },
-    {
-      id: "transparent-bar",
-      title: "TransparentBar",
-      category: "tools",
-      categoryLabel: "Utilitas Desktop Windows",
-      badge: "Taskbar Transparan",
-      description: "Utilitas Rust native yang membuat taskbar Windows 10 dan 11 transparan. Menyediakan connector gradasi yang mengikuti warna tepi jendela maximized, kontrol tray, dan startup opsional.",
-      longDescription: "TransparentBar berjalan di system tray dan menangani taskbar legacy maupun XAML pada Windows x64. Connector opsional mencocokkan warna tepi jendela yang dimaksimalkan, sementara menu tray menyediakan pengaturan startup dan pemeriksaan rilis GitHub. Memilih Exit memulihkan tampilan taskbar yang tersimpan. Dukungan bergantung pada versi Windows dan konfigurasi taskbar.",
-      keyFeatures: [
-        "Transparansi taskbar Windows 10 dan 11 x64",
-        "Connector gradasi mengikuti warna tepi jendela maximized",
-        "Menu tray native dan startup saat sign-in yang opsional",
-        "Pemeriksaan pembaruan melalui GitHub Releases",
-        "Pemulihan tampilan taskbar saat memilih Exit"
-      ],
-      techStack: ["Rust", "Win32", "Windows XAML", "Inno Setup"],
-      githubUrl: "https://github.com/Raflyf/TransparentBar",
-      demoUrl: "https://livelydesk.vercel.app/transparentbar",
-      stars: 1
-    },
-    {
       id: "livelydesk",
       title: "LivelyDesk",
       category: "web",
-      categoryLabel: "Portal Produk Web",
-      badge: "Desktop Suite Portal",
-      description: "Portal produk web untuk ekosistem aplikasi desktop Rust (WallpaperLive, TransparentBar, dan Ferric) dengan pratinjau interaktif, bahasa ID/EN, tema terang/gelap, dan unduhan otomatis rilis GitHub.",
-      longDescription: "LivelyDesk menyatukan informasi tiga aplikasi desktop Windows native (WallpaperLive, TransparentBar, dan Ferric) dalam situs React 19 dan TypeScript. Pengunjung dapat menonton video demo, melihat screenshot aplikasi, membaca fitur, dan membuka tautan unduhan yang mengikuti metadata rilis GitHub secara real-time.",
+      categoryLabel: "Web Product Portal & Showcase",
+      badge: "Ecosystem Portal",
+      description: "Portal web resmi untuk ekosistem aplikasi native Rust lintas Windows dan Android (WallpaperLive, TransparentBar, Ferric, dan Ferric Android). Dirancang melalui alur Prompt Engineering dan React 19 + TypeScript dengan rilis GitHub tersinkronisasi.",
+      longDescription: "LivelyDesk menyatukan dokumentasi, pratinjau visual, dan pusat unduhan untuk empat aplikasi native Rust buatan mandiri: WallpaperLive, TransparentBar, Ferric Desktop, serta Ferric Android. Portal ini dibangun menggunakan React 19, TypeScript, dan Tailwind CSS v4 dengan bantuan rekayasa prompt terstruktur, menghadirkan halaman bilingual ID/EN, mode tema ganda, serta metadata rilis GitHub secara langsung.",
       keyFeatures: [
-        "Halaman produk, demo, dan screenshot untuk WallpaperLive, TransparentBar, dan Ferric",
-        "Pergantian bahasa Indonesia dan Inggris",
-        "Pilihan tema terang dan gelap",
-        "Versi dan tautan unduhan mengikuti metadata GitHub Releases",
-        "Smooth scrolling dan kontrol visibilitas video"
+        "Halaman showcase dan dokumentasi terpadu untuk WallpaperLive, TransparentBar, Ferric Desktop, dan Ferric Android",
+        "Sinkronisasi versi dan tautan unduhan installer/APK langsung dari GitHub Releases API",
+        "Dukungan penuh bilingual Indonesia/Inggris dengan rute statis ramah SEO",
+        "Switch tema Terang & Gelap (Cream & Ink Black) serta kontrol visibilitas pratinjau media",
+        "Komparasi interaktif penggunaan RAM/GPU antara mode pemutaran native vs software"
       ],
-      techStack: ["React 19", "TypeScript", "Vite", "Tailwind CSS", "Lenis"],
+      techStack: ["React 19", "TypeScript", "Vite", "Tailwind CSS v4", "Vercel Serverless", "Prompt Engineering"],
       githubUrl: "https://github.com/Raflyf/LivelyDesk",
       demoUrl: "https://livelydesk.vercel.app",
       stars: 1
@@ -243,58 +64,136 @@ export const PROJECTS_DATA_I18N = {
       id: "ferric",
       title: "Ferric",
       category: "tools",
-      categoryLabel: "Aplikasi Desktop Windows",
-      badge: "Rust Music Player",
-      description: "Pemutar musik desktop native Windows berbasis Rust dengan rendering GPU DirectX 11 (Makepad), mesin audio dual-deck pure-Rust (lossless FLAC/Opus/AAC/MP3), lirik sinkron, serta integrasi Spotify, YouTube Music, dan OpenSubsonic.",
-      longDescription: "Ferric adalah pemutar musik desktop native untuk Windows yang dibangun penuh dengan Rust tanpa Electron/WebView. Menggabungkan antarmuka GPU DirectX 11 berbasis Makepad dengan material Windows 11 Acrylic, engine audio dual-deck gapless pure-Rust, indeks pustaka SQLite lokal, tampilan lirik tersinkronisasi, serta dukungan sign-in Spotify Free & Premium, YouTube Music, dan server OpenSubsonic/Navidrome.",
+      categoryLabel: "Native Rust Desktop & Android",
+      badge: "Windows + Android Audio",
+      description: "Pemutar musik local-first untuk Windows dan Android di atas satu inti audio Rust bersama. Dikembangkan dengan bantuan AI-assisted engineering: rendering DirectX 11 & Jetpack Compose AGSL, dual-deck lossless, serta sinkronisasi Spotify & YT Music.",
+      longDescription: "Ferric menggabungkan klien desktop native Windows berbasis Makepad (DirectX 11 & Windows 11 Acrylic) dan klien pendamping Android 9+ berbasis Jetpack Compose + Oboe + AGSL di atas satu shared Rust audio core (v0.1.4). Melalui pendekatan AI-assisted system design dan iterasi prompt engineering yang terarah, Ferric mengintegrasikan pemutaran FLAC/Opus/AAC/MP3 gapless, EQ parametrik 10-band 64-bit, sinkronisasi dua arah Spotify & YouTube Music, server OpenSubsonic, lirik tersinkronisasi, Share Studio, serta Ferric Connect terenkripsi E2EE.",
       keyFeatures: [
-        "Antarmuka GPU DirectX 11 native berbasis Rust & Makepad dengan Windows 11 Acrylic",
-        "Mesin audio dual-deck pure-Rust mendukung FLAC lossless, MP3, Opus, dan AAC",
-        "Integrasi pustaka Spotify (Free & Premium), YouTube Music, dan OpenSubsonic/Navidrome",
-        "Pencarian pustaka cepat berbasis SQLite dan tampilan lirik tersinkronisasi real-time",
-        "Integrasi kontrol media Windows SMTC dan instalasi ringan tanpa runtime browser"
+        "Arsitektur lintas platform Windows (Makepad DirectX 11) + Android 9+ (Jetpack Compose, Oboe, AGSL) pada satu inti Rust",
+        "Mesin audio dual-deck gapless dengan EQ parametrik 10-band 64-bit dan 256-tap sinc resampling",
+        "Sinkronisasi pustaka dua arah Spotify (Free & Premium), YouTube Music, folder lokal lossless, dan OpenSubsonic/Navidrome",
+        "Ferric Connect lintas perangkat terenkripsi TOFU X25519 via QR pairing + Share Studio (Photo, Video lirik MP4, Poster 3D)",
+        "Dibangun secara bertahap lewat AI-assisted Rust/Kotlin prototyping dan indeks SQLite lokal tanpa beban Electron"
       ],
-      techStack: ["Rust", "DirectX 11", "Makepad", "SQLite", "Spotify API", "OpenSubsonic"],
+      techStack: ["Rust", "DirectX 11 / Makepad", "Kotlin / Jetpack Compose", "SQLite", "Spotify & YT Music Sync", "AI-Assisted Dev"],
       githubUrl: "https://github.com/Raflyf/Ferric",
       demoUrl: "https://livelydesk.vercel.app/ferric",
       stars: 1
-    }
-  ],
-  en: [
+    },
+    {
+      id: "wallpaper-live",
+      title: "WallpaperLive",
+      category: "tools",
+      categoryLabel: "Aplikasi Desktop Windows",
+      badge: "Live Wallpaper Rust",
+      description: "Aplikasi Windows native berbahasa Rust untuk menjadikan video, GIF, dan gambar lokal sebagai wallpaper bergerak per layar. Memakai libmpv D3D11, transcode cache GPU SDR opsional, dan jeda otomatis saat fullscreen atau baterai.",
+      longDescription: "WallpaperLive adalah engine live wallpaper Windows ringan berbasis Rust, Win32, dan libmpv yang dibangun dengan bantuan alur pengembangan berbantuan AI. Pengguna dapat menetapkan media lokal berbeda di setiap monitor, mengelola galeri thumbnail 3x3, mengoptimalkan video 4K ke profil SDR ramah VRAM via NVENC/AMF/QSV atau libx264, mengatur FPS dan penempatan Fill/Fit, serta mengandalkan jeda otomatis ketika jendela lain fullscreen, baterai aktif, atau sesi Windows terkunci.",
+      keyFeatures: [
+        "Pemutaran video, GIF, dan gambar lokal per monitor melalui dekode hardware D3D11 (libmpv)",
+        "Pipeline cache GPU opsional (NVENC, AMF, QSV, serta fallback libx264) dengan 5 preset kualitas",
+        "Perpustakaan thumbnail 3x3 dengan pencarian cepat dan filter folder lokal",
+        "Jeda otomatis berbasis status fullscreen/maximized app, daya baterai, dan lock screen",
+        "Antarmuka Smoked Acrylic + opsi Desktop Day Clock serta integrasi menuju TransparentBar"
+      ],
+      techStack: ["Rust", "Win32 API", "libmpv", "D3D11", "NVENC / AMF / QSV", "AI-Assisted Dev"],
+      githubUrl: "https://github.com/Raflyf/WallpaperLive",
+      demoUrl: "https://livelydesk.vercel.app/wallpaperlive",
+      stars: 3
+    },
+    {
+      id: "transparent-bar",
+      title: "TransparentBar",
+      category: "tools",
+      categoryLabel: "Utilitas Desktop Windows",
+      badge: "Transparent Taskbar",
+      description: "Utilitas Rust ringan di system tray untuk membuat taskbar Windows 10 dan 11 transparan bersih. Dilengkapi connector gradasi tepi jendela maximized, dukungan legacy & XAML taskbar, serta pemulihan otomatis saat keluar.",
+      longDescription: "TransparentBar menghapus latar belakang solid pada taskbar Windows 10 & 11 x64 sambil menjaga seluruh ikon dan kontrol sistem tetap utuh. Dikembangkan dalam Rust dan Win32/Windows XAML dengan dukungan installer WiX berversikan bridge DLL bebas konflik, utilitas ini menyediakan connector opsional yang menyesuaikan warna tepi jendela termaksimalkan, pengaturan startup dari system tray, pengecekan rilis GitHub, dan pemulihan tampilan asli saat Exit.",
+      keyFeatures: [
+        "Transparansi taskbar Windows 10 dan 11 x64 untuk taskbar legacy maupun Windows XAML",
+        "Connector gradasi opsional dengan pola grid yang menyesuaikan warna tepi jendela maximized",
+        "Menu system tray ringkas, startup sign-in opsional, dan pemulihan taskbar bersih saat Exit",
+        "Pemeriksaan pembaruan rilis GitHub secara langsung serta paket installer WiX .msi dan ZIP portabel",
+        "Dikembangkan via iterasi AI-assisted Win32 systems debugging dan pengujian kompatibilitas tray"
+      ],
+      techStack: ["Rust", "Win32 API", "Windows XAML", "System Tray", "WiX MSI", "AI-Assisted Dev"],
+      githubUrl: "https://github.com/Raflyf/TransparentBar",
+      demoUrl: "https://livelydesk.vercel.app/transparentbar",
+      stars: 1
+    },
+    {
+      id: "chat-bot",
+      title: "FreeAiBot (chat-bot)",
+      category: "ai-ml",
+      categoryLabel: "AI-Powered Agent & Multimodal",
+      badge: "WhatsApp & Telegram Bot",
+      description: "Agen AI multimodal berbasis LLM untuk WhatsApp dan Telegram dengan TypeScript, Vercel Serverless, dan Supabase PostgreSQL. Menggabungkan prompt engineering kontekstual, 6-tier LLM failover, ~500ms Whisper STT, dan analisis dokumen.",
+      longDescription: "FreeAiBot adalah asisten AI percakapan multimodal 24/7 yang terintegrasi ke WhatsApp (Meta Cloud API & Baileys + tray watchdog Rust Windows Baileys Backup) dan Telegram Bot API di atas TypeScript, Vercel Serverless, serta Supabase PostgreSQL. Proyek ini mengandalkan desain prompt terstruktur, rantai failover otomatis 6-tier Cloud LLM + node AI lokal opsional, memori percakapan kontekstual dengan koreksi /salah, transkripsi Whisper ~500ms, balasan suara TTS, pembaca PDF/Word/Excel, dan ekspor JSONL/CSV.",
+      keyFeatures: [
+        "Integrasi multi-provider 6-tier Cloud LLM (OpenCode, Cloudflare, Groq, DreamPrompting, OpenRouter, Gemini) + Local VPS opsional",
+        "Prompt engineering terstruktur untuk persona adaptif, mode grup terisolasi (/mention, /nimbrung), dan memori /salah",
+        "Pemrosesan multimodal lengkap: foto, dokumen PDF/Word/Excel/PPT, transkripsi audio Whisper (~500ms), dan TTS",
+        "Failover Baileys lokal dengan aplikasi system tray Windows native Rust (Baileys Backup) serta cron pengingat Vercel",
+        "Ekspor percakapan ke format JSONL/CSV dan konsol monitoring kuota per-key di Supabase"
+      ],
+      techStack: ["TypeScript", "Prompt Engineering", "Multi-LLM Failover", "Whisper AI", "Vercel Serverless", "Supabase PostgreSQL"],
+      githubUrl: "https://github.com/Raflyf/chat-bot",
+      demoUrl: "https://free-chatbot-ai.vercel.app",
+      stars: 2
+    },
     {
       id: "open-plagiarism-checker",
       title: "OpenPlagiarismChecker",
       category: "ai-ml",
       categoryLabel: "AI / NLP Research",
-      badge: "Open Source Engine",
-      description: "Privacy-first local academic document similarity engine. Combines 5-word N-Gram Shingling and Multilingual Sentence Transformers for exact string matching and contextual paraphrase detection.",
-      longDescription: "OpenPlagiarismChecker is a local research engine for document similarity analysis processing PDF, DOCX, and TXT files in total isolation. The system cross-references submissions against 15+ open academic repositories (GARUDA, Neliti/OneSearch, BASE, OpenAlex, Semantic Scholar) with transparent structural and semantic scoring.",
+      badge: "Local NLP Engine",
+      description: "Mesin riset pemeriksa kesamaan dokumen akademik lokal berbasis privasi (PDF, DOCX, TXT). Mengombinasikan 5-word N-Gram Shingling dan Multilingual Sentence Transformers untuk mendeteksi kecocokan eksak dan parafrasa.",
+      longDescription: "OpenPlagiarismChecker adalah proyek riset open-source independen untuk menganalisis kesamaan teks akademik tanpa mengirim dokumen pengguna ke layanan pihak ketiga. Dibangun dengan Python, Flask, dan PyTorch, sistem mengekstrak teks dari file PDF, DOCX, serta TXT secara lokal, lalu memadukan pencocokan eksak 5-word N-Gram Shingling dan embedding semantik Multilingual Sentence Transformers untuk melakukan rujukan silang konkuren ke lebih dari 15 repositori literatur terbuka.",
       keyFeatures: [
-        "5-Word N-Gram Shingling for deterministic exact-text overlap",
-        "Multilingual Sentence Transformers for deep semantic paraphrase detection",
-        "Automated text extraction from PDF, DOCX, and TXT formats",
-        "Concurrent querying across 15+ open academic literature sources",
-        "Isolated local execution guaranteeing zero document data leakage"
+        "Dual-engine lokal: 5-Word N-Gram Shingling (eksak) + Multilingual Sentence Transformers (parafrasa semantik)",
+        "Ekstraksi dokumen otomatis langsung dari format PDF, DOCX, dan TXT",
+        "Kueri konkuren ke 15+ indeks akademik terbuka (GARUDA, OneSearch/Neliti, BASE, OpenAlex, Semantic Scholar)",
+        "Transparansi skor kemiripan per fragmen kalimat tanpa ketergantungan layanan berbayar tertutup",
+        "Pemrosesan lokal untuk menjaga kerahasiaan draf dokumen riset"
       ],
-      techStack: ["Python", "Flask", "PyTorch", "Sentence-Transformers", "N-Gram", "Web Scraping"],
+      techStack: ["Python", "Flask", "PyTorch", "Sentence-Transformers", "N-Gram Shingling", "NLP"],
       githubUrl: "https://github.com/Raflyf/OpenPlagiarismChecker",
       demoUrl: null,
       stars: 4
     },
     {
+      id: "web-portofolio",
+      title: "RaflyfPorto - AI Web Portfolio",
+      category: "web",
+      categoryLabel: "AI-Powered Web Platform",
+      badge: "Live Production",
+      description: "Platform portofolio interaktif yang memadukan React 19, Vite, Tailwind CSS v4, Vercel Serverless Functions, dan Supabase PostgreSQL. Dilengkapi Terminal AI berbantuan Prompt Engineering, RAG memory, dan dashboard telemetri.",
+      longDescription: "RaflyfPorto adalah portofolio web modern sekaligus laboratorium AI interaktif yang dibangun dengan React 19, Vite, Tailwind CSS v4, dan SSR prerender. Sistem dilengkapi Terminal AI ber-routing multi-provider dengan pengayaan prompt tergrounding, Continuous RAG Memory berbasis Supabase PostgreSQL, dashboard observabilitas terproteksi PIN/OTP, serta antarmuka Ferric Liquid Glass yang dioptimalkan lewat pipeline pengujian regresi terisolasi.",
+      keyFeatures: [
+        "Frontend React 19 + Vite + Tailwind CSS v4 dengan SSR static prerendering dan standar aksesibilitas WCAG 2.2 AA",
+        "Terminal AI interaktif berarsitektur AI-powered router + Continuous RAG Memory dan grounded portfolio context",
+        "Vercel Serverless Functions dengan proteksi CORS fail-closed, rate limit, dan validasi skrip pengujian API/UI",
+        "Dashboard observabilitas real-time pada Supabase PostgreSQL beserta kontrol autentikasi scrypt & Email OTP",
+        "Antarmuka optik Ferric Liquid Glass terkalibrasi Chrome & Firefox dengan kernel peta lensa terkompilasi Rust"
+      ],
+      techStack: ["React 19", "Prompt Engineering", "RAG Memory", "Tailwind CSS v4", "Vercel Serverless", "Supabase PostgreSQL"],
+      githubUrl: "https://github.com/Raflyf/RaflyfPorto",
+      demoUrl: "https://raflyf.vercel.app/",
+      stars: 2
+    },
+    {
       id: "spam-email-classifier",
       title: "Spam-Email Detection System",
       category: "ai-ml",
-      categoryLabel: "Machine Learning",
-      badge: "Thesis / ML Research",
-      description: "Machine Learning email classification and evaluation web platform. Compares Complement Naive Bayes (CNB) against XGBoost with Domain Adaptation to resolve Concept Drift in modern email datasets.",
-      longDescription: "Empirical research web application classifying spam vs ham emails built with Flask and modern web interfaces. Evaluates Complement Naive Bayes (tailored for imbalanced textual corpora) against gradient-boosted trees (XGBoost), featuring Domain Adaptation to mitigate Concept Drift, batch CSV evaluation, and interactive Confusion Matrix visualization.",
+      categoryLabel: "Machine Learning Research",
+      badge: "Thesis / ML Experiment",
+      description: "Aplikasi web evaluasi dan klasifikasi email spam skripsi S1 dengan Python, Flask, Scikit-Learn, dan XGBoost. Membandingkan Complement Naive Bayes vs XGBoost serta Domain Adaptation untuk mengatasi Concept Drift.",
+      longDescription: "Dikembangkan sebagai luaran riset skripsi S1 Informatika, aplikasi web berbasis Flask ini menguji dua model klasifikasi teks secara langsung: Complement Naive Bayes (CNB) yang dirancang untuk distribusi kelas tak seimbang dan XGBoost pada dataset email lintas era. Sistem mengimplementasikan Domain Adaptation untuk menekan penurunan akurasi akibat Concept Drift, mendukung evaluasi batch CSV, pengaturan rasio kelas, serta visualisasi Confusion Matrix dan F1-Score.",
       keyFeatures: [
-        "Performance benchmark: Complement Naive Bayes (CNB) vs XGBoost",
-        "Domain Adaptation implementation to mitigate Concept Drift phenomena",
-        "Batch dataset evaluation mode via .csv files for large-scale tests",
-        "Configurable class distribution tuning (10:90 up to 90:10 ratios)",
-        "Interactive Confusion Matrix, Precision, Recall, & F1-Score analytics"
+        "Benchmark terpisah Complement Naive Bayes (CNB) vs XGBoost tanpa mencampur model secara keliru",
+        "Penerapan Domain Adaptation untuk memitigasi Concept Drift antara dataset historis dan email modern",
+        "Mode pengujian teks instan (Quick Examples) serta evaluasi massal file dataset .csv",
+        "Penyesuaian fleksibel proporsi kelas data (10:90 hingga 90:10) saat eksperimen",
+        "Grafik interaktif Confusion Matrix, Precision, Recall, Akurasi, dan F1-Score berbasis Chart.js"
       ],
       techStack: ["Python", "Scikit-Learn", "XGBoost", "Flask", "Pandas", "Chart.js"],
       githubUrl: "https://github.com/Raflyf/Spam-Email",
@@ -305,58 +204,38 @@ export const PROJECTS_DATA_I18N = {
       id: "solar-system",
       title: "Tata Surya 3D - Simulasi Skala 1:1",
       category: "tools",
-      categoryLabel: "Computational Astronomy / WebGL",
-      badge: "Real-Scale NASA Simulation",
-      description: "True 1:1-scale 3D solar system simulator with authentic NASA/USGS/Hubble surface textures, backed by verified JPL ephemerides for accurate celestial motion.",
-      longDescription: "Educational astronomy project built on three.js modelling the Sun, 8 planets, 12 natural satellites, Saturn's rings with Cassini Division, a 2,400-rock asteroid belt, and a real Milky Way backdrop. Every distance and radius uses true 1:1 scale without enlargement - verified directly against JPL Horizons, IAU WGCCRE, and the HYG v3.8 catalogue. Planetary positions match within 0.0005°–0.15°, the Moon within 3–13 arcseconds, and all 16 eclipses are detected versus the NASA eclipse catalogue.",
+      categoryLabel: "3D WebGL & Prompt-Built",
+      badge: "Real-Scale Simulation",
+      description: "Simulator tata surya 3D berskala 1:1 di browser dengan Three.js ES Modules, tekstur permukaan NASA/USGS/Hubble, dan custom shader GLSL. Posisi benda langit diverifikasi terhadap efemeris JPL Horizons DE441 serta katalog HYG v3.8.",
+      longDescription: "Simulator astronomi berbasis Three.js dan JavaScript ES Modules yang dikembangkan menggunakan alur iterasi AI-assisted coding & prompt engineering untuk memodelkan Matahari, 8 planet, 12 satelit utama, cincin Saturnus dengan Divisi Cassini, serta sabuk 2.400 asteroid pada skala 1:1 sebenarnya. Shader GLSL kustom menangani transisi siang-malam Bumi, lampu kota, dan lapisan awan bergerak, dengan deviasi sudut planet 0,0005 sampai 0,15 derajat terhadap data JPL Horizons DE441.",
       keyFeatures: [
-        "Pure 1:1 scale with zero enlargement - measured verification vs JPL Horizons (angular deviation 0.0005°–0.15°)",
-        "Authentic high-resolution NASA/USGS/Hubble surface textures + crater-relief normal maps",
-        "Custom day/night Earth shader with city lights and drifting 8K cloud layer",
-        "Saturn's rings with Cassini Division (thickness, illumination, planet shadowing)",
-        "Keplerian ephemeris valid 1800–2050 + Laplace resonance Io-Europa-Ganymede (max deviation 0.018°)",
-        "Guided tour of the solar system with space navigation controls"
+        "Proporsi jarak dan radius skala 1:1 tanpa pembesaran dengan validasi terhadap efemeris JPL Horizons DE441 (0,0005-0,15 deg)",
+        "Tekstur permukaan asli NASA/USGS/Hubble resolusi tinggi serta normal map relief permukaan planet",
+        "Shader GLSL khusus Bumi siang/malam lengkap dengan efek pencahayaan kota dan atmosfer",
+        "Pemodelan cincin Saturnus ber-Divisi Cassini, sabuk 2.400 asteroid, dan latar bintang katalog HYG v3.8",
+        "Navigasi kamera bebas WASD + zoom permukaan ala penjelajah antariksa dan tur terpandu"
       ],
-      techStack: ["JavaScript ES Modules", "Three.js", "GLSL Shader", "JPL Horizons DE441", "IAU WGCCRE 2015", "HYG v3.8 Catalogue", "Node.js Build Pipeline"],
+      techStack: ["JavaScript ES Modules", "Three.js", "GLSL Shaders", "JPL Horizons DE441", "HYG v3.8", "AI-Assisted Dev"],
       githubUrl: "https://github.com/Raflyf/solar_system",
       demoUrl: "https://solarsystem3d-simulation.vercel.app/",
       stars: 1
     },
     {
-      id: "chat-bot",
-      title: "FreeAiBot (chat-bot)",
-      category: "ai-ml",
-      categoryLabel: "AI Agent & Multimodal",
-      badge: "WhatsApp & Telegram Agent",
-      description: "24/7 multimodal AI assistant on WhatsApp and Telegram featuring a 6-tier Cloud LLM failover chain plus optional Self-Hosted Local AI VPS, Whisper STT, TTS voice replies, and document analysis.",
-      longDescription: "FreeAiBot is a self-hosted multimodal AI agent built for 24/7 reliability across WhatsApp (Baileys & Meta Cloud API) and Telegram Bot API, powered by TypeScript, Vercel Serverless, and Supabase PostgreSQL. Features include a 6-tier Cloud failover chain (OpenCode Inference, Cloudflare Workers AI, Groq, DreamPrompting, OpenRouter, Google Gemini) plus optional Self-Hosted Local AI VPS (Ternary Bonsai 2 9B), persistent conversational memory with /salah corrections, Whisper STT transcription, Supertonic 3 / Gemini TTS voice notes, and JSONL/CSV fine-tuning dataset export.",
-      keyFeatures: [
-        "6-tier Cloud LLM failover (OpenCode, Cloudflare, Groq, DreamPrompting, OpenRouter, Gemini) + optional Local AI VPS",
-        "Full multimodality: vision image analysis, PDF/Word parsing, Whisper STT, and TTS voice replies",
-        "Prompt-completion dataset export pipeline (JSONL/CSV) ready for LLM fine-tuning",
-        "Persistent cross-session memory with real-time /salah interactive correction",
-        "Live per-key quota observability, adaptive cooldowns, and Supabase PostgreSQL telemetry dashboard"
-      ],
-      techStack: ["TypeScript", "Vercel Serverless", "Supabase PostgreSQL", "WhatsApp Baileys", "Telegram API", "Whisper AI"],
-      githubUrl: "https://github.com/Raflyf/chat-bot",
-      demoUrl: "https://free-chatbot-ai.vercel.app",
-      stars: 2
-    },
-    {
       id: "laser-pointer-ppt",
       title: "laser_pointer_PPT",
       category: "tools",
-      categoryLabel: "Computer Vision / IoT",
-      badge: "Interactive Remote",
-      description: "Contactless smartphone presentation remote controller using hardware gyroscope sensors and virtual touchpad via WebSockets (Flask-SocketIO) and PyAutoGUI.",
-      longDescription: "Transforms a laptop into an interactive presentation server and any modern smartphone into a low-latency touchpad and virtual laser pointer for PowerPoint slides. Uses native browser DeviceOrientationEvent without requiring external client app installations.",
+      categoryLabel: "Interactive Remote / WebSockets",
+      badge: "Touchless PPT Control",
+      description: "Pengendali presentasi PowerPoint dari browser smartphone tanpa kabel maupun aplikasi tambahan. Memakai Flask-SocketIO, PyAutoGUI, sensor gyroscope mobile, touchpad dua jari, pairing QR-code, dan token akses acak.",
+      longDescription: "Aplikasi berbasis Python Flask-SocketIO dan PyAutoGUI yang mengubah browser HP menjadi touchpad natural, pengendali slide, serta laser pointer virtual di layar laptop Windows. Dibangun untuk keperluan presentasi praktis dengan pemindaian QR-code lokal, kontrol gyroscope melalui DeviceOrientationEvent, dua mode laser pointer (Ctrl+L PowerPoint maupun overlay layar), dan token keamanan acak per sesi.",
       keyFeatures: [
-        "Virtual touchpad and mobile gyroscope orientation tracking",
-        "Ultra-low-latency real-time transmission over Flask-SocketIO",
-        "Rapid device pairing via local QR-code scanning",
-        "Access security enforced by dynamic cryptographically strong tokens"
+        "Touchpad responsif 1-jari & scroll 2-jari dari browser HP tanpa instalasi aplikasi tambahan",
+        "Transmisi kontrol real-time berlatensi rendah menggunakan WebSocket (Flask-SocketIO) dan PyAutoGUI",
+        "Kontrol kursor berbasis sensor orientasi gyroscope mobile dan navigasi slide Next/Prev/F5/Esc",
+        "Dua mode laser pointer: shortcut PowerPoint (Ctrl+L) serta mode overlay laser layar penuh",
+        "Pairing instan via QR code lokal dengan validasi token dinamis (secrets.token_urlsafe)"
       ],
-      techStack: ["Python", "Flask-SocketIO", "PyAutoGUI", "WebSockets", "JavaScript DeviceOrientation"],
+      techStack: ["Python", "Flask-SocketIO", "PyAutoGUI", "WebSockets", "DeviceOrientation API", "HTML/JS"],
       githubUrl: "https://github.com/Raflyf/laser_pointer_PPT",
       demoUrl: null,
       stars: 2
@@ -365,60 +244,83 @@ export const PROJECTS_DATA_I18N = {
       id: "fotokita-blur",
       title: "FotoKitaBlur",
       category: "tools",
-      categoryLabel: "Edge AI / Vision",
-      badge: "Interactive Privacy",
-      description: "Real-time browser-based hand gesture detection using MediaPipe Tasks Vision and OpenCV for camera privacy protection and interactive visual filters.",
-      longDescription: "Client-side Edge AI computer vision application operating entirely within the browser. Recognizes 2-finger gestures (V-Sign) to instantly obscure facial identity for video privacy, featuring an interactive gesture dictionary and a standalone Python OpenCV CLI.",
+      categoryLabel: "Computer Vision / Privacy",
+      badge: "Edge Vision Tool",
+      description: "Aplikasi deteksi gestur tangan via webcam untuk efek visual interaktif dan privasi wajah otomatis. Berjalan lokal di sisi klien menggunakan MediaPipe Tasks Vision (tanpa upload frame) serta dilengkapi aplikasi GUI Python/OpenCV.",
+      longDescription: "FotoKitaBlur mendeteksi gestur tangan secara langsung di perangkat pengguna memakai MediaPipe Tasks Vision di browser dan opsi aplikasi desktop Python/OpenCV (`gui_app.py`). Saat gestur dua jari (V-Sign / peace) terdeteksi, wajah di depan kamera disamarkan secara lokal demi privasi tanpa mengunggah frame ke server mana pun, sementara gestur hati satu/dua tangan atau gestur lain memicu animasi dan panel Kamus Gestur berbahasa Indonesia.",
       keyFeatures: [
-        "Local hand landmark and face tracking via MediaPipe Tasks Vision",
-        "Zero-leakage privacy: video frames processed locally without server upload",
-        "Integrated interactive gesture dictionary",
-        "Standalone fallback scripts powered by Python OpenCV"
+        "Deteksi landmark tangan dan wajah real-time secara lokal via MediaPipe Tasks Vision",
+        "Privasi terjaga: seluruh pemrosesan frame webcam berlangsung di perangkat tanpa unggah ke server",
+        "Sensor gestur interaktif: V-Sign (blur wajah otomatis) serta efek partikel emoji interaktif",
+        "Panel Kamus Gestur terintegrasi dan kontrol sensitivitas/intensitas blur",
+        "Tersedia versi GUI desktop Python/OpenCV mandiri lengkap dengan slider penyesuaian"
       ],
-      techStack: ["JavaScript", "MediaPipe Vision", "OpenCV", "Flask", "WebRTC"],
+      techStack: ["JavaScript", "MediaPipe Tasks Vision", "OpenCV Python", "Flask", "WebRTC"],
       githubUrl: "https://github.com/Raflyf/FotoKitaBlur",
       demoUrl: null,
       stars: 2
+    }
+  ],
+  en: [
+    {
+      id: "livelydesk",
+      title: "LivelyDesk",
+      category: "web",
+      categoryLabel: "Web Product Portal & Showcase",
+      badge: "Ecosystem Portal",
+      description: "Official unified web showcase and release portal for four native Rust applications across Windows and Android (WallpaperLive, TransparentBar, Ferric, and Ferric Android), built with React 19, TypeScript, and structured Prompt Engineering.",
+      longDescription: "LivelyDesk unifies documentation, visual showcases, and live GitHub Releases installers for four native Rust projects: WallpaperLive, TransparentBar, Ferric Desktop, and Ferric Android. Crafted with React 19, TypeScript, and Tailwind CSS v4 through AI-assisted workflows and clean prompt architecture, the portal ships bilingual ID/EN static routes, dual themes, and an interactive native vs software memory benchmark comparison.",
+      keyFeatures: [
+        "Unified product pages and documentation for WallpaperLive, TransparentBar, Ferric Desktop, and Ferric Android",
+        "Live app versions and Windows/Android download links synced from GitHub Releases metadata",
+        "Full Indonesian & English localization with SEO-friendly canonical and hreflang routes",
+        "Light/Dark theme switching (Cream & Ink Black) plus viewport-aware media preview controls",
+        "Interactive GPU vs software playback resource comparison built with clean client components"
+      ],
+      techStack: ["React 19", "TypeScript", "Vite", "Tailwind CSS v4", "Vercel Serverless", "Prompt Engineering"],
+      githubUrl: "https://github.com/Raflyf/LivelyDesk",
+      demoUrl: "https://livelydesk.vercel.app",
+      stars: 1
     },
     {
-      id: "web-portofolio",
-      title: "Bespoke Web Portfolio & AI Platform",
-      category: "web",
-      categoryLabel: "Frontend & Systems",
-      badge: "Live Production",
-      description: "Modern portfolio platform and interactive research lab built with React 19, Vite, Tailwind CSS v4 (Liquid Glassmorphism), Vercel Serverless, 6-Tier AI Gateway, and Supabase Telemetry & RAG Memory.",
-      longDescription: "High-performance bespoke portfolio web system with embedded AI intelligence and static SSR prerendering. Combines responsive React 19 components, 60fps Liquid Glassmorphism UI, interactive Terminal AI backed by a 6-tier Cloud + Local AI VPS failover router, Node.js serverless endpoints, and Supabase PostgreSQL observability telemetry.",
+      id: "ferric",
+      title: "Ferric",
+      category: "tools",
+      categoryLabel: "Native Rust Desktop & Android",
+      badge: "Windows + Android Audio",
+      description: "Local-first music player for Windows and Android forged on a shared Rust audio core. Built with AI-assisted Rust/Kotlin engineering: DirectX 11 Makepad & Jetpack Compose AGSL UI, lossless dual-deck audio, and Spotify & YT Music sync.",
+      longDescription: "Ferric pairs a native DirectX 11 Windows desktop client (Makepad + Windows 11 Acrylic) and a Jetpack Compose Android 9+ companion app (Oboe + AGSL optical Liquid Glass) over a shared pure-Rust audio core (v0.1.4). Developed with iterative AI-assisted architecture and prompt-driven refinement, Ferric delivers gapless FLAC/Opus/AAC/MP3 playback, 64-bit 10-band parametric EQ, two-way Spotify & YouTube Music sync, OpenSubsonic support, synced lyrics, Share Studio exports, and E2EE TOFU X25519 Ferric Connect.",
       keyFeatures: [
-        "Modern architecture: React 19, Vite, Tailwind CSS v4, and instant static SSR prerendering",
-        "Interactive Terminal AI with 6-Tier Cloud Failover + Local AI VPS & Continuous RAG Memory",
-        "Vercel Node.js serverless endpoints for multi-provider inference routing and live search",
-        "Supabase PostgreSQL database for visitor telemetry and forensic audit observability",
-        "60fps Liquid Glassmorphism aesthetic, Horizon Scrollytelling, and WCAG 2.2 AA compliance"
+        "Cross-platform native architecture sharing one Rust core across Windows (Makepad DirectX 11) and Android 9+ (Compose & Oboe)",
+        "Dual-deck gapless audio engine with 64-bit 10-band parametric EQ and 256-tap sinc resampling",
+        "Two-way Spotify (Free & Premium) and YouTube Music sync alongside local lossless libraries & OpenSubsonic",
+        "TOFU X25519 encrypted Ferric Connect playback handoff plus Share Studio Photo, MP4 Video & 3D Poster exports",
+        "Built iteratively via AI-assisted Rust & Kotlin workflows with fast SQLite indexing and zero Electron overhead"
       ],
-      techStack: ["React 19", "Vite", "Tailwind CSS", "Vercel Serverless", "Supabase PostgreSQL", "SSR Prerender"],
-      githubUrl: "https://github.com/Raflyf/RaflyfPorto",
-      demoUrl: "https://raflyf.vercel.app/",
-      stars: 2
+      techStack: ["Rust", "DirectX 11 / Makepad", "Kotlin / Jetpack Compose", "SQLite", "Spotify & YT Music Sync", "AI-Assisted Dev"],
+      githubUrl: "https://github.com/Raflyf/Ferric",
+      demoUrl: "https://livelydesk.vercel.app/ferric",
+      stars: 1
     },
     {
       id: "wallpaper-live",
       title: "WallpaperLive",
       category: "tools",
       categoryLabel: "Windows Desktop App",
-      badge: "Local Media Wallpapers",
-      description: "Native Windows app that turns local videos, GIFs, and images into desktop wallpapers. Supports per-display assignments, FPS controls, and automatic pause for fullscreen or maximized apps.",
-      longDescription: "WallpaperLive uses Rust, Win32, and libmpv to play local media on the desktop. Users can assign different wallpapers to each display, choose media from a thumbnail library, and control FPS, placement, and sound. Playback can pause automatically on battery power, session lock, or when another app fills the screen. Original media files stay in their existing locations.",
+      badge: "Live Wallpaper Rust",
+      description: "Native Windows live wallpaper engine built in Rust for local videos, GIFs, and images. Features per-monitor libmpv D3D11 playback, optional GPU SDR transcode caching, 3x3 thumbnail browsing, and auto-pause triggers.",
+      longDescription: "WallpaperLive uses Rust, Win32 APIs, and libmpv to run local video, GIF, and image files smoothly as Windows desktop wallpapers. Shaped through AI-assisted systems prototyping, it supports per-monitor media assignment, a 3x3 thumbnail library, optional 4K-to-SDR cache transcoding (NVENC/AMF/QSV or libx264), FPS & Fill/Fit controls, and automatic playback pauses during fullscreen apps, battery operation, or locked sessions.",
       keyFeatures: [
-        "Video, GIF, and image wallpapers from local files",
-        "Independent wallpaper assignments for each display",
-        "Thumbnail library with search and folder filtering",
-        "FPS, Fill/Fit placement, and sound controls",
-        "Automatic pause for fullscreen apps, battery power, and session lock"
+        "Hardware-accelerated D3D11 playback via libmpv for local MP4/WebM/GIF/image wallpapers",
+        "Independent wallpaper selection, scaling, FPS caps, and audio routing per display",
+        "Optional GPU SDR cache optimizer (NVENC, AMF, QSV, and libx264 fallback) with 5 quality presets",
+        "Smart auto-pause when fullscreen/maximized windows, battery mode, or session lock engage",
+        "Lightweight Smoked Acrylic UI with optional Desktop Day Clock widget and TransparentBar launcher"
       ],
-      techStack: ["Rust", "Win32", "libmpv", "D3D11"],
+      techStack: ["Rust", "Win32 API", "libmpv", "D3D11", "NVENC / AMF / QSV", "AI-Assisted Dev"],
       githubUrl: "https://github.com/Raflyf/WallpaperLive",
       demoUrl: "https://livelydesk.vercel.app/wallpaperlive",
-      stars: 2
+      stars: 3
     },
     {
       id: "transparent-bar",
@@ -426,59 +328,159 @@ export const PROJECTS_DATA_I18N = {
       category: "tools",
       categoryLabel: "Windows Desktop Utility",
       badge: "Transparent Taskbar",
-      description: "Native Rust utility that makes the Windows 10 and 11 taskbar transparent. Includes a gradient connector matching the edge of maximized windows, tray controls, and optional startup.",
-      longDescription: "TransparentBar runs in the system tray and handles legacy and XAML taskbars on x64 Windows. Its optional connector matches the colors along the edge of maximized windows, while the tray menu provides startup settings and GitHub release checks. Choosing Exit restores the saved taskbar appearance. Support depends on the Windows version and taskbar configuration.",
+      description: "Lightweight native Rust system-tray utility that makes Windows 10 and 11 taskbars cleanly transparent. Supports legacy and XAML taskbars, maximized-window color connectors, optional sign-in startup, and clean taskbar restoration.",
+      longDescription: "TransparentBar removes the solid taskbar backdrop on Windows 10 & 11 x64 while leaving pinned icons and system controls crisp. Built with Rust, Win32, and Windows XAML compatibility using AI-assisted Win32 debugging, it offers an optional gradient edge connector for maximized windows, versioned bridge DLL WiX installer upgrades, tray controls, GitHub release update checks, and full appearance restoration upon exit.",
       keyFeatures: [
-        "Taskbar transparency on Windows 10 and 11 x64",
-        "Gradient connector matching maximized-window edge colors",
-        "Native tray menu and optional startup at sign-in",
-        "Update checks through GitHub Releases",
-        "Saved taskbar appearance restored when choosing Exit"
+        "Clean taskbar transparency supporting both legacy and XAML Windows 10/11 x64 taskbars",
+        "Optional gradient & grid connector dynamically matching maximized window edge colors",
+        "Compact native system tray menu with optional startup at sign-in and clean Exit restore",
+        "Conflict-free versioned bridge DLL packaged in per-user WiX .msi installer and portable ZIP",
+        "Built-in GitHub Releases version check for straightforward manual updates"
       ],
-      techStack: ["Rust", "Win32", "Windows XAML", "Inno Setup"],
+      techStack: ["Rust", "Win32 API", "Windows XAML", "System Tray", "WiX MSI", "AI-Assisted Dev"],
       githubUrl: "https://github.com/Raflyf/TransparentBar",
       demoUrl: "https://livelydesk.vercel.app/transparentbar",
       stars: 1
     },
     {
-      id: "livelydesk",
-      title: "LivelyDesk",
-      category: "web",
-      categoryLabel: "Web Product Portal",
-      badge: "Desktop Suite Portal",
-      description: "Web product portal for the native Rust desktop suite (WallpaperLive, TransparentBar, and Ferric) with interactive previews, ID/EN localization, light/dark themes, and GitHub release downloads.",
-      longDescription: "LivelyDesk brings all three native Windows desktop applications (WallpaperLive, TransparentBar, and Ferric) into one React 19 and TypeScript portal. Visitors can watch demo videos, inspect app screenshots, explore features, and access downloads backed live by GitHub release metadata.",
+      id: "chat-bot",
+      title: "FreeAiBot (chat-bot)",
+      category: "ai-ml",
+      categoryLabel: "AI-Powered Agent & Multimodal",
+      badge: "WhatsApp & Telegram Bot",
+      description: "AI-powered 24/7 multimodal assistant for WhatsApp and Telegram built with TypeScript, Vercel Serverless, and Supabase PostgreSQL. Features contextual prompt engineering, 6-tier LLM failover, ~500ms Whisper STT, and document analysis.",
+      longDescription: "FreeAiBot is a 24/7 multimodal conversational AI assistant operating across WhatsApp (Meta Cloud API & Baileys paired with the native Rust tray watchdog Baileys Backup) and Telegram Bot API, backed by TypeScript, Vercel Serverless, and Supabase PostgreSQL. Guided by structured prompt engineering and contextual memory (/salah corrections), it orchestrates a 6-tier Cloud LLM failover chain plus optional Self-Hosted Local AI VPS, ~500ms Whisper audio transcription, TTS voice notes, Office/PDF parsing, and JSONL/CSV exports.",
       keyFeatures: [
-        "Product pages, demos, and screenshots for WallpaperLive, TransparentBar, and Ferric",
-        "Indonesian and English language switching",
-        "Light and dark theme options",
-        "Versions and download links sourced live from GitHub Releases",
-        "Smooth scrolling and video visibility controls"
+        "6-tier Cloud LLM failover (OpenCode, Cloudflare, Groq, DreamPrompting, OpenRouter, Gemini) + optional Local AI VPS",
+        "Designed with structured Prompt Engineering, isolated group modes (/mention, /nimbrung), and persistent user memory",
+        "Full multimodality: image vision, PDF/Word/Excel/PPT parsing, ~500ms Whisper STT, and TTS voice notes",
+        "Native Rust Windows tray watchdog (Baileys Backup) for local WhatsApp session continuity & reminders",
+        "JSONL/CSV conversation export pipeline and per-key quota monitoring via Supabase dashboard"
       ],
-      techStack: ["React 19", "TypeScript", "Vite", "Tailwind CSS", "Lenis"],
-      githubUrl: "https://github.com/Raflyf/LivelyDesk",
-      demoUrl: "https://livelydesk.vercel.app",
+      techStack: ["TypeScript", "Prompt Engineering", "Multi-LLM Failover", "Whisper AI", "Vercel Serverless", "Supabase PostgreSQL"],
+      githubUrl: "https://github.com/Raflyf/chat-bot",
+      demoUrl: "https://free-chatbot-ai.vercel.app",
+      stars: 2
+    },
+    {
+      id: "open-plagiarism-checker",
+      title: "OpenPlagiarismChecker",
+      category: "ai-ml",
+      categoryLabel: "AI / NLP Research",
+      badge: "Local NLP Engine",
+      description: "Privacy-first local NLP similarity checker for academic documents (PDF, DOCX, TXT). Pairs 5-word N-Gram Shingling with Multilingual Sentence Transformers to detect both exact overlap and contextual paraphrasing.",
+      longDescription: "OpenPlagiarismChecker is an independent open-source research engine built with Python, Flask, and PyTorch to inspect academic document similarity locally without sending drafts to proprietary clouds. It extracts text cleanly from PDF, DOCX, and TXT files, then pairs deterministic 5-word N-Gram Shingling with Multilingual Sentence Transformers semantic embeddings to cross-reference 15+ open academic repositories concurrently.",
+      keyFeatures: [
+        "Dual local NLP pipeline: 5-Word N-Gram Shingling (exact strings) + Multilingual Sentence Transformers (paraphrases)",
+        "Direct text extraction from PDF, DOCX, and TXT files on local storage",
+        "Concurrent querying across 15+ open academic literature sources (GARUDA, Neliti/OneSearch, BASE, OpenAlex, Semantic Scholar)",
+        "Transparent sentence-level similarity scoring built for reproducible academic exploration",
+        "Zero third-party document upload, preserving research draft privacy"
+      ],
+      techStack: ["Python", "Flask", "PyTorch", "Sentence-Transformers", "N-Gram Shingling", "NLP"],
+      githubUrl: "https://github.com/Raflyf/OpenPlagiarismChecker",
+      demoUrl: null,
+      stars: 4
+    },
+    {
+      id: "web-portofolio",
+      title: "RaflyfPorto - AI Web Portfolio",
+      category: "web",
+      categoryLabel: "AI-Powered Web Platform",
+      badge: "Live Production",
+      description: "Interactive portfolio platform combining React 19, Vite, Tailwind CSS v4, Vercel Serverless Functions, and Supabase PostgreSQL. Features a Prompt-Engineered AI Terminal, Continuous RAG Memory, and telemetry dashboard.",
+      longDescription: "RaflyfPorto serves as both an interactive portfolio and an AI Developer Lab engineered with React 19, Vite, Tailwind CSS v4, and static SSR prerendering. It embeds a prompt-engineered Terminal AI backed by multi-provider failover and Supabase RAG Memory, a PIN/OTP-secured observability dashboard, Ferric Liquid Glass optics with Rust-baked displacement maps, and an isolated regression test suite covering security and performance.",
+      keyFeatures: [
+        "React 19 + Vite + Tailwind CSS v4 frontend with static SSR prerendering and WCAG 2.2 AA accessibility",
+        "Grounded Terminal AI router with structured prompt engineering, multi-provider failover & Continuous RAG Memory",
+        "Fail-closed Vercel Node.js APIs with CORS strictness, persisted rate limiting & automated regression tests",
+        "Supabase PostgreSQL observability console authenticated via salted scrypt PIN & Email OTP",
+        "Calibrated Ferric Liquid Glass UI running across Chrome & Firefox using Rust-compiled lens displacement maps"
+      ],
+      techStack: ["React 19", "Prompt Engineering", "RAG Memory", "Tailwind CSS v4", "Vercel Serverless", "Supabase PostgreSQL"],
+      githubUrl: "https://github.com/Raflyf/RaflyfPorto",
+      demoUrl: "https://raflyf.vercel.app/",
+      stars: 2
+    },
+    {
+      id: "spam-email-classifier",
+      title: "Spam-Email Detection System",
+      category: "ai-ml",
+      categoryLabel: "Machine Learning Research",
+      badge: "Thesis / ML Experiment",
+      description: "Undergraduate thesis Machine Learning web app built in Python, Flask, Scikit-Learn, and XGBoost. Benchmarks Complement Naive Bayes vs XGBoost and applies Domain Adaptation to mitigate Concept Drift across modern email datasets.",
+      longDescription: "Built as an Informatics undergraduate thesis artifact, this Flask web application evaluates Complement Naive Bayes (tailored for imbalanced text corpora) separately against XGBoost on historical vs contemporary email sets. It implements Domain Adaptation to address Concept Drift, supports batch CSV dataset testing, flexible class ratio tuning (10:90 to 90:10), experiment logging, and interactive Chart.js Confusion Matrix metrics.",
+      keyFeatures: [
+        "Independent benchmark comparing Complement Naive Bayes (CNB) vs XGBoost across historical and modern corpora",
+        "Domain Adaptation workflow addressing real-world Concept Drift between email eras",
+        "Real-time text testing with Quick Examples plus bulk CSV evaluation mode",
+        "Flexible class distribution ratio controls (10:90 up to 90:10) and experiment history tracking",
+        "Interactive Confusion Matrix, Accuracy, Precision, Recall, and F1-Score visualizations via Chart.js"
+      ],
+      techStack: ["Python", "Scikit-Learn", "XGBoost", "Flask", "Pandas", "Chart.js"],
+      githubUrl: "https://github.com/Raflyf/Spam-Email",
+      demoUrl: null,
       stars: 1
     },
     {
-      id: "ferric",
-      title: "Ferric",
+      id: "solar-system",
+      title: "Tata Surya 3D - 1:1 Scale Simulation",
       category: "tools",
-      categoryLabel: "Windows Desktop App",
-      badge: "Rust Music Player",
-      description: "Native Rust Windows desktop music player powered by DirectX 11 GPU rendering (Makepad), a pure-Rust dual-deck lossless audio engine (FLAC/Opus/AAC/MP3), synced lyrics, and Spotify, YouTube Music, and OpenSubsonic integration.",
-      longDescription: "Ferric is a native Windows music player built entirely in Rust without Electron or WebView overhead. It pairs a DirectX 11 GPU-accelerated Makepad interface and Windows 11 Acrylic styling with a pure-Rust gapless dual-deck audio engine, SQLite library index, real-time synced lyrics, and integrated Spotify Free & Premium, YouTube Music, and OpenSubsonic/Navidrome streaming.",
+      categoryLabel: "3D WebGL & Prompt-Built",
+      badge: "Real-Scale Simulation",
+      description: "Browser-based 1:1 true-scale 3D solar system simulator using Three.js ES Modules, authentic NASA/USGS/Hubble imagery, custom GLSL shaders, and verified JPL Horizons DE441 ephemerides alongside HYG v3.8 stars.",
+      longDescription: "An educational WebGL astronomy simulator crafted with Three.js ES Modules through AI-assisted iterative coding and prompt engineering. Models the Sun, 8 planets, 12 major moons, Saturn's Cassini Division rings, and a 2,400-body asteroid belt at true 1:1 scale without exaggerated radii, pairing custom Earth day/night GLSL shaders with planetary positions cross-checked against JPL Horizons DE441 ephemerides (0.0005-0.15 deg deviation) and the HYG v3.8 catalog.",
       keyFeatures: [
-        "Native Rust DirectX 11 GPU UI via Makepad with Windows 11 Acrylic backdrop",
-        "Pure-Rust dual-deck audio engine supporting lossless FLAC, MP3, Opus, and AAC",
-        "Unified library integration for Spotify (Free & Premium), YouTube Music, and OpenSubsonic/Navidrome",
-        "Fast SQLite library indexing with real-time synced lyrics display",
-        "Native Windows SMTC media controls with lightweight non-Electron footprint"
+        "True 1:1 scale distances & radii cross-checked against JPL Horizons DE441 (0.0005-0.15 deg range)",
+        "Authentic high-resolution NASA/USGS/Hubble planetary textures and crater relief normal maps",
+        "Custom Earth day/night GLSL shader displaying city lights, atmosphere, and moving clouds",
+        "Cassini Division Saturnian ring geometry, 2,400-object asteroid belt, and HYG v3.8 star field",
+        "Free-flight WASD camera, surface-level mouse wheel zoom, satellite focus mode, and guided tours"
       ],
-      techStack: ["Rust", "DirectX 11", "Makepad", "SQLite", "Spotify API", "OpenSubsonic"],
-      githubUrl: "https://github.com/Raflyf/Ferric",
-      demoUrl: "https://livelydesk.vercel.app/ferric",
+      techStack: ["JavaScript ES Modules", "Three.js", "GLSL Shaders", "JPL Horizons DE441", "HYG v3.8", "AI-Assisted Dev"],
+      githubUrl: "https://github.com/Raflyf/solar_system",
+      demoUrl: "https://solarsystem3d-simulation.vercel.app/",
       stars: 1
+    },
+    {
+      id: "laser-pointer-ppt",
+      title: "laser_pointer_PPT",
+      category: "tools",
+      categoryLabel: "Interactive Remote / WebSockets",
+      badge: "Touchless PPT Control",
+      description: "Wireless smartphone browser controller and virtual laser pointer for PowerPoint without installing mobile apps. Powered by Flask-SocketIO WebSockets, PyAutoGUI, DeviceOrientation gyroscope tracking, QR pairing, and dynamic tokens.",
+      longDescription: "Turns a Windows laptop into a lightweight presentation host and any mobile browser into a low-latency touchpad and virtual laser pointer over local Wi-Fi. Built with Python Flask-SocketIO and PyAutoGUI, it features 1-finger cursor control, 2-finger inertial scrolling, gyroscope pointer tracking via DeviceOrientationEvent, two laser pointer modes (PowerPoint Ctrl+L or screen overlay), QR-code pairing, and cryptographically random session tokens.",
+      keyFeatures: [
+        "Mobile-first browser touchpad (1-finger cursor, 2-finger inertial scroll, tap & double-tap clicks) with zero app install",
+        "Low-latency bidirectional control via Flask-SocketIO WebSockets and PyAutoGUI automation",
+        "Optional mobile gyroscope cursor control via DeviceOrientationEvent and Next/Prev/F5/Esc controls",
+        "Dual laser pointer modes supporting PowerPoint native Ctrl+L or full-screen overlay",
+        "Instant QR-code LAN pairing protected by per-session random access tokens"
+      ],
+      techStack: ["Python", "Flask-SocketIO", "PyAutoGUI", "WebSockets", "DeviceOrientation API", "HTML/JS"],
+      githubUrl: "https://github.com/Raflyf/laser_pointer_PPT",
+      demoUrl: null,
+      stars: 2
+    },
+    {
+      id: "fotokita-blur",
+      title: "FotoKitaBlur",
+      category: "tools",
+      categoryLabel: "Computer Vision / Privacy",
+      badge: "Edge Vision Tool",
+      description: "Client-side webcam hand-gesture detection app combining MediaPipe Tasks Vision in the browser with a standalone Python/OpenCV GUI fallback. Triggers automatic privacy face blur on V-Sign gestures and playful visual effects locally.",
+      longDescription: "FotoKitaBlur detects hand gestures directly from a webcam stream on-device using MediaPipe Tasks Vision in the browser alongside an interactive Python OpenCV desktop app (`gui_app.py`). A two-finger V-Sign automatically obscures faces for camera privacy without transmitting frames externally, while heart and custom gestures trigger floating emoji/crown overlays backed by an integrated Indonesian gesture guide.",
+      keyFeatures: [
+        "Real-time hand gesture and face tracking locally via MediaPipe Tasks Vision",
+        "100% client-side privacy preservation with zero camera frames uploaded externally",
+        "V-Sign automatic face blur trigger plus interactive heart/hand gesture visual effects",
+        "Integrated Indonesian gesture dictionary with blur intensity and sensitivity sliders",
+        "Includes standalone Python OpenCV desktop GUI mode (gui_app.py)"
+      ],
+      techStack: ["JavaScript", "MediaPipe Tasks Vision", "OpenCV Python", "Flask", "WebRTC"],
+      githubUrl: "https://github.com/Raflyf/FotoKitaBlur",
+      demoUrl: null,
+      stars: 2
     }
   ]
 };
@@ -858,67 +860,67 @@ export const TIMELINE_DATA_I18N = {
   id: [
     {
       type: "education",
-      period: "2022 - 2026",
+      period: "Sep 2022 - Agu 2026",
       title: "Sarjana Komputer (S1 Informatika - IPK 3.93/4.00)",
-      institution: "Universitas Bina Sarana Informatika (UBSI), Kampus Sukabumi",
-      description: "Lulus dengan fokus riset kecerdasan buatan (NLP, Machine Learning, Computer Vision), arsitektur jaringan MikroTik (MTCNA), pemrograman Python & Rust, arsitektur basis data, dan rekayasa perangkat lunak."
+      institution: "Universitas Bina Sarana Informatika (UBSI), Sukabumi",
+      description: "Peserta IT Bootcamp Software Development & Network Security FTI UBSI (2024). Berfokus pada AI Application Engineering, Prompt Engineering, Machine Learning, Basis Data SQL, Jaringan Komputer (MTCNA), serta pengembangan perangkat lunak."
+    },
+    {
+      period: "Jan 2023 - Sekarang",
+      title: "Freelance IT Support & Workflow Automation",
+      institution: "Freelance - Cianjur, Indonesia",
+      description: "Merancang otomatisasi alur spreadsheet operasional (Google Sheets/Excel) untuk penghitungan ratecard, pelacakan invoice, dan rekapitulasi rapor sekolah guna mengurangi kesalahan manual, disertai instalasi Windows/Linux, diagnostik hardware, backup rutin, serta pemulihan data."
     },
     {
       period: "Feb - Jun 2024",
-      title: "Program Kampus Mengajar - Angkatan 7",
-      institution: "Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi (Kemendikbudristek RI)",
-      description: "Menyusun program kerja pelaksanaan kegiatan edukasi dan literasi digital selama 4 bulan, serta bertindak sebagai seksi dokumentasi media."
+      title: "Peserta Kampus Mengajar Angkatan 7",
+      institution: "Kemendikbudristek RI - Cianjur, Indonesia",
+      description: "Menjalankan program literasi digital dan adopsi teknologi bersama guru mitra selama penempatan 4 bulan, sekaligus mengelola dokumentasi media publikasi dan menyusun laporan evaluasi program kerja kementerian."
     },
     {
-      period: "2023 - 2024",
+      period: "Jan 2023 - Mei 2024",
       title: "Anggota Divisi Pendidikan - HIMAIF UBSI",
-      institution: "Himpunan Mahasiswa Informatika (HIMAIF)",
-      description: "Berpartisipasi merancang dan mengeksekusi kegiatan edukatif untuk mahasiswa informatika serta koordinasi seminar ke sekolah-sekolah."
+      institution: "Himpunan Mahasiswa Informatika (HIMAIF) UBSI - Sukabumi",
+      description: "Merancang dan menyelenggarakan workshop teknis serta program edukasi untuk meningkatkan kompetensi mahasiswa informatika, sekaligus mengoordinasikan seminar IT kampus dan edukasi teknologi ke sekolah mitra."
     },
     {
       period: "Agu - Sep 2023",
-      title: "Staf Magang Divisi Keuangan & Sistem",
-      institution: "Dinas Kelautan, Perikanan, dan Peternakan",
-      description: "Mengelola pembukuan kas data digital, riset alur keuangan instansi, dan sinkronisasi sistem administrasi pemerintahan."
-    },
-    {
-      period: "2023 - Sekarang",
-      title: "Freelance IT Support & System Optimization",
-      institution: "Jasa Mandiri / Komunitas Lokal",
-      description: "Melayani instalasi sistem operasi, pengecekan, perbaikan, dan optimasi performa perangkat keras/lunak komputer."
+      title: "Magang Administrasi & Sistem",
+      institution: "Dinas Kelautan, Perikanan, dan Peternakan - Cianjur",
+      description: "Melaksanakan pencatatan pembukuan kas digital dan arsip keuangan terstruktur untuk menjaga akurasi administrasi dinas, serta menyinkronkan data dokumen dan lembar pelaporan operasional internal."
     }
   ],
   en: [
     {
       type: "education",
-      period: "2022 - 2026",
-      title: "B.Sc. in Informatics (GPA 3.93/4.00)",
-      institution: "Bina Sarana Informatika University (UBSI), Sukabumi Campus",
-      description: "Graduated with research focus on Artificial Intelligence (NLP, Machine Learning, Computer Vision), MikroTik network architecture (MTCNA), Python & Rust systems programming, database design, and software engineering."
+      period: "Sep 2022 - Aug 2026",
+      title: "Bachelor of Informatics (S.Kom - GPA 3.93/4.00)",
+      institution: "Universitas Bina Sarana Informatika (UBSI), Sukabumi",
+      description: "Completed FTI UBSI Software Development & Network Security IT Bootcamp (2024). Focused on AI Application Engineering, Prompt Engineering, Machine Learning, SQL Databases, Computer Networks (MTCNA), and software engineering."
+    },
+    {
+      period: "Jan 2023 - Present",
+      title: "Freelance IT Support & Workflow Automation",
+      institution: "Freelance - Cianjur, Indonesia",
+      description: "Designed automated spreadsheet workflows (Google Sheets/Excel) for ratecard calculations, invoice tracking, and elementary report recapitulation to eliminate manual errors, alongside Windows/Linux deployments, hardware diagnostics, scheduled backups, and data recovery."
     },
     {
       period: "Feb - Jun 2024",
-      title: "Kampus Mengajar Program - Batch 7",
-      institution: "Ministry of Education, Culture, Research, and Technology (Kemendikbudristek RI)",
-      description: "Formulated educational programs and digital literacy activities across 4 months, while managing technical media documentation."
+      title: "Kampus Mengajar Batch 7 Participant",
+      institution: "Kemendikbudristek RI - Cianjur, Indonesia",
+      description: "Delivered structured digital literacy and technology adoption programs over a 4-month school placement with partner teachers, while managing publication documentation and evaluation reports for ministry milestones."
     },
     {
-      period: "2023 - 2024",
+      period: "Jan 2023 - May 2024",
       title: "Education Division Member - HIMAIF UBSI",
-      institution: "Informatics Student Association (HIMAIF)",
-      description: "Participated in designing and executing educational workshops for informatics students and coordinating tech seminars for local schools."
+      institution: "Informatics Student Association (HIMAIF) UBSI - Sukabumi",
+      description: "Designed and executed technical workshops and educational programs to strengthen Informatics student competencies, and coordinated campus IT seminars alongside technology outreach sessions for partner schools."
     },
     {
       period: "Aug - Sep 2023",
-      title: "Finance & Systems Division Intern",
-      institution: "Department of Marine Fisheries and Livestock",
-      description: "Managed digital bookkeeping workflows, audited administrative fund flow processes, and assisted local government administrative systems."
-    },
-    {
-      period: "2023 - Present",
-      title: "Freelance IT Support & System Optimization",
-      institution: "Independent Services / Local Community",
-      description: "Delivering operating system deployments, hardware diagnostics, repairs, and performance tuning for computing workstations."
+      title: "Administration & Systems Intern",
+      institution: "Department of Marine Affairs, Fisheries, and Livestock - Cianjur",
+      description: "Executed digital cash bookkeeping data entry and structured financial records to maintain departmental accuracy, and managed document archiving and administrative data synchronization across internal reporting sheets."
     }
   ]
 };

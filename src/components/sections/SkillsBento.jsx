@@ -4,31 +4,30 @@ import { useLanguage } from '../../context/LanguageContext.jsx';
 import Reveal from '../ui/Reveal.jsx';
 
 const MARQUEE_ROW_1 = [
-  "PyTorch Core",
-  "Multi-Provider LLM Failover",
-  "Sentence-Transformers",
-  "IndoBERT & RoBERTa",
-  "Whisper AI Audio",
-  "NLP Cosine Metrics",
-  "Scikit-Learn ML",
+  "Prompt Engineering",
+  "Gemini, Groq & OpenRouter",
+  "RAG & Context Architecture",
+  "PyTorch & Sentence-Transformers",
+  "OpenAI Whisper STT",
+  "Scikit-Learn & XGBoost",
   "MediaPipe Tasks Vision",
   "OpenCV Python",
-  "XGBoost & Naive Bayes",
+  "Three.js & GLSL Shaders",
   "Pandas & NumPy",
 ];
 
 const MARQUEE_ROW_2 = [
-  "Rust (Win32 & DirectX 11)",
-  "MikroTik RouterOS v7",
-  "MTCNA Certified",
-  "Static & Dynamic Routing",
-  "Firewall Filtering",
-  "Flask-SocketIO",
-  "Supabase Postgres RAG",
-  "TypeScript & Node.js",
-  "React 19 & Vite",
-  "RESTful APIs Architecture",
-  "Linux & Git Workflow",
+  "React 19 & TypeScript",
+  "Tailwind CSS & Vite",
+  "Vercel Serverless",
+  "Supabase PostgreSQL",
+  "Rust (Win32, D3D11, Oboe)",
+  "API Testing (Postman)",
+  "Manual & Integration QA",
+  "MikroTik RouterOS (MTCNA)",
+  "Google Sheets Automation",
+  "Windows / Linux Admin",
+  "Git & GitHub",
 ];
 
 export default function SkillsBento() {
@@ -135,7 +134,7 @@ export default function SkillsBento() {
             {t('skills.catMl')}
           </h3>
           <div className="flex flex-wrap gap-2 relative z-10">
-            {["Python 3", "PyTorch", "Prompt Engineering", "Sentence-Transformers", "Scikit-Learn", "XGBoost", "N-Gram Shingling", "Pandas", "NumPy"].map((tech, i) => (
+            {["Prompt Engineering", "LLM APIs (Gemini/Groq/OpenRouter)", "RAG Workflows", "PyTorch", "Sentence-Transformers", "Scikit-Learn & XGBoost", "Naive Bayes", "OpenAI Whisper", "Python 3"].map((tech, i) => (
               <span key={i} className="px-3.5 py-1.5 rounded-full stitch-skill-tag text-xs sm:text-sm text-zinc-200 font-medium">
                 {tech}
               </span>
@@ -143,7 +142,7 @@ export default function SkillsBento() {
           </div>
         </Reveal>
 
-        {/* Network & Infrastructure */}
+        {/* Testing, QA & IT Infrastructure */}
         <Reveal 
           delay={0.08}
           className="md:col-span-5 liquid-glass liquid-glass-hover p-7 sm:p-8 relative overflow-hidden group"
@@ -155,7 +154,7 @@ export default function SkillsBento() {
             {t('skills.catNet')}
           </h3>
           <div className="flex flex-wrap gap-2 relative z-10">
-            {["MikroTik RouterOS", "MTCNA Certified", "Static & Dynamic Routing", "Firewall Filter Rules", "Simple Queues (QoS)", "VLAN & Tunnels"].map((tech, i) => (
+            {["API Testing (Postman)", "Manual & Integration Testing", "Test Case & Bug Reporting", "MikroTik RouterOS (MTCNA)", "Windows / Linux Admin", "Workspace & Sheets Automation"].map((tech, i) => (
               <span key={i} className="px-3.5 py-1.5 rounded-full stitch-skill-tag text-xs sm:text-sm text-zinc-200 font-medium">
                 {tech}
               </span>
@@ -174,7 +173,7 @@ export default function SkillsBento() {
             {t('skills.catFullstack')}
           </h3>
           <div className="flex flex-wrap gap-2 relative z-10">
-            {["React 19", "TypeScript", "Rust (Win32/D3D11)", "Tailwind CSS v4", "Vite & Vercel Serverless", "Supabase PostgreSQL", "Node.js API", "Flask API"].map((tech, i) => (
+            {["React 19 & TypeScript", "JavaScript & Vite", "Tailwind CSS", "Flask & Node.js", "Vercel Serverless", "SQL & Supabase PostgreSQL", "Git & GitHub"].map((tech, i) => (
               <span key={i} className="px-3.5 py-1.5 rounded-full stitch-skill-tag text-xs sm:text-sm text-zinc-200 font-medium">
                 {tech}
               </span>
@@ -182,7 +181,7 @@ export default function SkillsBento() {
           </div>
         </Reveal>
 
-        {/* Computer Vision & Interactive Tools */}
+        {/* Native Rust, Vision & Realtime Tools */}
         <Reveal 
           delay={0.08}
           className="md:col-span-7 liquid-glass liquid-glass-hover p-7 sm:p-8 relative overflow-hidden group"
@@ -194,7 +193,7 @@ export default function SkillsBento() {
             {t('skills.catVision')}
           </h3>
           <div className="flex flex-wrap gap-2 relative z-10">
-            {["MediaPipe Tasks Vision", "OpenCV Python", "Flask-SocketIO", "WebSockets", "PyAutoGUI", "DeviceOrientation API"].map((tech, i) => (
+            {["Rust (Win32 / D3D11)", "Makepad & Jetpack Compose", "libmpv & Oboe", "MediaPipe Tasks Vision", "OpenCV Python", "Three.js & GLSL", "Flask-SocketIO & WebSockets", "PyAutoGUI"].map((tech, i) => (
               <span key={i} className="px-3.5 py-1.5 rounded-full stitch-skill-tag text-xs sm:text-sm text-zinc-200 font-medium">
                 {tech}
               </span>

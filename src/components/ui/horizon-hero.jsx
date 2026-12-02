@@ -22,132 +22,174 @@ import Reveal from "./Reveal.jsx";
 const HERO_SHOWCASE_PROJECTS_I18N = {
   id: [
     {
+      id: "livelydesk",
+      tag: "Portal Produk · Prompt-Built Web",
+      title: "LivelyDesk",
+      desc: "Portal showcase React 19 + TypeScript untuk empat utilitas native Rust lintas Windows dan Android dengan metadata rilis GitHub.",
+      spec: "React 19 & TypeScript"
+    },
+    {
+      id: "ferric",
+      tag: "Native Rust · Windows + Android",
+      title: "Ferric",
+      desc: "Pemutar musik local-first di atas inti Rust bersama (Makepad DX11 & Android Oboe AGSL) lewat pengembangan AI-assisted.",
+      spec: "Rust & DirectX 11"
+    },
+    {
+      id: "wallpaper-live",
+      tag: "Rust Desktop · libmpv D3D11",
+      title: "WallpaperLive",
+      desc: "Live wallpaper Windows native per monitor dengan cache GPU SDR opsional dan jeda otomatis saat fullscreen atau baterai.",
+      spec: "Rust & Win32 / libmpv"
+    },
+    {
+      id: "transparent-bar",
+      tag: "Rust Utility · Windows 10/11",
+      title: "TransparentBar",
+      desc: "Utilitas system tray ringan untuk transparansi taskbar legacy/XAML dengan connector warna jendela maximized.",
+      spec: "Rust & Windows XAML"
+    },
+    {
+      id: "chat-bot",
+      tag: "AI Agent · Prompt Engineering",
+      title: "FreeAiBot (chat-bot)",
+      desc: "Asisten AI multimodal WhatsApp & Telegram dengan failover 6-tier LLM, ~500ms Whisper STT, dan analisis dokumen.",
+      spec: "TypeScript & Multi-LLM"
+    },
+    {
       id: "open-plagiarism-checker",
-      tag: "NLP · Riset Mandiri",
+      tag: "NLP · Riset Lokal",
       title: "OpenPlagiarismChecker",
-      desc: "Mesin riset pemeriksa dokumen akademik lokal berbasis N-Gram Shingling dan Sentence Transformers.",
-      spec: "IndoBERT & N-Gram"
+      desc: "Pemeriksa kesamaan dokumen akademik lokal memakai 5-word N-Gram Shingling dan Multilingual Sentence Transformers.",
+      spec: "PyTorch & SBERT"
+    },
+    {
+      id: "web-portofolio",
+      tag: "AI-Powered Web & RAG",
+      title: "RaflyfPorto - AI Web Portfolio",
+      desc: "Platform portofolio interaktif React 19 + Vercel Serverless dengan Terminal AI ber-RAG Memory dan telemetri Supabase.",
+      spec: "React 19 & RAG AI"
     },
     {
       id: "spam-email-classifier",
       tag: "Machine Learning · Skripsi S1",
       title: "Spam-Email Detection System",
-      desc: "Evaluasi komparatif Complement Naive Bayes (CNB) vs XGBoost dengan mitigasi Concept Drift.",
+      desc: "Eksperimen klasifikasi Complement Naive Bayes vs XGBoost beserta Domain Adaptation untuk menangani Concept Drift.",
       spec: "CNB vs XGBoost"
     },
     {
+      id: "solar-system",
+      tag: "3D WebGL · AI-Assisted",
+      title: "Tata Surya 3D - Skala 1:1",
+      desc: "Simulator tata surya 3D skala 1:1 dengan shader GLSL, tekstur NASA/USGS, dan pengecekan efemeris JPL Horizons.",
+      spec: "Three.js & GLSL"
+    },
+    {
       id: "laser-pointer-ppt",
-      tag: "Computer Vision / IoT",
+      tag: "Realtime WebSockets",
       title: "laser_pointer_PPT",
-      desc: "Pengendali presentasi PowerPoint nirsentuh dari smartphone menggunakan sensor gyroscope dan WebSocket.",
-      spec: "Gyroscope & WebSockets"
+      desc: "Remote PowerPoint nirkabel langsung dari browser HP via sensor gyroscope, touchpad 2-jari, dan Flask-SocketIO.",
+      spec: "Flask-SocketIO & PyAutoGUI"
     },
     {
       id: "fotokita-blur",
-      tag: "Edge AI / Vision",
+      tag: "Computer Vision · Client Privacy",
       title: "FotoKitaBlur",
-      desc: "Deteksi gestur tangan realtime berbasis browser menggunakan MediaPipe Tasks Vision dan OpenCV.",
+      desc: "Deteksi gestur tangan webcam lokal di browser (MediaPipe Tasks Vision) dan Python OpenCV untuk blur privasi wajah.",
       spec: "MediaPipe & OpenCV"
-    },
-    {
-      id: "chat-bot",
-      tag: "AI Agent · WhatsApp & Telegram",
-      title: "FreeAiBot (chat-bot)",
-      desc: "Asisten AI multimodal 24/7 di WhatsApp & Telegram dengan failover otomatis 6-tier Cloud LLM + Local AI VPS, Whisper STT, dan balasan suara TTS.",
-      spec: "TypeScript & 6-Tier LLM"
-    },
-    {
-      id: "ferric",
-      tag: "Rust Desktop · DirectX 11",
-      title: "Ferric",
-      desc: "Pemutar musik desktop native Windows berbasis Rust & Makepad dengan mesin audio dual-deck lossless serta integrasi Spotify, YT Music, dan OpenSubsonic.",
-      spec: "Rust & DirectX 11"
-    },
-    {
-      id: "solar-system",
-      tag: "Computational Astronomy / WebGL",
-      title: "Tata Surya 3D - Skala 1:1",
-      desc: "Simulator tata surya 3D berskala 1:1 dengan tekstur asli NASA/USGS/Hubble dan efemeris JPL terverifikasi (selisih sudut 0,0005°–0,15°).",
-      spec: "Three.js & JPL Horizons"
-    },
-    {
-      id: "web-portofolio",
-      tag: "Frontend & Systems",
-      title: "Web Portofolio & AI Platform",
-      desc: "Arsitektur antarmuka web modern React 19, Vite, Tailwind CSS v4, SSR prerender, observabilitas telemetri, dan integrasi 6-tier AI Lab.",
-      spec: "React 19 & Tailwind v4"
     }
   ],
   en: [
     {
-      id: "open-plagiarism-checker",
-      tag: "NLP · Independent Research",
-      title: "OpenPlagiarismChecker",
-      desc: "Local research document similarity engine powered by 5-word N-Gram Shingling and Sentence Transformers.",
-      spec: "IndoBERT & N-Gram"
-    },
-    {
-      id: "spam-email-classifier",
-      tag: "Machine Learning · Bachelor Thesis",
-      title: "Spam-Email Detection System",
-      desc: "Comparative benchmark of Complement Naive Bayes vs XGBoost with Concept Drift Domain Adaptation.",
-      spec: "CNB vs XGBoost"
-    },
-    {
-      id: "laser-pointer-ppt",
-      tag: "Computer Vision / IoT",
-      title: "laser_pointer_PPT",
-      desc: "Contactless presentation remote using mobile gyroscope orientation and WebSockets.",
-      spec: "Gyroscope & WebSockets"
-    },
-    {
-      id: "fotokita-blur",
-      tag: "Edge AI / Vision",
-      title: "FotoKitaBlur",
-      desc: "Real-time client-side hand gesture and facial tracking via MediaPipe Tasks Vision & OpenCV.",
-      spec: "MediaPipe & OpenCV"
-    },
-    {
-      id: "chat-bot",
-      tag: "AI Agent · WhatsApp & Telegram",
-      title: "FreeAiBot (chat-bot)",
-      desc: "24/7 multimodal AI assistant on WhatsApp & Telegram with 6-tier Cloud LLM failover + optional Local AI VPS, Whisper STT, and TTS voice notes.",
-      spec: "TypeScript & 6-Tier LLM"
+      id: "livelydesk",
+      tag: "Product Portal · Prompt-Built Web",
+      title: "LivelyDesk",
+      desc: "Unified React 19 + TypeScript showcase portal for four native Rust utilities across Windows and Android synced to GitHub Releases.",
+      spec: "React 19 & TypeScript"
     },
     {
       id: "ferric",
-      tag: "Rust Desktop · DirectX 11",
+      tag: "Native Rust · Windows + Android",
       title: "Ferric",
-      desc: "Native Rust Windows music player powered by DirectX 11 Makepad UI, pure-Rust dual-deck lossless audio, and Spotify, YT Music & OpenSubsonic sync.",
+      desc: "Local-first music player sharing a pure-Rust audio core (Makepad DX11 & Android Oboe AGSL) built via AI-assisted workflows.",
       spec: "Rust & DirectX 11"
     },
     {
-      id: "solar-system",
-      tag: "Computational Astronomy / WebGL",
-      title: "3D Solar System - 1:1 Scale",
-      desc: "True 1:1-scale solar system simulator with authentic NASA/USGS/Hubble textures and verified JPL ephemerides (0.0005°–0.15° angular deviation).",
-      spec: "Three.js & JPL Horizons"
+      id: "wallpaper-live",
+      tag: "Rust Desktop · libmpv D3D11",
+      title: "WallpaperLive",
+      desc: "Native per-display Windows live wallpaper player with optional GPU SDR caching and fullscreen/battery auto-pause.",
+      spec: "Rust & Win32 / libmpv"
+    },
+    {
+      id: "transparent-bar",
+      tag: "Rust Utility · Windows 10/11",
+      title: "TransparentBar",
+      desc: "Lightweight system-tray utility for transparent legacy/XAML taskbars with dynamic maximized-window color connectors.",
+      spec: "Rust & Windows XAML"
+    },
+    {
+      id: "chat-bot",
+      tag: "AI Agent · Prompt Engineering",
+      title: "FreeAiBot (chat-bot)",
+      desc: "24/7 WhatsApp & Telegram multimodal AI agent featuring 6-tier LLM failover, ~500ms Whisper STT, and document analysis.",
+      spec: "TypeScript & Multi-LLM"
+    },
+    {
+      id: "open-plagiarism-checker",
+      tag: "NLP · Local Research",
+      title: "OpenPlagiarismChecker",
+      desc: "Local academic similarity analyzer pairing 5-word N-Gram Shingling with Multilingual Sentence Transformers embeddings.",
+      spec: "PyTorch & SBERT"
     },
     {
       id: "web-portofolio",
-      tag: "Frontend & Systems",
-      title: "Web Portfolio & AI Platform",
-      desc: "Modern bespoke web architecture built with React 19, Vite, Tailwind CSS v4, static SSR prerender, integrated 6-tier AI lab, and real-time telemetry.",
-      spec: "React 19 & Tailwind v4"
+      tag: "AI-Powered Web & RAG",
+      title: "RaflyfPorto - AI Web Portfolio",
+      desc: "Interactive React 19 + Vercel Serverless portfolio platform integrating Prompt-Engineered Terminal AI, RAG memory, and telemetry.",
+      spec: "React 19 & RAG AI"
+    },
+    {
+      id: "spam-email-classifier",
+      tag: "Machine Learning · Thesis",
+      title: "Spam-Email Detection System",
+      desc: "Comparative ML experiment evaluating Complement Naive Bayes vs XGBoost with Domain Adaptation for Concept Drift.",
+      spec: "CNB vs XGBoost"
+    },
+    {
+      id: "solar-system",
+      tag: "3D WebGL · AI-Assisted",
+      title: "Tata Surya 3D - 1:1 Scale",
+      desc: "True 1:1-scale 3D solar system simulator using Three.js, GLSL shaders, NASA imagery, and JPL Horizons verification.",
+      spec: "Three.js & GLSL"
+    },
+    {
+      id: "laser-pointer-ppt",
+      tag: "Realtime WebSockets",
+      title: "laser_pointer_PPT",
+      desc: "Touchless mobile browser remote & virtual laser pointer for PowerPoint using gyroscope input and Flask-SocketIO.",
+      spec: "Flask-SocketIO & PyAutoGUI"
+    },
+    {
+      id: "fotokita-blur",
+      tag: "Computer Vision · Client Privacy",
+      title: "FotoKitaBlur",
+      desc: "Local browser & Python OpenCV webcam hand-gesture detector performing on-device privacy face blurring.",
+      spec: "MediaPipe & OpenCV"
     }
   ]
 };
 
 const STACK_BADGES = [
-  { name: "PyTorch", icon: Hexagon },
-  { name: "Transformers", icon: Triangle },
+  { name: "Prompt Engineering", icon: Sparkles },
+  { name: "Multi-Provider LLM", icon: Cpu },
   { name: "Rust & DirectX 11", icon: Cpu },
-  { name: "MikroTik", icon: Command },
-  { name: "OpenCV", icon: Ghost },
-  { name: "Supabase", icon: Gem },
-  { name: "React 19", icon: Cpu },
-  { name: "Multi-Tier LLM", icon: Sparkles },
-  { name: "Flask & WebSockets", icon: Command }
+  { name: "React 19 & TypeScript", icon: Command },
+  { name: "PyTorch & NLP", icon: Hexagon },
+  { name: "Scikit-Learn & XGBoost", icon: Triangle },
+  { name: "OpenCV & MediaPipe", icon: Ghost },
+  { name: "Supabase PostgreSQL", icon: Gem },
+  { name: "Postman & QA Testing", icon: Command }
 ];
 
 // Isolated clock sub-component so 1-second ticks never re-render HorizonHero during scroll

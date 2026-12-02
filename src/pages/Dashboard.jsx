@@ -1058,7 +1058,7 @@ export default function Dashboard({ isStitch = true } = {}) {
       else if (target.includes('solar')) projMap['Tata Surya 3D (1:1 Scale)']++;
       else if (target.includes('ferric') || target.includes('wallpaper') || target.includes('transparent') || target.includes('livelydesk')) projMap['Ferric & LivelyDesk Suite']++;
       else if (target.includes('laser') || target.includes('ppt') || target.includes('fotokita')) projMap['Laser PPT & FotoKitaBlur']++;
-      else if (target.includes('portofolio') || target.includes('portfolio') || target.includes('dashboard') || target.includes('telemetry')) projMap['Web Portfolio & AI Lab']++;
+      else if (target.includes('web-portofolio') || target.includes('raflyfporto') || target.includes('portofolio') || target.includes('portfolio') || target.includes('dashboard') || target.includes('telemetry')) projMap['Web Portfolio & AI Lab']++;
     });
 
     const sorted = Object.entries(projMap).map(([name, count]) => ({

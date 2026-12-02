@@ -11,7 +11,7 @@ export default function AboutSection() {
   const pillars = [
     {
       icon: Brain,
-      title: 'AI & NLP Research',
+      title: t('about.pillarAiTitle'),
       desc: t('about.pillarAiDesc'),
       color: 'text-indigo-400',
       bg: 'bg-indigo-500/15',
@@ -19,7 +19,7 @@ export default function AboutSection() {
     },
     {
       icon: Network,
-      title: 'Network & Systems',
+      title: t('about.pillarNetTitle'),
       desc: t('about.pillarNetDesc'),
       color: 'text-cyan-400',
       bg: 'bg-cyan-500/15',
@@ -27,7 +27,7 @@ export default function AboutSection() {
     },
     {
       icon: Eye,
-      title: 'Computer Vision',
+      title: t('about.pillarVisionTitle'),
       desc: t('about.pillarVisionDesc'),
       color: 'text-purple-400',
       bg: 'bg-purple-500/15',
@@ -35,7 +35,7 @@ export default function AboutSection() {
     },
     {
       icon: ShieldCheck,
-      title: 'Full-Stack & Security',
+      title: t('about.pillarFullstackTitle'),
       desc: t('about.pillarFullstackDesc'),
       color: 'text-emerald-400',
       bg: 'bg-emerald-500/15',
@@ -67,22 +67,22 @@ export default function AboutSection() {
           <p className="relative z-10">
             {language === 'id' ? (
               <>
-                Saya adalah seorang Software & AI Application Engineer dan lulusan <strong>{profile.degree}</strong> di <strong>{profile.institution}</strong> yang mendalami bidang <strong>Kecerdasan Buatan (Multi-Provider LLM, NLP, Machine Learning, Computer Vision)</strong> serta <strong>Aplikasi Desktop Rust & Arsitektur Web Modern</strong>.
+                Saya adalah seorang AI Application & Software Engineer dan lulusan <strong>{profile.degree}</strong> di <strong>{profile.institution}</strong>, pemegang sertifikasi <strong>BNSP Analis Program</strong> serta <strong>MikroTik MTCNA</strong>. Saya berfokus membangun aplikasi berbantuan AI (<em>AI-powered applications</em>) dan otomatisasi alur kerja dengan <strong>Python, TypeScript, React, SQL, dan Rust</strong>.
               </>
             ) : (
               <>
-                I am a Software & AI Application Engineer and graduate of <strong>{profile.degree}</strong> at <strong>{profile.institution}</strong>, specializing in <strong>Artificial Intelligence (Multi-Provider LLM, NLP, Machine Learning, Computer Vision)</strong> as well as <strong>Native Rust Desktop Apps & Modern Web Systems</strong>.
+                I am an AI Application & Software Engineer and graduate of <strong>{profile.degree}</strong> at <strong>{profile.institution}</strong>, holding <strong>BNSP Program Analyst</strong> and <strong>MikroTik MTCNA</strong> credentials. I focus on building AI-powered applications and automation workflows using <strong>Python, TypeScript, React, SQL, and Rust</strong>.
               </>
             )}
           </p>
           <p className="relative z-10">
             {language === 'id' ? (
               <>
-                Melalui proyek riset seperti <strong>OpenPlagiarismChecker</strong>, saya mengembangkan alternatif mesin pemeriksa dokumen akademik yang menggabungkan pencocokan eksak <em>N-Gram Shingling</em> dan embedding semantik <em>Sentence Transformers</em> tanpa kompromi privasi data. Di bidang klasifikasi, saya merancang evaluasi model <em>Complement Naive Bayes vs XGBoost</em> serta metode <em>Domain Adaptation</em> untuk mengatasi <em>Concept Drift</em> pada email spam modern.
+                Sebagian besar proyek saya dikembangkan memakai pendekatan <em>Prompt Engineering</em> yang terarah serta integrasi multi-provider LLM: mulai dari agen multimodal <strong>FreeAiBot</strong>, riset lokal <strong>OpenPlagiarismChecker</strong> &amp; <strong>Spam-Email</strong>, hingga portal web <strong>LivelyDesk</strong> dan aplikasi native Rust (<strong>Ferric</strong>, <strong>WallpaperLive</strong>, <strong>TransparentBar</strong>).
               </>
             ) : (
               <>
-                Through research initiatives such as <strong>OpenPlagiarismChecker</strong>, I engineer privacy-preserving academic document similarity engines combining exact <em>N-Gram Shingling</em> with semantic <em>Sentence Transformers</em> embeddings. In machine learning classification, I designed comparative evaluations between <em>Complement Naive Bayes and XGBoost</em> alongside <em>Domain Adaptation</em> techniques to resolve <em>Concept Drift</em> in contemporary email datasets.
+                Most of my builds leverage structured <em>Prompt Engineering</em> and multi-provider LLM integrations, spanning the multimodal agent <strong>FreeAiBot</strong>, local NLP/ML engines (<strong>OpenPlagiarismChecker</strong> &amp; <strong>Spam-Email</strong>), the <strong>LivelyDesk</strong> portal, and native Rust apps (<strong>Ferric</strong>, <strong>WallpaperLive</strong>, <strong>TransparentBar</strong>).
               </>
             )}
           </p>
