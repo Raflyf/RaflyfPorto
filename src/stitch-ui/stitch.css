@@ -97,15 +97,8 @@ html.stitch-active body > #root > div > .min-h-screen.bg-background {
   overflow-y: visible !important;
 }
 
-/* Isolate layout & stacking context on non-fixed glass panels for zero-shutter compositing. */
-.stitch-liquid-theme .liquid-glass:not(.absolute):not(.fixed):not([role="listbox"]):not([role="dialog"]),
-.stitch-liquid-theme .liquid-glass-strong:not(.absolute):not(.fixed):not([role="listbox"]):not([role="dialog"]),
-.stitch-dashboard-container .liquid-glass:not(.absolute):not(.fixed):not([role="listbox"]):not([role="dialog"]),
-.stitch-dashboard-container .liquid-glass-strong:not(.absolute):not(.fixed):not([role="listbox"]):not([role="dialog"]) {
-  contain: layout style;
-  backface-visibility: hidden;
-  isolation: isolate;
-}
+/* Zero-flicker glass surfaces: avoid backface-visibility:hidden / isolation:isolate / contain:layout
+   which trigger Chromium D3D11 SVG backdrop-filter cache drops on scroll and hover. */
 
 /* --------------------------------------------------------------------------
    2. Ferric Optical Crystal Glass Primitives + Zero-Mask 45-Degree Specular Rim
@@ -205,7 +198,6 @@ html.stitch-active body > #root > div > .min-h-screen.bg-background {
 .stitch-liquid-theme header.liquid-glass-nav,
 .stitch-liquid-theme header .liquid-glass-nav {
   position: relative;
-  isolation: isolate;
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.025) 38%, rgba(255, 255, 255, 0) 76%, rgba(186, 230, 253, 0.08) 100%),
     linear-gradient(135deg, rgba(186, 230, 253, 0.05) 0%, rgba(14, 19, 30, 0.26) 52%, rgba(10, 15, 26, 0.36) 100%) !important;
@@ -226,12 +218,13 @@ html.stitch-active body > #root > div > .min-h-screen.bg-background {
     0 3px 10px 0 rgba(0, 0, 0, 0.26) !important;
 }
 
-/* Marquee Horizontal Glass Capsule Rail (2 lens FBOs instead of 44 moving pill FBOs) */
+/* Marquee Horizontal Glass Capsule Rail (decoupled static lens layer behind GPU marquee track) */
 .stitch-marquee-rail {
   position: relative;
-  isolation: isolate;
-  contain: layout style;
-  backface-visibility: hidden;
+  border-radius: 9999px !important;
+}
+
+.stitch-marquee-rail-glass {
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.025) 38%, rgba(255, 255, 255, 0) 76%, rgba(186, 230, 253, 0.07) 100%),
     linear-gradient(135deg, rgba(186, 230, 253, 0.045) 0%, rgba(14, 20, 33, 0.24) 52%, rgba(10, 15, 27, 0.34) 100%) !important;
@@ -254,7 +247,6 @@ html.stitch-active body > #root > div > .min-h-screen.bg-background {
 /* Scroll Storyline Floating Vertical Rail (Vertical Ferric Lens Capsule) */
 .stitch-storyline-rail {
   position: relative;
-  isolation: isolate;
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.025) 34%, rgba(255, 255, 255, 0) 76%, rgba(186, 230, 253, 0.075) 100%),
     linear-gradient(135deg, rgba(16, 21, 34, 0.30) 0%, rgba(10, 15, 27, 0.42) 100%) !important;
@@ -337,7 +329,6 @@ footer,
 /* 4a. Capsule Switcher Container (Projects, Certificates & Dashboard Time Filters) */
 .stitch-capsule-group {
   position: relative;
-  isolation: isolate;
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.025) 40%, rgba(186, 230, 253, 0.07) 100%),
     linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(15, 20, 32, 0.28) 100%) !important;
@@ -734,7 +725,6 @@ button.stitch-btn-glass:active,
 /* Mobile Liquid Glass Sheet */
 .stitch-nav-mobile-sheet {
   position: relative;
-  isolation: isolate;
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.025) 36%, rgba(186, 230, 253, 0.07) 100%),
     linear-gradient(135deg, rgba(16, 20, 32, 0.36) 0%, rgba(10, 15, 26, 0.48) 100%) !important;
@@ -845,7 +835,6 @@ button.stitch-btn-glass:active,
    -------------------------------------------------------------------------- */
 .stitch-terminal-window {
   position: relative;
-  isolation: isolate;
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.02) 34%, rgba(186, 230, 253, 0.065) 100%),
     linear-gradient(135deg, rgba(16, 20, 32, 0.28) 0%, rgba(10, 15, 26, 0.38) 100%) !important;
@@ -1027,7 +1016,7 @@ button.stitch-btn-glass:active,
      Ferric Android optical liquid glass refraction.
    -------------------------------------------------------------------------- */
 html.ferric-lens-active .stitch-glass-nav,
-html.ferric-lens-active .stitch-marquee-rail,
+html.ferric-lens-active .stitch-marquee-rail-glass,
 html.ferric-lens-active .stitch-footer {
   -webkit-backdrop-filter: url(#ferric-lens-nav) !important;
   backdrop-filter: url(#ferric-lens-nav) !important;
@@ -1172,20 +1161,20 @@ html.stitch-active .stitch-terminal-dock {
 .stitch-liquid-theme .reveal-init:not(.revealed),
 .stitch-dashboard-container .reveal-init:not(.revealed) {
   opacity: 1 !important;
-  transform: translate3d(var(--rv-x, 0px), var(--rv-y, 44px), 0) !important;
+  transform: translate3d(var(--rv-x, 0px), var(--rv-y, 40px), 0) !important;
   transition: none !important;
 }
 
 .stitch-liquid-theme .reveal-init.reveal-from-top:not(.revealed),
 .stitch-dashboard-container .reveal-init.reveal-from-top:not(.revealed) {
-  transform: translate3d(var(--rv-x, 0px), calc(var(--rv-y, 44px) * -1), 0) !important;
+  transform: translate3d(var(--rv-x, 0px), calc(var(--rv-y, 40px) * -1), 0) !important;
 }
 
 .stitch-liquid-theme .reveal-init.revealed,
 .stitch-dashboard-container .reveal-init.revealed {
   opacity: 1 !important;
-  transform: translate3d(0, 0, 0) !important;
-  transition: transform var(--rv-duration, 0.64s) cubic-bezier(0.16, 1, 0.3, 1) var(--rv-delay, 0s) !important;
+  transform: none !important;
+  transition: transform var(--rv-duration, 0.60s) cubic-bezier(0.16, 1, 0.3, 1) var(--rv-delay, 0s) !important;
 }
 
 .stitch-liquid-theme .reveal-init.revealed.liquid-glass-hover:hover,

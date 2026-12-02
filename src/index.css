@@ -130,11 +130,13 @@
   html {
     background-color: #080b11;
     color-scheme: dark;
+    overflow-x: clip;
+    scroll-behavior: auto;
   }
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 }
 
@@ -226,15 +228,9 @@
 
 /* Hover lift + glow transition - pair with .liquid-glass or .liquid-glass-strong */
 .liquid-glass-hover {
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-              border-color 0.25s ease,
-              box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-              background 0.25s ease;
-  backface-visibility: hidden;
-}
-
-.liquid-glass-hover:not(.reveal-init) {
-  transform: translateZ(0);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.24s ease,
+              box-shadow 0.26s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .liquid-glass-hover:hover {
@@ -303,19 +299,18 @@
    ========================================================================== */
 .reveal-init {
   opacity: 1;
-  transform: translate3d(var(--rv-x, 0px), var(--rv-y, 56px), 0);
-  backface-visibility: hidden;
+  transform: translate3d(var(--rv-x, 0px), var(--rv-y, 40px), 0);
   transition: none !important;
 }
 
 .reveal-init.reveal-from-top {
-  transform: translate3d(var(--rv-x, 0px), calc(var(--rv-y, 56px) * -1), 0);
+  transform: translate3d(var(--rv-x, 0px), calc(var(--rv-y, 40px) * -1), 0);
 }
 
 .reveal-init.revealed {
   opacity: 1;
-  transform: translateZ(0);
-  transition: transform var(--rv-duration, 0.78s) cubic-bezier(0.16, 1, 0.3, 1) var(--rv-delay, 0s);
+  transform: none;
+  transition: transform var(--rv-duration, 0.60s) cubic-bezier(0.16, 1, 0.3, 1) var(--rv-delay, 0s);
 }
 
 .reveal-init.revealed.liquid-glass-hover:hover {
@@ -426,27 +421,6 @@ textarea:focus-visible,
   outline: 2px solid rgba(34, 211, 238, 0.9);
   outline-offset: 2px;
   border-radius: 0.5rem;
-}
-
-/* Lenis Smooth Scroll Inertia Physics Engine */
-html.lenis, html.lenis body {
-  height: auto;
-}
-
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-
-.lenis.lenis-smooth [data-lenis-prevent] {
-  overscroll-behavior: contain;
-}
-
-.lenis.lenis-stopped {
-  overflow: hidden;
-}
-
-.lenis.lenis-scrolling iframe {
-  pointer-events: none;
 }
 
 /* Hide OS native scrollbar globally while preserving full scrolling capabilities */

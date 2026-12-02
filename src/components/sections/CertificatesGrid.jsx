@@ -89,9 +89,9 @@ export default function CertificatesGrid() {
         </p>
       </Reveal>
 
-      {/* Filter Tabs */}
-      <Reveal delay={0.06} className="flex justify-center mb-12">
-        <div className="stitch-capsule-group">
+      {/* Filter Tabs (Reveal directly on capsule -> zero transforming ancestor over SVG backdrop-filter) */}
+      <div className="flex justify-center mb-12">
+        <Reveal delay={0.06} className="stitch-capsule-group">
           {filterTabs.map(tab => (
             <button
               key={tab.id}
@@ -108,8 +108,8 @@ export default function CertificatesGrid() {
               {tab.label}
             </button>
           ))}
-        </div>
-      </Reveal>
+        </Reveal>
+      </div>
 
       {/* Cards Grid - Unified GPU Reveal per-card */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

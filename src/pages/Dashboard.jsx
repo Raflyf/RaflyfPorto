@@ -1607,13 +1607,13 @@ export default function Dashboard({ isStitch = true } = {}) {
         {/* ========================================================================= */}
         {/* 1. 5 BENTO KPI METRIC CARDS WITH TIME RANGE FILTER */}
         {/* ========================================================================= */}
-        <Reveal as="section" className="space-y-4">
+        <section className="space-y-4">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
             <div className="flex items-center gap-2">
               <Activity className="w-4 h-4 text-cyan-400" />
               <h2 className="text-base font-bold text-white">{t('dashboard.kpi.title')}</h2>
             </div>
-            <div className={isStitch ? 'stitch-capsule-group text-[11px] font-mono' : 'flex items-center gap-1 bg-black/40 p-1 rounded-xl border border-white/10 text-[11px] font-mono'}>
+            <Reveal className={isStitch ? 'stitch-capsule-group text-[11px] font-mono' : 'flex items-center gap-1 bg-black/40 p-1 rounded-xl border border-white/10 text-[11px] font-mono'}>
               {[
                 { id: 'today', label: t('dashboard.ranges.today') },
                 { id: '7d', label: t('dashboard.ranges.7d') },
@@ -1633,12 +1633,12 @@ export default function Dashboard({ isStitch = true } = {}) {
                   {tab.label}
                 </button>
               ))}
-            </div>
+            </Reveal>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
             {/* Card 1: Page Views */}
-            <div className="p-5 liquid-glass liquid-glass-hover flex flex-col justify-between relative overflow-hidden group">
+            <Reveal delay={0} className="p-5 liquid-glass liquid-glass-hover flex flex-col justify-between relative overflow-hidden group">
               <div className="flex items-center justify-between mb-2">
                 <span className="text-xs font-medium text-zinc-400">{t('dashboard.kpi.views')}</span>
                 <div className="w-9 h-9 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
@@ -1649,10 +1649,10 @@ export default function Dashboard({ isStitch = true } = {}) {
               <div className="text-[10px] font-mono text-emerald-400 mt-1 flex items-center gap-1">
                 <TrendingUp className="w-3 h-3" /> Live Visitor Impressions
               </div>
-            </div>
+            </Reveal>
 
             {/* Card 2: Unique Visitors */}
-            <div className="p-5 liquid-glass liquid-glass-hover flex flex-col justify-between relative overflow-hidden group">
+            <Reveal delay={0.04} className="p-5 liquid-glass liquid-glass-hover flex flex-col justify-between relative overflow-hidden group">
               <div className="flex items-center justify-between mb-2">
                 <span className="text-xs font-medium text-zinc-400">{t('dashboard.kpi.visitors')}</span>
                 <div className="w-9 h-9 rounded-xl bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-400">
@@ -1663,10 +1663,10 @@ export default function Dashboard({ isStitch = true } = {}) {
               <div className="text-[10px] font-mono text-purple-400 mt-1 flex items-center gap-1">
                 <Users className="w-3 h-3" /> Unique Session IDs
               </div>
-            </div>
+            </Reveal>
 
             {/* Card 3: Link Clicks */}
-            <div className="p-5 liquid-glass liquid-glass-hover flex flex-col justify-between relative overflow-hidden group">
+            <Reveal delay={0.08} className="p-5 liquid-glass liquid-glass-hover flex flex-col justify-between relative overflow-hidden group">
               <div className="flex items-center justify-between mb-2">
                 <span className="text-xs font-medium text-zinc-400">{t('dashboard.kpi.clicks')}</span>
                 <div className="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
@@ -1677,10 +1677,10 @@ export default function Dashboard({ isStitch = true } = {}) {
               <div className="text-[10px] font-mono text-emerald-400 mt-1 flex items-center gap-1">
                 <MousePointerClick className="w-3 h-3" /> External & UI Actions
               </div>
-            </div>
+            </Reveal>
 
             {/* Card 4: Contact Conversions */}
-            <div className="p-5 liquid-glass liquid-glass-hover flex flex-col justify-between relative overflow-hidden group">
+            <Reveal delay={0.12} className="p-5 liquid-glass liquid-glass-hover flex flex-col justify-between relative overflow-hidden group">
               <div className="flex items-center justify-between mb-2">
                 <span className="text-xs font-medium text-zinc-400">{t('dashboard.kpi.conversions')}</span>
                 <div className="w-9 h-9 rounded-xl bg-pink-500/15 border border-pink-500/30 flex items-center justify-center text-pink-400">
@@ -1691,10 +1691,10 @@ export default function Dashboard({ isStitch = true } = {}) {
               <div className="text-[10px] font-mono text-pink-400 mt-1 flex items-center gap-1">
                 <MessageSquare className="w-3 h-3" /> WA & Email Inquiries
               </div>
-            </div>
+            </Reveal>
 
             {/* Card 5: Interactivity Ratio */}
-            <div className="p-5 liquid-glass liquid-glass-hover flex flex-col justify-between relative overflow-hidden group">
+            <Reveal delay={0.16} className="p-5 liquid-glass liquid-glass-hover flex flex-col justify-between relative overflow-hidden group">
               <div className="flex items-center justify-between mb-2">
                 <span className="text-xs font-medium text-zinc-400">{language === 'id' ? 'Rasio Interaktivitas' : 'Interactivity Ratio'}</span>
                 <div className="w-9 h-9 rounded-xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-400">
@@ -1705,16 +1705,16 @@ export default function Dashboard({ isStitch = true } = {}) {
               <div className="text-[10px] font-mono text-indigo-400 mt-1 flex items-center gap-1">
                 <TrendingUp className="w-3 h-3" /> Action to View Rate
               </div>
-            </div>
+            </Reveal>
           </div>
-        </Reveal>
+        </section>
 
         {/* ========================================================================= */}
         {/* 2. TOP ROW CHARTS: TRAFFIC VELOCITY & CLICK DISTRIBUTION */}
         {/* ========================================================================= */}
-        <Reveal as="section" className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Chart 1: Traffic Velocity Line Chart */}
-          <div className="lg:col-span-7 p-6 liquid-glass space-y-4">
+          <Reveal className="lg:col-span-7 p-6 liquid-glass space-y-4">
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
               <div>
                 <h3 className="text-sm font-bold text-white flex items-center gap-2">
@@ -1744,10 +1744,10 @@ export default function Dashboard({ isStitch = true } = {}) {
             <div className="h-64 w-full">
               <Line data={lineChartData} options={chartOptions} />
             </div>
-          </div>
+          </Reveal>
 
           {/* Chart 2: Link Click Distribution Bar Chart */}
-          <div className="lg:col-span-5 p-6 liquid-glass space-y-4">
+          <Reveal delay={0.06} className="lg:col-span-5 p-6 liquid-glass space-y-4">
             <div className="flex justify-between items-center">
               <div>
                 <h3 className="text-sm font-bold text-white flex items-center gap-2">
@@ -1761,19 +1761,19 @@ export default function Dashboard({ isStitch = true } = {}) {
             <div className="h-64 w-full">
               <Bar data={barChartData} options={barChartOptions} plugins={[alwaysShowDataLabelPlugin]} />
             </div>
-          </div>
-        </Reveal>
+          </Reveal>
+        </section>
 
         {/* ========================================================================= */}
         {/* 3. 4-CARD INTELLIGENCE GRID: PLATFORM, PROJECTS, CERTS, REFERRERS */}
         {/* ========================================================================= */}
-        <Reveal as="section" className="space-y-4">
+        <section className="space-y-4">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
             <div className="flex items-center gap-2">
               <Radar className="w-4 h-4 text-indigo-500 dark:text-indigo-400" />
               <h2 className="text-base font-bold text-zinc-900 dark:text-white">{language === 'id' ? 'Analisis Intelijen Platform & Konten' : 'Platform & Content Intelligence'}</h2>
             </div>
-            <div className={isStitch ? 'stitch-capsule-group text-[11px] font-mono' : 'flex items-center gap-1 bg-zinc-200/80 dark:bg-black/40 p-1 rounded-xl border border-zinc-300/80 dark:border-white/10 text-[11px] font-mono'}>
+            <Reveal className={isStitch ? 'stitch-capsule-group text-[11px] font-mono' : 'flex items-center gap-1 bg-zinc-200/80 dark:bg-black/40 p-1 rounded-xl border border-zinc-300/80 dark:border-white/10 text-[11px] font-mono'}>
               {[
                 { id: 'today', label: t('dashboard.ranges.today') },
                 { id: '7d', label: t('dashboard.ranges.7d') },
@@ -1792,12 +1792,12 @@ export default function Dashboard({ isStitch = true } = {}) {
                   {tab.label}
                 </button>
               ))}
-            </div>
+            </Reveal>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {/* Intel Card 1: Rasio Perangkat */}
-            <div className="p-6 liquid-glass flex flex-col justify-between space-y-4">
+            <Reveal delay={0} className="p-6 liquid-glass flex flex-col justify-between space-y-4">
               <div className="flex items-center justify-between">
                 <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-700 dark:text-zinc-300 flex items-center gap-1.5">
                   <Smartphone className="w-3.5 h-3.5 text-cyan-500 dark:text-cyan-400" />
@@ -1823,10 +1823,10 @@ export default function Dashboard({ isStitch = true } = {}) {
                   <span className="font-mono text-emerald-700 dark:text-emerald-300 font-semibold">{deviceStats.tabletPct}% ({deviceStats.tablet})</span>
                 </div>
               </div>
-            </div>
+            </Reveal>
 
             {/* Intel Card 2: Repositori Proyek Unggulan */}
-            <div className="p-6 liquid-glass flex flex-col justify-between space-y-4">
+            <Reveal delay={0.05} className="p-6 liquid-glass flex flex-col justify-between space-y-4">
               <div className="flex items-center justify-between">
                 <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-700 dark:text-zinc-300 flex items-center gap-1.5">
                   <Layers className="w-3.5 h-3.5 text-purple-500 dark:text-purple-400" />
@@ -1853,10 +1853,10 @@ export default function Dashboard({ isStitch = true } = {}) {
                   </div>
                 ))}
               </div>
-            </div>
+            </Reveal>
 
             {/* Intel Card 3: Sertifikat Paling Diminati */}
-            <div className="p-6 liquid-glass flex flex-col justify-between space-y-4">
+            <Reveal delay={0.10} className="p-6 liquid-glass flex flex-col justify-between space-y-4">
               <div className="flex items-center justify-between">
                 <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-700 dark:text-zinc-300 flex items-center gap-1.5">
                   <Award className="w-3.5 h-3.5 text-emerald-500 dark:text-emerald-400" />
@@ -1883,10 +1883,10 @@ export default function Dashboard({ isStitch = true } = {}) {
                   </div>
                 ))}
               </div>
-            </div>
+            </Reveal>
 
             {/* Intel Card 4: Saluran Trafik & Referrer */}
-            <div className="p-6 liquid-glass flex flex-col justify-between space-y-4">
+            <Reveal delay={0.15} className="p-6 liquid-glass flex flex-col justify-between space-y-4">
               <div className="flex items-center justify-between">
                 <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-700 dark:text-zinc-300 flex items-center gap-1.5">
                   <Globe className="w-3.5 h-3.5 text-indigo-500 dark:text-indigo-400" />
@@ -1913,9 +1913,9 @@ export default function Dashboard({ isStitch = true } = {}) {
                   </div>
                 ))}
               </div>
-            </div>
+            </Reveal>
           </div>
-        </Reveal>
+        </section>
 
         {/* ========================================================================= */}
         {/* 4. AI MODELS MULTI-TIER MATRIX & INFERENCE MONITORING */}

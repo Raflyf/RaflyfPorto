@@ -231,10 +231,10 @@ export default function HorizonHero() {
       if (Math.abs(progress - lastProgress) < 0.0005) return;
       lastProgress = progress;
       if (heroTextRef.current) {
-        heroTextRef.current.style.transform = `translate3d(0, ${(progress * 56).toFixed(2)}px, 0)`;
+        heroTextRef.current.style.transform = progress <= 0.001 ? "" : `translate3d(0, ${(progress * 56).toFixed(2)}px, 0)`;
       }
       if (showcaseRef.current) {
-        showcaseRef.current.style.transform = `translate3d(0, ${(progress * -40).toFixed(2)}px, 0)`;
+        showcaseRef.current.style.transform = progress <= 0.001 ? "" : `translate3d(0, ${(progress * -40).toFixed(2)}px, 0)`;
       }
     });
   }, []);
@@ -272,7 +272,7 @@ export default function HorizonHero() {
           {/* Left Column: Hero Content */}
           <div 
             ref={heroTextRef}
-            className="lg:col-span-7 will-change-transform"
+            className="lg:col-span-7"
           >
             <Reveal className="flex flex-col justify-center space-y-8">
               <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
@@ -322,7 +322,7 @@ export default function HorizonHero() {
           {/* Right Column: Dynamic Project Showcase Deck & Carousel */}
           <div 
             ref={showcaseRef}
-            className="lg:col-span-5 space-y-6 will-change-transform"
+            className="lg:col-span-5 space-y-6"
             onMouseEnter={() => setIsPaused(true)}
             onMouseLeave={() => setIsPaused(false)}
             onFocus={() => setIsPaused(true)}

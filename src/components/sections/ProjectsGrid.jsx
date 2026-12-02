@@ -151,9 +151,9 @@ export default function ProjectsGrid() {
         </p>
       </Reveal>
 
-      {/* Filter Tabs */}
-      <Reveal delay={0.06} className="flex justify-center mb-12">
-        <div className="stitch-capsule-group">
+      {/* Filter Tabs (Reveal directly on capsule -> zero transforming ancestor over SVG backdrop-filter) */}
+      <div className="flex justify-center mb-12">
+        <Reveal delay={0.06} className="stitch-capsule-group">
           {[
             { id: 'all', label: t('projects.tabAll') },
             { id: 'ai-ml', label: t('projects.tabAi') },
@@ -175,8 +175,8 @@ export default function ProjectsGrid() {
               {tab.label}
             </button>
           ))}
-        </div>
-      </Reveal>
+        </Reveal>
+      </div>
 
       {/* Featured Project Showcase Card (HANYA tampil pada tab 'Semua Proyek') */}
       {featuredProject && (
@@ -258,7 +258,7 @@ export default function ProjectsGrid() {
           <Reveal 
             key={project.id}
             delay={(index % 2) * 0.08}
-            className="liquid-glass liquid-glass-hover p-7 group flex flex-col justify-between"
+            className="liquid-glass liquid-glass-hover p-7 relative overflow-hidden group flex flex-col justify-between"
           >
             <div className="space-y-4">
               <div className="flex items-center justify-between">
