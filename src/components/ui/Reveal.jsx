@@ -1,51 +1,88 @@
 import React, { useEffect, useRef } from 'react';
 
 /**
- * Shared One-Shot IntersectionObserver Pool with rAF-Batched Writes
- * - Uses one observer (`rootMargin: '140px 0px'`) across the page to pre-promote
- *   and smoothly reveal cards just before viewport entry.
- * - Latches `.revealed` once visible and immediately unobserves the element,
- *   eliminating offscreen layer teardown, GPU raster re-uploads, and scroll-back
- *   compositor flicker across both Chrome and Firefox WebRender.
- * - Marks `.reveal-settled` once the entrance transform finishes so settled cards
- *   incur zero transition checks during fast scrolling.
+ * Dual-Observer Hysteresis Scroll Reveal Pool (60/120fps Compositor-Only)
+ * - `enterObserver` (`rootMargin: '0px 0px -40px 0px'`) triggers `.revealed` once the
+ *   element crosses ~40px inside the visible viewport so entrance motion is clearly seen.
+ * - `resetObserver` (`rootMargin: '180px 0px 180px 0px'`) resets `.revealed` only after
+ *   the element has scrolled >180px completely off-screen, preserving smooth bidirectional
+ *   (down & up) reveal motion while eliminating boundary jitter and mid-viewport churn.
+ * - Marks `.reveal-settled` on `transitionend` so resting cards carry zero transition cost.
  */
-let sharedObserver = null;
+let enterObserver = null;
+let resetObserver = null;
 const footerCache = typeof WeakMap !== 'undefined' ? new WeakMap() : null;
-const revealedNodes = typeof WeakSet !== 'undefined' ? new WeakSet() : null;
-const pendingWrites = new Set();
+const settleTimers = typeof WeakMap !== 'undefined' ? new WeakMap() : null;
+const pendingWrites = new Map();
 let flushRaf = 0;
+
+function clearSettleTimer(el) {
+  if (!settleTimers) return;
+  const prev = settleTimers.get(el);
+  if (prev) {
+    if (prev.timer) clearTimeout(prev.timer);
+    if (prev.onDone) el.removeEventListener('transitionend', prev.onDone);
+    settleTimers.delete(el);
+  }
+}
 
 function markSettledOnFinish(el) {
   if (!el || el.classList.contains('reveal-settled')) return;
+  clearSettleTimer(el);
+
   const onDone = (event) => {
     if (event && event.target !== el) return;
-    el.removeEventListener('transitionend', onDone);
-    el.classList.add('reveal-settled');
-  };
-  el.addEventListener('transitionend', onDone);
-  if (typeof window !== 'undefined' && typeof window.setTimeout === 'function') {
-    window.setTimeout(() => {
-      if (!el.isConnected) return;
-      el.removeEventListener('transitionend', onDone);
+    clearSettleTimer(el);
+    if (el.classList.contains('revealed')) {
       el.classList.add('reveal-settled');
-    }, 900);
+    }
+  };
+
+  el.addEventListener('transitionend', onDone);
+  let timer = 0;
+  if (typeof window !== 'undefined' && typeof window.setTimeout === 'function') {
+    timer = window.setTimeout(() => {
+      if (!el.isConnected) return;
+      clearSettleTimer(el);
+      if (el.classList.contains('revealed')) {
+        el.classList.add('reveal-settled');
+      }
+    }, 850);
+  }
+  if (settleTimers) {
+    settleTimers.set(el, { timer, onDone });
   }
 }
 
 function flushWrites() {
   flushRaf = 0;
-  pendingWrites.forEach((el) => {
+  pendingWrites.forEach(({ reveal, fromTop }, el) => {
     if (!el.isConnected) return;
-    if (revealedNodes) revealedNodes.add(el);
-    if (!el.classList.contains('revealed')) {
-      el.classList.add('revealed');
+    if (reveal) {
+      if (!el.classList.contains('revealed')) {
+        el.classList.remove('reveal-settled');
+        el.classList.add('revealed');
+        markSettledOnFinish(el);
+      }
+    } else {
+      clearSettleTimer(el);
+      if (el.classList.contains('revealed') || el.classList.contains('reveal-settled')) {
+        el.classList.remove('revealed', 'reveal-settled');
+      }
+      const hasTop = el.classList.contains('reveal-from-top');
+      if (hasTop !== fromTop) {
+        el.classList.toggle('reveal-from-top', fromTop);
+      }
     }
-    el.classList.remove('reveal-from-top');
-    markSettledOnFinish(el);
-    sharedObserver?.unobserve(el);
   });
   pendingWrites.clear();
+}
+
+function scheduleWrite(el, state) {
+  pendingWrites.set(el, state);
+  if (!flushRaf) {
+    flushRaf = requestAnimationFrame(flushWrites);
+  }
 }
 
 function getIsFooterItem(el) {
@@ -55,44 +92,58 @@ function getIsFooterItem(el) {
   return val;
 }
 
-function getSharedObserver() {
-  if (sharedObserver) {
-    return sharedObserver;
+function getObservers() {
+  if (enterObserver && resetObserver) {
+    return { enter: enterObserver, reset: resetObserver };
   }
 
-  sharedObserver = new IntersectionObserver(
+  enterObserver = new IntersectionObserver(
     (entries) => {
-      let dirty = false;
       for (let i = 0; i < entries.length; i++) {
         const entry = entries[i];
+        if (!entry.isIntersecting && entry.intersectionRatio <= 0) continue;
+
         const el = entry.target;
-
-        if (entry.isIntersecting || entry.intersectionRatio > 0) {
-          const vh = entry.rootBounds ? entry.rootBounds.height : 800;
-          const visiblePx = entry.intersectionRect ? entry.intersectionRect.height : 0;
-          if (
-            getIsFooterItem(el) ||
-            entry.intersectionRatio >= 0.02 ||
-            visiblePx >= 16 ||
-            entry.boundingClientRect.height > vh * 0.45
-          ) {
-            pendingWrites.add(el);
-            dirty = true;
-          }
+        const vh = entry.rootBounds ? entry.rootBounds.height : 800;
+        const visiblePx = entry.intersectionRect ? entry.intersectionRect.height : 0;
+        if (
+          getIsFooterItem(el) ||
+          entry.intersectionRatio >= 0.04 ||
+          visiblePx >= 28 ||
+          entry.boundingClientRect.height > vh * 0.45
+        ) {
+          scheduleWrite(el, { reveal: true, fromTop: false });
         }
-      }
-
-      if (dirty && !flushRaf) {
-        flushRaf = requestAnimationFrame(flushWrites);
       }
     },
     {
-      threshold: [0, 0.02],
-      rootMargin: '140px 0px',
+      threshold: [0, 0.04, 0.12],
+      rootMargin: '0px 0px -40px 0px',
     }
   );
 
-  return sharedObserver;
+  resetObserver = new IntersectionObserver(
+    (entries) => {
+      for (let i = 0; i < entries.length; i++) {
+        const entry = entries[i];
+        const el = entry.target;
+        if (!entry.isIntersecting && entry.intersectionRatio <= 0) {
+          scheduleWrite(el, {
+            reveal: false,
+            fromTop: entry.boundingClientRect.top < 0,
+          });
+        } else if (getIsFooterItem(el) && entry.boundingClientRect.top < (window.innerHeight || 800)) {
+          scheduleWrite(el, { reveal: true, fromTop: false });
+        }
+      }
+    },
+    {
+      threshold: 0,
+      rootMargin: '180px 0px 180px 0px',
+    }
+  );
+
+  return { enter: enterObserver, reset: resetObserver };
 }
 
 export default function Reveal({
@@ -113,18 +164,21 @@ export default function Reveal({
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el) return undefined;
 
-    if ((revealedNodes && revealedNodes.has(el)) || typeof IntersectionObserver === 'undefined') {
+    if (typeof IntersectionObserver === 'undefined') {
       el.classList.add('revealed', 'reveal-settled');
-      return;
+      return undefined;
     }
 
-    const io = getSharedObserver();
-    io.observe(el);
+    const { enter, reset } = getObservers();
+    enter.observe(el);
+    reset.observe(el);
     return () => {
       pendingWrites.delete(el);
-      io.unobserve(el);
+      clearSettleTimer(el);
+      enter.unobserve(el);
+      reset.unobserve(el);
     };
   }, [amount]);
 

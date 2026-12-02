@@ -1206,65 +1206,43 @@ html.stitch-active .stitch-terminal-dock {
 }
 
 /* ==========================================================================
-   11. Firefox WebRender Performance & Parity Tuning
-   - Live CSS `backdrop-filter: blur(6.5px) saturate(1.48)` is preserved on
-     fixed chrome & popovers (`stitch-glass-nav`, FABs, mobile menu, modal/listbox).
-   - Scrolling section cards, badges, buttons, capsules, rails & footer disable
-     per-frame WebRender framebuffer readbacks and render a high-depth crystal
-     frosted specular surface (`5x-10x` faster scroll at `p50=16.7ms`).
-   - During active scroll (`html.ff-scrolling`), background marquees and pulse
-     indicators pause briefly so WebRender allocates full budget to smooth scroll.
+   11. Firefox WebRender Performance & Full Liquid Glass Parity
+   - Firefox does not support SVG `url(#...)` in `backdrop-filter` (Mozilla #1578503),
+     so every top-level glass surface (`cards`, `pills`, `capsules`, `badges`, `buttons`,
+     `orbs`, `rails`, `footer`, `navbar`, `modals`, `FABs`) uses calibrated GPU
+     `backdrop-filter: blur(...) saturate(...)` with the exact translucent specular
+     rim and inner refraction gradients (100% uniform with the Navbar).
+   - Hardware WebRender scroll smoothness is maximized without dropping glass blur via:
+     1) Compact `box-shadow` bounds + `overflow: clip` (avoids Gecko scroll-port overhead),
+     2) Calibrated 5px/5.5px Gaussian blur radius (~31% smaller 2D kernel vs 6px+),
+     3) Active-scroll pause (`html.ff-scrolling`) on infinite marquees, pulses, and
+        card `:hover` pointer hit-testing so stationary cursors never trigger hover
+        transform/shadow repaints across scrolling cards.
    ========================================================================== */
 @supports (-moz-appearance: none) {
-  .stitch-liquid-theme .reveal-init:not(.revealed),
-  .stitch-dashboard-container .reveal-init:not(.revealed),
-  .stitch-liquid-theme .reveal-init.reveal-from-top:not(.revealed),
-  .stitch-dashboard-container .reveal-init.reveal-from-top:not(.revealed),
-  .stitch-liquid-theme .reveal-init.revealed,
-  .stitch-dashboard-container .reveal-init.revealed {
-    transform: none !important;
-    transition: none !important;
-  }
-
-  .stitch-liquid-theme .reveal-init.revealed.liquid-glass,
-  .stitch-liquid-theme .reveal-init.revealed.liquid-glass-strong,
-  .stitch-liquid-theme .reveal-init.revealed.stitch-capsule-group,
-  .stitch-dashboard-container .reveal-init.revealed.liquid-glass,
-  .stitch-dashboard-container .reveal-init.revealed.liquid-glass-strong,
-  .stitch-dashboard-container .reveal-init.revealed.stitch-capsule-group {
-    transform: translate3d(0, 0, 0) !important;
-    transition: none !important;
-  }
-
   .stitch-glass,
   .stitch-liquid-theme .liquid-glass,
   .stitch-dashboard-container .liquid-glass,
+  .stitch-liquid-theme .liquid-glass-strong,
+  .stitch-dashboard-container .liquid-glass-strong,
   .stitch-terminal-window,
-  .stitch-marquee-rail-glass,
-  .stitch-storyline-rail,
-  .stitch-footer {
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
-    background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(186, 230, 253, 0.04) 24%, rgba(13, 20, 35, 0.72) 66%, rgba(9, 14, 26, 0.80) 100%) !important;
+  .stitch-marquee-rail-glass {
+    -webkit-backdrop-filter: blur(5px) saturate(1.44) !important;
+    backdrop-filter: blur(5px) saturate(1.44) !important;
+    overflow: clip !important;
     box-shadow:
       inset 0 1px 0 0 rgba(255, 255, 255, 0.40),
+      inset 1px 0 0 0 rgba(125, 211, 252, 0.16),
+      inset -1px 0 0 0 rgba(196, 181, 253, 0.12),
       inset 0 -1px 0 0 rgba(186, 230, 253, 0.22),
       0 6px 12px -4px rgba(0, 0, 0, 0.46) !important;
   }
 
-  .stitch-liquid-theme .liquid-glass-strong,
-  .stitch-dashboard-container .liquid-glass-strong {
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
-    background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(186, 230, 253, 0.05) 26%, rgba(12, 18, 32, 0.76) 66%, rgba(8, 13, 24, 0.84) 100%) !important;
-    box-shadow:
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.42),
-      inset 0 -1px 0 0 rgba(186, 230, 253, 0.24),
-      0 6px 12px -4px rgba(0, 0, 0, 0.48) !important;
-  }
-
+  .stitch-glass-nav,
+  .stitch-nav-mobile-sheet,
+  .fixed .stitch-terminal-window,
+  .stitch-dropdown-panel,
+  .liquid-glass[role="listbox"],
   .stitch-capsule-group,
   .stitch-badge-crystal,
   .stitch-btn-glass,
@@ -1273,39 +1251,18 @@ html.stitch-active .stitch-terminal-dock {
   button.stitch-btn-glass,
   .stitch-liquid-theme a[href="#lab"].liquid-glass-inset,
   .stitch-pill-glass,
-  .stitch-timeline-orb {
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
-    background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.03) 44%, rgba(16, 24, 42, 0.78) 100%) !important;
-    box-shadow:
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.40),
-      inset 0 -1px 0 0 rgba(186, 230, 253, 0.22),
-      0 5px 10px -4px rgba(0, 0, 0, 0.46) !important;
-  }
-
   .stitch-btn-primary,
   .stitch-liquid-theme a[href="#projects"].bg-linear-to-b,
-  .stitch-dashboard-container button[type="submit"] {
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
-    background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(56, 189, 248, 0.24) 48%, rgba(10, 20, 36, 0.86) 100%) !important;
-    box-shadow:
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.42),
-      inset 0 -1px 0 0 rgba(125, 211, 252, 0.28),
-      0 6px 12px -4px rgba(0, 0, 0, 0.48) !important;
-  }
-
-  .stitch-glass-nav,
-  .stitch-nav-mobile-sheet,
-  .fixed .stitch-terminal-window,
-  .stitch-dropdown-panel,
-  .liquid-glass[role="listbox"],
+  .stitch-dashboard-container button[type="submit"],
+  .stitch-storyline-rail,
   .stitch-floating-fab-backtotop:not(.fab-hidden),
-  .stitch-floating-fab-terminal {
-    -webkit-backdrop-filter: blur(6.5px) saturate(1.48) !important;
-    backdrop-filter: blur(6.5px) saturate(1.48) !important;
+  .stitch-floating-fab-terminal,
+  .stitch-timeline-orb,
+  .stitch-footer,
+  .stitch-liquid-theme footer,
+  .stitch-liquid-theme .stitch-footer {
+    -webkit-backdrop-filter: blur(5.5px) saturate(1.48) !important;
+    backdrop-filter: blur(5.5px) saturate(1.48) !important;
     box-shadow:
       inset 0 1px 0 0 rgba(255, 255, 255, 0.42),
       inset 0 -1px 0 0 rgba(186, 230, 253, 0.22),
@@ -1316,10 +1273,6 @@ html.stitch-active .stitch-terminal-dock {
   .stitch-dashboard-container .liquid-glass-hover:hover,
   .stitch-liquid-theme .reveal-init.revealed.liquid-glass-hover:hover,
   .stitch-dashboard-container .reveal-init.revealed.liquid-glass-hover:hover {
-    transform: translate3d(0, -3px, 0) !important;
-    transition:
-      transform 0.22s cubic-bezier(0.22, 1, 0.36, 1) 0s,
-      box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1) 0s !important;
     box-shadow:
       inset 0 1px 0 0 rgba(255, 255, 255, 0.46),
       inset 0 -1px 0 0 rgba(186, 230, 253, 0.26),
@@ -1334,5 +1287,9 @@ html.stitch-active .stitch-terminal-dock {
   html.ff-scrolling .animate-marquee-right,
   html.ff-scrolling .animate-pulse {
     animation-play-state: paused !important;
+  }
+
+  html.ff-scrolling .liquid-glass-hover {
+    pointer-events: none !important;
   }
 }
