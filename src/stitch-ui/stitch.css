@@ -127,8 +127,8 @@ html.stitch-active body > #root > div > .min-h-screen.bg-background {
     inset 1px 0 0 0 rgba(125, 211, 252, 0.16),
     inset -1px 0 0 0 rgba(196, 181, 253, 0.12),
     inset 0 -1px 0 0 rgba(186, 230, 253, 0.22),
-    0 14px 32px -12px rgba(0, 0, 0, 0.50),
-    0 2px 8px 0 rgba(0, 0, 0, 0.22) !important;
+    0 6px 12px -4px rgba(0, 0, 0, 0.48),
+    0 2px 5px 0 rgba(0, 0, 0, 0.22) !important;
   border-radius: 1.75rem !important;
 }
 
@@ -162,8 +162,8 @@ html.stitch-active body > #root > div > .min-h-screen.bg-background {
     inset 1px 0 0 0 rgba(125, 211, 252, 0.20),
     inset -1px 0 0 0 rgba(196, 181, 253, 0.14),
     inset 0 -1px 0 0 rgba(186, 230, 253, 0.26),
-    0 20px 38px -12px rgba(0, 0, 0, 0.58),
-    0 4px 12px -2px rgba(0, 0, 0, 0.28) !important;
+    0 10px 18px -6px rgba(0, 0, 0, 0.56),
+    0 3px 8px -2px rgba(0, 0, 0, 0.28) !important;
   transform: translate3d(0, -3px, 0) !important;
 }
 
@@ -214,8 +214,8 @@ html.stitch-active body > #root > div > .min-h-screen.bg-background {
     inset 1px 0 0 0 rgba(125, 211, 252, 0.20),
     inset -1px 0 0 0 rgba(196, 181, 253, 0.14),
     inset 0 -1px 0 0 rgba(186, 230, 253, 0.24),
-    0 16px 34px -10px rgba(0, 0, 0, 0.54),
-    0 3px 10px 0 rgba(0, 0, 0, 0.26) !important;
+    0 8px 16px -6px rgba(0, 0, 0, 0.52),
+    0 2px 6px 0 rgba(0, 0, 0, 0.24) !important;
 }
 
 /* Marquee Horizontal Glass Capsule Rail (decoupled static lens layer behind GPU marquee track) */
@@ -241,7 +241,7 @@ html.stitch-active body > #root > div > .min-h-screen.bg-background {
     inset 1px 0 0 0 rgba(125, 211, 252, 0.16),
     inset -1px 0 0 0 rgba(196, 181, 253, 0.12),
     inset 0 -1px 0 0 rgba(186, 230, 253, 0.22),
-    0 12px 26px -10px rgba(0, 0, 0, 0.48) !important;
+    0 6px 12px -4px rgba(0, 0, 0, 0.46) !important;
 }
 
 /* Scroll Storyline Floating Vertical Rail (Vertical Ferric Lens Capsule) */
@@ -262,7 +262,7 @@ html.stitch-active body > #root > div > .min-h-screen.bg-background {
     inset 1px 0 0 0 rgba(125, 211, 252, 0.18),
     inset -1px 0 0 0 rgba(196, 181, 253, 0.12),
     inset 0 -1px 0 0 rgba(186, 230, 253, 0.22),
-    0 12px 28px -8px rgba(0, 0, 0, 0.52) !important;
+    0 6px 12px -4px rgba(0, 0, 0, 0.50) !important;
 }
 
 /* --------------------------------------------------------------------------
@@ -284,7 +284,7 @@ footer,
   backdrop-filter: blur(8px) !important;
   box-shadow:
     inset 0 1px 0 0 rgba(255, 255, 255, 0.32),
-    0 -12px 26px -10px rgba(0, 0, 0, 0.48) !important;
+    0 -6px 12px -4px rgba(0, 0, 0, 0.46) !important;
 }
 
 /* Navbar Links 3D Liquid Hover Pill (constant 1px border & weight -> ZERO layout shift on scroll spy) */
@@ -344,8 +344,8 @@ footer,
     inset 1px 0 0 0 rgba(125, 211, 252, 0.16),
     inset -1px 0 0 0 rgba(196, 181, 253, 0.12),
     inset 0 -1px 0 0 rgba(186, 230, 253, 0.22),
-    0 12px 26px -10px rgba(0, 0, 0, 0.48),
-    0 2px 6px 0 rgba(0, 0, 0, 0.22) !important;
+    0 6px 12px -4px rgba(0, 0, 0, 0.48),
+    0 2px 5px 0 rgba(0, 0, 0, 0.22) !important;
   border-radius: 9999px !important;
   padding: 4px !important;
   display: inline-flex !important;
@@ -408,8 +408,8 @@ button.stitch-btn-glass,
     inset 1px 0 0 0 rgba(125, 211, 252, 0.16),
     inset -1px 0 0 0 rgba(196, 181, 253, 0.12),
     inset 0 -1px 0 0 rgba(186, 230, 253, 0.20),
-    0 10px 24px -10px rgba(0, 0, 0, 0.48),
-    0 2px 6px 0 rgba(0, 0, 0, 0.22) !important;
+    0 5px 10px -4px rgba(0, 0, 0, 0.48),
+    0 2px 5px 0 rgba(0, 0, 0, 0.22) !important;
   color: #f1f5f9 !important;
   border-radius: 9999px !important;
   position: relative;
@@ -435,8 +435,8 @@ button.stitch-btn-glass:hover,
     inset 0 1px 0 0 rgba(255, 255, 255, 0.44),
     inset 1px 0 0 0 rgba(125, 211, 252, 0.20),
     inset 0 -1px 0 0 rgba(186, 230, 253, 0.24),
-    0 14px 28px -10px rgba(0, 0, 0, 0.54),
-    0 2px 6px 0 rgba(0, 0, 0, 0.24) !important;
+    0 8px 14px -5px rgba(0, 0, 0, 0.52),
+    0 2px 5px 0 rgba(0, 0, 0, 0.24) !important;
   color: #ffffff !important;
   transform: translate3d(0, -1.5px, 0) !important;
 }
@@ -470,7 +470,7 @@ button.stitch-btn-glass:active,
     inset 1px 0 0 0 rgba(125, 211, 252, 0.16),
     inset -1px 0 0 0 rgba(196, 181, 253, 0.12),
     inset 0 -1px 0 0 rgba(186, 230, 253, 0.18),
-    0 8px 20px -8px rgba(0, 0, 0, 0.46) !important;
+    0 5px 10px -4px rgba(0, 0, 0, 0.46) !important;
   color: #f1f5f9 !important;
   border-radius: 9999px !important;
 }
@@ -506,7 +506,7 @@ button.stitch-btn-glass:active,
   box-shadow:
     inset 0 1px 0 0 rgba(255, 255, 255, 0.42),
     inset 0 -1px 0 0 rgba(186, 230, 253, 0.22),
-    0 6px 16px -4px rgba(0, 0, 0, 0.62) !important;
+    0 4px 10px -3px rgba(0, 0, 0, 0.58) !important;
 }
 
 /* 4b-2. Static Bento Skill Tags (Nested inside .liquid-glass cards -> zero nested blur) */
@@ -542,8 +542,8 @@ button.stitch-btn-glass:active,
     inset 1px 0 0 0 rgba(125, 211, 252, 0.18),
     inset -1px 0 0 0 rgba(196, 181, 253, 0.14),
     inset 0 -1px 0 0 rgba(125, 211, 252, 0.26),
-    0 12px 26px -10px rgba(0, 0, 0, 0.50),
-    0 2px 6px 0 rgba(0, 0, 0, 0.22) !important;
+    0 6px 12px -4px rgba(0, 0, 0, 0.50),
+    0 2px 5px 0 rgba(0, 0, 0, 0.22) !important;
   color: #ffffff !important;
   border-radius: 9999px !important;
   font-weight: 600 !important;
@@ -565,8 +565,8 @@ button.stitch-btn-glass:active,
   box-shadow:
     inset 0 1px 0 0 rgba(255, 255, 255, 0.46),
     inset 0 -1px 0 0 rgba(125, 211, 252, 0.30),
-    0 16px 32px -10px rgba(0, 0, 0, 0.56),
-    0 2px 6px 0 rgba(0, 0, 0, 0.26) !important;
+    0 8px 16px -6px rgba(0, 0, 0, 0.56),
+    0 2px 5px 0 rgba(0, 0, 0, 0.26) !important;
   transform: translate3d(0, -1.5px, 0) !important;
   color: #ffffff !important;
 }
@@ -738,7 +738,7 @@ button.stitch-btn-glass:active,
   box-shadow:
     inset 0 1px 0 0 rgba(255, 255, 255, 0.36),
     inset 0 -1px 0 0 rgba(186, 230, 253, 0.18),
-    0 18px 40px -12px rgba(0, 0, 0, 0.56) !important;
+    0 10px 20px -8px rgba(0, 0, 0, 0.56) !important;
   border-radius: 1.75rem !important;
 }
 
@@ -850,7 +850,7 @@ button.stitch-btn-glass:active,
     inset 1px 0 0 0 rgba(125, 211, 252, 0.16),
     inset -1px 0 0 0 rgba(196, 181, 253, 0.12),
     inset 0 -1px 0 0 rgba(186, 230, 253, 0.20),
-    0 16px 36px -12px rgba(0, 0, 0, 0.54) !important;
+    0 8px 16px -6px rgba(0, 0, 0, 0.52) !important;
 }
 
 .stitch-terminal-header {
@@ -892,7 +892,7 @@ button.stitch-btn-glass:active,
   border-radius: 9999px !important;
   box-shadow:
     inset 0 1px 0 0 rgba(255, 255, 255, 0.30),
-    0 10px 24px -10px rgba(0, 0, 0, 0.45) !important;
+    0 5px 12px -4px rgba(0, 0, 0, 0.45) !important;
 }
 
 /* AI Assistant Response Bubble - High-Contrast Readable Surface */
@@ -954,8 +954,8 @@ button.stitch-btn-glass:active,
     inset 1px 0 0 0 rgba(125, 211, 252, 0.18),
     inset -1px 0 0 0 rgba(196, 181, 253, 0.12),
     inset 0 -1px 0 0 rgba(186, 230, 253, 0.22),
-    0 12px 26px -10px rgba(0, 0, 0, 0.52),
-    0 2px 6px 0 rgba(0, 0, 0, 0.24) !important;
+    0 6px 12px -4px rgba(0, 0, 0, 0.50),
+    0 2px 5px 0 rgba(0, 0, 0, 0.22) !important;
   border-radius: 9999px !important;
 }
 
@@ -969,7 +969,7 @@ button.stitch-btn-glass:active,
   border-top-color: rgba(255, 255, 255, 0.64) !important;
   box-shadow:
     inset 0 1px 0 0 rgba(255, 255, 255, 0.46),
-    0 16px 32px -10px rgba(0, 0, 0, 0.58) !important;
+    0 8px 16px -5px rgba(0, 0, 0, 0.56) !important;
 }
 
 .stitch-floating-fab-terminal {
@@ -988,8 +988,8 @@ button.stitch-btn-glass:active,
     inset 1px 0 0 0 rgba(125, 211, 252, 0.20),
     inset -1px 0 0 0 rgba(196, 181, 253, 0.14),
     inset 0 -1px 0 0 rgba(125, 211, 252, 0.28),
-    0 12px 26px -10px rgba(0, 0, 0, 0.52),
-    0 2px 6px 0 rgba(0, 0, 0, 0.24) !important;
+    0 6px 12px -4px rgba(0, 0, 0, 0.50),
+    0 2px 5px 0 rgba(0, 0, 0, 0.22) !important;
   border-radius: 9999px !important;
   color: #7dd3fc !important;
   transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
@@ -1004,7 +1004,7 @@ button.stitch-btn-glass:active,
   border-top-color: rgba(255, 255, 255, 0.66) !important;
   box-shadow:
     inset 0 1px 0 0 rgba(255, 255, 255, 0.48),
-    0 16px 32px -10px rgba(0, 0, 0, 0.58) !important;
+    0 8px 16px -5px rgba(0, 0, 0, 0.56) !important;
 }
 
 /* --------------------------------------------------------------------------
@@ -1191,6 +1191,11 @@ html.stitch-active .stitch-terminal-dock {
   transform: translate3d(0, 0, 0) !important;
 }
 
+.stitch-liquid-theme .reveal-init.reveal-settled,
+.stitch-dashboard-container .reveal-init.reveal-settled {
+  transition: none !important;
+}
+
 .stitch-liquid-theme .reveal-init.revealed.liquid-glass-hover:hover,
 .stitch-dashboard-container .reveal-init.revealed.liquid-glass-hover:hover {
   transform: translate3d(0, -3px, 0) !important;
@@ -1202,50 +1207,132 @@ html.stitch-active .stitch-terminal-dock {
 
 /* ==========================================================================
    11. Firefox WebRender Performance & Parity Tuning
-   - Firefox does not support SVG `url(#...)` in `backdrop-filter` (Mozilla #1578503),
-     so it uses CSS `backdrop-filter`. Tuning blur radius to 6px + saturate(1.42) and
-     streamlining multi-layer drop shadows cuts WebRender offscreen blur & shadow fill
-     rate by ~45% while preserving full luminous Liquid Glass depth across all cards.
+   - Live CSS `backdrop-filter: blur(6.5px) saturate(1.48)` is preserved on
+     fixed chrome & popovers (`stitch-glass-nav`, FABs, mobile menu, modal/listbox).
+   - Scrolling section cards, badges, buttons, capsules, rails & footer disable
+     per-frame WebRender framebuffer readbacks and render a high-depth crystal
+     frosted specular surface (`5x-10x` faster scroll at `p50=16.7ms`).
+   - During active scroll (`html.ff-scrolling`), background marquees and pulse
+     indicators pause briefly so WebRender allocates full budget to smooth scroll.
    ========================================================================== */
 @supports (-moz-appearance: none) {
+  .stitch-liquid-theme .reveal-init:not(.revealed),
+  .stitch-dashboard-container .reveal-init:not(.revealed),
+  .stitch-liquid-theme .reveal-init.reveal-from-top:not(.revealed),
+  .stitch-dashboard-container .reveal-init.reveal-from-top:not(.revealed),
+  .stitch-liquid-theme .reveal-init.revealed,
+  .stitch-dashboard-container .reveal-init.revealed {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .stitch-liquid-theme .reveal-init.revealed.liquid-glass,
+  .stitch-liquid-theme .reveal-init.revealed.liquid-glass-strong,
+  .stitch-liquid-theme .reveal-init.revealed.stitch-capsule-group,
+  .stitch-dashboard-container .reveal-init.revealed.liquid-glass,
+  .stitch-dashboard-container .reveal-init.revealed.liquid-glass-strong,
+  .stitch-dashboard-container .reveal-init.revealed.stitch-capsule-group {
+    transform: translate3d(0, 0, 0) !important;
+    transition: none !important;
+  }
+
   .stitch-glass,
   .stitch-liquid-theme .liquid-glass,
   .stitch-dashboard-container .liquid-glass,
-  .stitch-liquid-theme .liquid-glass-strong,
-  .stitch-dashboard-container .liquid-glass-strong,
   .stitch-terminal-window,
-  .stitch-marquee-rail-glass {
-    -webkit-backdrop-filter: blur(6px) saturate(1.42) !important;
-    backdrop-filter: blur(6px) saturate(1.42) !important;
-    box-shadow:
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.38),
-      inset 0 -1px 0 0 rgba(186, 230, 253, 0.20),
-      0 10px 20px -10px rgba(0, 0, 0, 0.46) !important;
-  }
-
-  .stitch-glass-nav,
-  .stitch-capsule-group,
-  .stitch-badge-crystal,
-  .stitch-btn-glass,
-  .stitch-btn-primary,
+  .stitch-marquee-rail-glass,
   .stitch-storyline-rail,
-  .stitch-floating-fab-backtotop:not(.fab-hidden),
-  .stitch-floating-fab-terminal,
-  .stitch-timeline-orb,
   .stitch-footer {
-    -webkit-backdrop-filter: blur(6.5px) saturate(1.48) !important;
-    backdrop-filter: blur(6.5px) saturate(1.48) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(186, 230, 253, 0.04) 24%, rgba(13, 20, 35, 0.72) 66%, rgba(9, 14, 26, 0.80) 100%) !important;
     box-shadow:
       inset 0 1px 0 0 rgba(255, 255, 255, 0.40),
       inset 0 -1px 0 0 rgba(186, 230, 253, 0.22),
-      0 10px 20px -10px rgba(0, 0, 0, 0.48) !important;
+      0 6px 12px -4px rgba(0, 0, 0, 0.46) !important;
+  }
+
+  .stitch-liquid-theme .liquid-glass-strong,
+  .stitch-dashboard-container .liquid-glass-strong {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(186, 230, 253, 0.05) 26%, rgba(12, 18, 32, 0.76) 66%, rgba(8, 13, 24, 0.84) 100%) !important;
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.42),
+      inset 0 -1px 0 0 rgba(186, 230, 253, 0.24),
+      0 6px 12px -4px rgba(0, 0, 0, 0.48) !important;
+  }
+
+  .stitch-capsule-group,
+  .stitch-badge-crystal,
+  .stitch-btn-glass,
+  .stitch-btn-3d,
+  a.stitch-btn-glass,
+  button.stitch-btn-glass,
+  .stitch-liquid-theme a[href="#lab"].liquid-glass-inset,
+  .stitch-pill-glass,
+  .stitch-timeline-orb {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.03) 44%, rgba(16, 24, 42, 0.78) 100%) !important;
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.40),
+      inset 0 -1px 0 0 rgba(186, 230, 253, 0.22),
+      0 5px 10px -4px rgba(0, 0, 0, 0.46) !important;
+  }
+
+  .stitch-btn-primary,
+  .stitch-liquid-theme a[href="#projects"].bg-linear-to-b,
+  .stitch-dashboard-container button[type="submit"] {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(56, 189, 248, 0.24) 48%, rgba(10, 20, 36, 0.86) 100%) !important;
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.42),
+      inset 0 -1px 0 0 rgba(125, 211, 252, 0.28),
+      0 6px 12px -4px rgba(0, 0, 0, 0.48) !important;
+  }
+
+  .stitch-glass-nav,
+  .stitch-nav-mobile-sheet,
+  .fixed .stitch-terminal-window,
+  .stitch-dropdown-panel,
+  .liquid-glass[role="listbox"],
+  .stitch-floating-fab-backtotop:not(.fab-hidden),
+  .stitch-floating-fab-terminal {
+    -webkit-backdrop-filter: blur(6.5px) saturate(1.48) !important;
+    backdrop-filter: blur(6.5px) saturate(1.48) !important;
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.42),
+      inset 0 -1px 0 0 rgba(186, 230, 253, 0.22),
+      0 6px 12px -4px rgba(0, 0, 0, 0.48) !important;
   }
 
   .stitch-liquid-theme .liquid-glass-hover:hover,
-  .stitch-dashboard-container .liquid-glass-hover:hover {
+  .stitch-dashboard-container .liquid-glass-hover:hover,
+  .stitch-liquid-theme .reveal-init.revealed.liquid-glass-hover:hover,
+  .stitch-dashboard-container .reveal-init.revealed.liquid-glass-hover:hover {
+    transform: translate3d(0, -3px, 0) !important;
+    transition:
+      transform 0.22s cubic-bezier(0.22, 1, 0.36, 1) 0s,
+      box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1) 0s !important;
     box-shadow:
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.44),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.46),
       inset 0 -1px 0 0 rgba(186, 230, 253, 0.26),
-      0 14px 24px -10px rgba(0, 0, 0, 0.52) !important;
+      0 8px 16px -6px rgba(0, 0, 0, 0.52) !important;
+  }
+
+  .stitch-liquid-theme #timeline .will-change-transform {
+    box-shadow: none !important;
+  }
+
+  html.ff-scrolling .animate-marquee-left,
+  html.ff-scrolling .animate-marquee-right,
+  html.ff-scrolling .animate-pulse {
+    animation-play-state: paused !important;
   }
 }

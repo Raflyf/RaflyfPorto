@@ -25,6 +25,31 @@ export default function StitchPortfolio({ terminalComponent = null } = {}) {
     document.title = 'Rafly Firmansyah | Portofolio Web Developer & AI';
   }, []);
 
+  useEffect(() => {
+    const isFirefox = typeof CSS !== 'undefined' && CSS.supports('-moz-appearance', 'none');
+    if (!isFirefox) return undefined;
+
+    const root = document.documentElement;
+    let idleTimer = 0;
+    const onScroll = () => {
+      if (!root.classList.contains('ff-scrolling')) {
+        root.classList.add('ff-scrolling');
+      }
+      if (idleTimer) window.clearTimeout(idleTimer);
+      idleTimer = window.setTimeout(() => {
+        root.classList.remove('ff-scrolling');
+        idleTimer = 0;
+      }, 140);
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (idleTimer) window.clearTimeout(idleTimer);
+      root.classList.remove('ff-scrolling');
+    };
+  }, []);
+
   return (
     <div className="stitch-liquid-theme min-h-screen bg-[#06080d] text-slate-100 selection:bg-cyan-500/20 font-sans relative overflow-x-clip">
       {/* 1. Liquid Caustics & Organic Mesh Backdrop + Procedural Ferric Optical Lenses */}

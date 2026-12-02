@@ -15,8 +15,15 @@ import { FERRIC_LENS_MAPS } from './ferric-lens-maps.generated.js';
  *   while still calibrating `feGaussianBlur` dynamically per DPR (`blur / dpr^0.72`).
  */
 
-let cachedMaps = null;
-let cachedDprKey = 0;
+const cachedMapsByDpr = new Map();
+
+const FILTER_BOUNDS = {
+  'ferric-lens-sheet': { x: '-10%', y: '-10%', width: '120%', height: '120%' },
+  'ferric-lens-rail': { x: '-14%', y: '-10%', width: '128%', height: '120%' },
+  'ferric-lens-nav': { x: '-14%', y: '-20%', width: '128%', height: '140%' },
+  'ferric-lens-pill': { x: '-20%', y: '-22%', width: '140%', height: '144%' },
+  'ferric-lens-orb': { x: '-24%', y: '-24%', width: '148%', height: '148%' },
+};
 
 function calibrateMapsForDpr(dpr) {
   const clampedDpr = Math.max(1, dpr);
@@ -39,7 +46,7 @@ function supportsChromiumSvgBackdrop() {
 }
 
 export default function FerricOpticalFilters() {
-  const [maps, setMaps] = useState(() => cachedMaps);
+  const [maps, setMaps] = useState(null);
 
   useEffect(() => {
     if (!supportsChromiumSvgBackdrop()) {
@@ -49,13 +56,14 @@ export default function FerricOpticalFilters() {
 
     const dpr = Math.max(1, Math.min(3, window.devicePixelRatio || 1));
     const dprKey = Math.round(dpr * 4);
+    let calibrated = cachedMapsByDpr.get(dprKey);
 
-    if (!cachedMaps || cachedDprKey !== dprKey) {
-      cachedMaps = calibrateMapsForDpr(dpr);
-      cachedDprKey = dprKey;
+    if (!calibrated) {
+      calibrated = calibrateMapsForDpr(dpr);
+      cachedMapsByDpr.set(dprKey, calibrated);
     }
 
-    setMaps(cachedMaps);
+    setMaps(calibrated);
     document.documentElement.classList.add('ferric-lens-active');
   }, []);
 
@@ -74,36 +82,39 @@ export default function FerricOpticalFilters() {
       }}
     >
       <defs>
-        {maps.map((m) => (
-          <filter
-            key={m.id}
-            id={m.id}
-            x="-25%"
-            y="-25%"
-            width="150%"
-            height="150%"
-            colorInterpolationFilters="sRGB"
-          >
-            <feColorMatrix in="SourceGraphic" type="saturate" values={String(m.saturation)} result="sat" />
-            <feGaussianBlur in="sat" stdDeviation={m.effectiveBlur} edgeMode="duplicate" result="frost" />
-            <feImage
-              href={m.dataUrl}
-              x="0%"
-              y="0%"
-              width="100%"
-              height="100%"
-              preserveAspectRatio="none"
-              result="lensMap"
-            />
-            <feDisplacementMap
-              in="frost"
-              in2="lensMap"
-              scale={m.scale}
-              xChannelSelector="R"
-              yChannelSelector="G"
-            />
-          </filter>
-        ))}
+        {maps.map((m) => {
+          const bounds = FILTER_BOUNDS[m.id] || FILTER_BOUNDS['ferric-lens-pill'];
+          return (
+            <filter
+              key={m.id}
+              id={m.id}
+              x={bounds.x}
+              y={bounds.y}
+              width={bounds.width}
+              height={bounds.height}
+              colorInterpolationFilters="sRGB"
+            >
+              <feColorMatrix in="SourceGraphic" type="saturate" values={String(m.saturation)} result="sat" />
+              <feGaussianBlur in="sat" stdDeviation={m.effectiveBlur} edgeMode="duplicate" result="frost" />
+              <feImage
+                href={m.dataUrl}
+                x="0%"
+                y="0%"
+                width="100%"
+                height="100%"
+                preserveAspectRatio="none"
+                result="lensMap"
+              />
+              <feDisplacementMap
+                in="frost"
+                in2="lensMap"
+                scale={m.scale}
+                xChannelSelector="R"
+                yChannelSelector="G"
+              />
+            </filter>
+          );
+        })}
       </defs>
     </svg>
   );

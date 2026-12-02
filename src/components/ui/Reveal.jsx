@@ -1,32 +1,49 @@
 import React, { useEffect, useRef } from 'react';
 
 /**
- * Shared IntersectionObserver Pool with rAF-Batched Writes (Zero React Re-Renders, 60/120fps Compositor-Only)
- * - Satu observer (`threshold: [0, 0.12]`) dipakai bersama seluruh halaman.
- * - Status footer di-cache di WeakMap agar tidak memanggil `el.closest('footer')` setiap scroll tick.
- * - Mutasi class digabung dalam satu `requestAnimationFrame` dan melewati node yang state-nya belum berubah.
+ * Shared One-Shot IntersectionObserver Pool with rAF-Batched Writes
+ * - Uses one observer (`rootMargin: '140px 0px'`) across the page to pre-promote
+ *   and smoothly reveal cards just before viewport entry.
+ * - Latches `.revealed` once visible and immediately unobserves the element,
+ *   eliminating offscreen layer teardown, GPU raster re-uploads, and scroll-back
+ *   compositor flicker across both Chrome and Firefox WebRender.
+ * - Marks `.reveal-settled` once the entrance transform finishes so settled cards
+ *   incur zero transition checks during fast scrolling.
  */
 let sharedObserver = null;
 const footerCache = typeof WeakMap !== 'undefined' ? new WeakMap() : null;
-const pendingWrites = new Map();
+const revealedNodes = typeof WeakSet !== 'undefined' ? new WeakSet() : null;
+const pendingWrites = new Set();
 let flushRaf = 0;
+
+function markSettledOnFinish(el) {
+  if (!el || el.classList.contains('reveal-settled')) return;
+  const onDone = (event) => {
+    if (event && event.target !== el) return;
+    el.removeEventListener('transitionend', onDone);
+    el.classList.add('reveal-settled');
+  };
+  el.addEventListener('transitionend', onDone);
+  if (typeof window !== 'undefined' && typeof window.setTimeout === 'function') {
+    window.setTimeout(() => {
+      if (!el.isConnected) return;
+      el.removeEventListener('transitionend', onDone);
+      el.classList.add('reveal-settled');
+    }, 900);
+  }
+}
 
 function flushWrites() {
   flushRaf = 0;
-  pendingWrites.forEach(({ reveal, fromTop }, el) => {
-    if (reveal) {
-      if (!el.classList.contains('revealed')) {
-        el.classList.add('revealed');
-      }
-    } else {
-      if (el.classList.contains('revealed')) {
-        el.classList.remove('revealed');
-      }
-      const hasTop = el.classList.contains('reveal-from-top');
-      if (hasTop !== fromTop) {
-        el.classList.toggle('reveal-from-top', fromTop);
-      }
+  pendingWrites.forEach((el) => {
+    if (!el.isConnected) return;
+    if (revealedNodes) revealedNodes.add(el);
+    if (!el.classList.contains('revealed')) {
+      el.classList.add('revealed');
     }
+    el.classList.remove('reveal-from-top');
+    markSettledOnFinish(el);
+    sharedObserver?.unobserve(el);
   });
   pendingWrites.clear();
 }
@@ -50,19 +67,16 @@ function getSharedObserver() {
         const entry = entries[i];
         const el = entry.target;
 
-        if (!entry.isIntersecting || entry.intersectionRatio <= 0) {
-          pendingWrites.set(el, { reveal: false, fromTop: entry.boundingClientRect.top < 0 });
-          dirty = true;
-        } else {
+        if (entry.isIntersecting || entry.intersectionRatio > 0) {
           const vh = entry.rootBounds ? entry.rootBounds.height : 800;
           const visiblePx = entry.intersectionRect ? entry.intersectionRect.height : 0;
           if (
             getIsFooterItem(el) ||
-            entry.intersectionRatio >= 0.05 ||
-            visiblePx >= 32 ||
-            entry.boundingClientRect.height > vh * 0.5
+            entry.intersectionRatio >= 0.02 ||
+            visiblePx >= 16 ||
+            entry.boundingClientRect.height > vh * 0.45
           ) {
-            pendingWrites.set(el, { reveal: true, fromTop: false });
+            pendingWrites.add(el);
             dirty = true;
           }
         }
@@ -73,8 +87,8 @@ function getSharedObserver() {
       }
     },
     {
-      threshold: [0, 0.05],
-      rootMargin: '48px 0px',
+      threshold: [0, 0.02],
+      rootMargin: '140px 0px',
     }
   );
 
@@ -99,8 +113,10 @@ export default function Reveal({
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || typeof IntersectionObserver === 'undefined') {
-      if (el) el.classList.add('revealed');
+    if (!el) return;
+
+    if ((revealedNodes && revealedNodes.has(el)) || typeof IntersectionObserver === 'undefined') {
+      el.classList.add('revealed', 'reveal-settled');
       return;
     }
 
