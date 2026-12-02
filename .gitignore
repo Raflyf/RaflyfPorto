@@ -87,3 +87,10 @@ logs/
 
 # Video hasil render (23 MB, tidak dirujuk kode)
 video/
+
+# fast-anything ephemeral profiler & verification caches (Rust sources in .fast/ports/*/src stay tracked)
+.fast/cpuprof/
+.fast/holdout/
+.fast/verify/
+.fast/state.json
+.fast/ports/*/TASK.md

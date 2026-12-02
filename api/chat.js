@@ -13,6 +13,10 @@
 import { aiChat, providerStatus } from './_providers.js';
 import { applyCors, chatSession, enforceRateLimit, httpError, readJsonBody, readResponseText } from './_security.js';
 import { fetchPublic, isSafePublicUrl } from './_public-fetch.js';
+import {
+  extractFitMarkdownContent as _ragExtractFitMarkdownContent,
+  filterRelevantMemories as _ragFilterRelevantMemories,
+} from './_rag-engine.js';
 import { PROJECTS_DATA_I18N } from '../src/data.js';
 import {
   saveMessage as memSaveMessage,
@@ -606,6 +610,9 @@ function isJunkArticle(title) {
  * article containers, and converts HTML tables/headings/lists to clean LLM-Ready Markdown.
  */
 function extractFitMarkdownContent(rawHtml, sourceUrl = '') {
+  if (typeof _ragExtractFitMarkdownContent === 'function') {
+    return _ragExtractFitMarkdownContent(rawHtml, sourceUrl);
+  }
   if (!rawHtml || typeof rawHtml !== 'string') return '';
   
   if (!rawHtml.includes('<html') && !rawHtml.includes('<body') && !rawHtml.includes('<div') && !rawHtml.includes('<p')) {
@@ -679,7 +686,7 @@ function extractFitMarkdownContent(rawHtml, sourceUrl = '') {
 
   const entityMap = {
     '&quot;': '"', '&#39;': "'", '&amp;': '&', '&lt;': '<', '&gt;': '>',
-    '&nbsp;': ' ', '&mdash;': ' - ', '&ndash;': 'ΓÇô', '&bull;': 'ΓÇó', '&hellip;': '...'
+    '&nbsp;': ' ', '&mdash;': ' - ', '&ndash;': '\u2013', '&bull;': '\u2022', '&hellip;': '...'
   };
   html = html.replace(/&(?:#0*8212|#x0*2014);/gi, ' - ');
   html = html.replace(/&(?:quot|#39|amp|lt|gt|nbsp|mdash|ndash|bull|hellip);/g, m => entityMap[m] || ' ');
@@ -1710,6 +1717,9 @@ const rateLimitedKeyCache = new Map();
  * Tier 2: Maximal Marginal Relevance (MMR) Diversity Selection to eliminate redundant overlap
  */
 function filterRelevantMemories(allMemories, userQuery, isSpecialQuery = false) {
+  if (typeof _ragFilterRelevantMemories === 'function') {
+    return _ragFilterRelevantMemories(allMemories, userQuery, isSpecialQuery);
+  }
   if (isSpecialQuery || !allMemories || allMemories.length === 0 || !userQuery) return [];
 
   const stopWords = new Set([

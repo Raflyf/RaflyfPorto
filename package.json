@@ -6,7 +6,8 @@
   "private": true,
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/prerender.mjs",
+    "build:lenses": "node scripts/build-ferric-lenses.mjs",
+    "build": "node scripts/build-ferric-lenses.mjs && vite build && node scripts/prerender.mjs",
     "test": "node --test tests/*.test.mjs",
     "preview": "vite preview"
   },
