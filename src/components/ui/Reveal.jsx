@@ -58,8 +58,8 @@ function getSharedObserver() {
           const visiblePx = entry.intersectionRect ? entry.intersectionRect.height : 0;
           if (
             getIsFooterItem(el) ||
-            entry.intersectionRatio >= 0.12 ||
-            visiblePx >= 64 ||
+            entry.intersectionRatio >= 0.05 ||
+            visiblePx >= 32 ||
             entry.boundingClientRect.height > vh * 0.5
           ) {
             pendingWrites.set(el, { reveal: true, fromTop: false });
@@ -73,8 +73,8 @@ function getSharedObserver() {
       }
     },
     {
-      threshold: [0, 0.12],
-      rootMargin: '0px',
+      threshold: [0, 0.05],
+      rootMargin: '48px 0px',
     }
   );
 
