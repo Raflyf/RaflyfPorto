@@ -65,56 +65,60 @@ export default function SkillsBento() {
         </p>
       </Reveal>
 
-      {/* Infinite Marquee 1 (Pure GPU Compositor translate3d + Ferric FROSTED_PANEL Crystal Pills) */}
+      {/* Infinite Marquee 1 (Pure GPU Compositor translate3d inside Ferric Liquid Glass Capsule Rail) */}
       <Reveal delay={0.04} className="w-full mb-4">
-        <div className="relative overflow-hidden flex w-full select-none marquee-mask-x">
-          <div
-            className="animate-marquee-left flex gap-3 whitespace-nowrap py-1 pr-3"
-            style={{
-              animationDuration: '34s',
-              animationPlayState: isInView ? 'running' : 'paused',
-            }}
-          >
-            {[0, 1].map((i) => (
-              <React.Fragment key={i}>
-                {MARQUEE_ROW_1.map((skill, j) => (
-                  <div
-                    key={`${i}-${j}`}
-                    className="inline-flex items-center gap-2 rounded-full stitch-marquee-pill px-4 py-2"
-                  >
-                    <div className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
-                    <span className="text-xs sm:text-sm font-medium text-zinc-100">{skill}</span>
-                  </div>
-                ))}
-              </React.Fragment>
-            ))}
+        <div className="stitch-marquee-rail relative overflow-hidden rounded-full py-2 px-1.5 select-none">
+          <div className="relative overflow-hidden flex w-full marquee-mask-x">
+            <div
+              className="animate-marquee-left flex gap-2.5 whitespace-nowrap py-0.5 pr-2.5"
+              style={{
+                animationDuration: '34s',
+                animationPlayState: isInView ? 'running' : 'paused',
+              }}
+            >
+              {[0, 1].map((i) => (
+                <React.Fragment key={i}>
+                  {MARQUEE_ROW_1.map((skill, j) => (
+                    <div
+                      key={`${i}-${j}`}
+                      className="inline-flex items-center gap-2 rounded-full stitch-marquee-pill px-4 py-1.5"
+                    >
+                      <div className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
+                      <span className="text-xs sm:text-sm font-medium text-zinc-100">{skill}</span>
+                    </div>
+                  ))}
+                </React.Fragment>
+              ))}
+            </div>
           </div>
         </div>
       </Reveal>
 
-      {/* Infinite Marquee 2 (Reverse Pure GPU Compositor translate3d + Ferric FROSTED_PANEL Crystal Pills) */}
+      {/* Infinite Marquee 2 (Reverse Pure GPU Compositor translate3d inside Ferric Liquid Glass Capsule Rail) */}
       <Reveal delay={0.10} className="w-full mb-16">
-        <div className="relative overflow-hidden flex w-full select-none marquee-mask-x">
-          <div
-            className="animate-marquee-right flex gap-3 whitespace-nowrap py-1 pr-3"
-            style={{
-              animationDuration: '36s',
-              animationPlayState: isInView ? 'running' : 'paused',
-            }}
-          >
-            {[0, 1].map((i) => (
-              <React.Fragment key={i}>
-                {MARQUEE_ROW_2.map((skill, j) => (
-                  <div
-                    key={`${i}-${j}`}
-                    className="inline-flex items-center gap-2 rounded-full stitch-marquee-pill px-4 py-2"
-                  >
-                    <div className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                    <span className="text-xs sm:text-sm font-medium text-zinc-100">{skill}</span>
-                  </div>
-                ))}
-              </React.Fragment>
-            ))}
+        <div className="stitch-marquee-rail relative overflow-hidden rounded-full py-2 px-1.5 select-none">
+          <div className="relative overflow-hidden flex w-full marquee-mask-x">
+            <div
+              className="animate-marquee-right flex gap-2.5 whitespace-nowrap py-0.5 pr-2.5"
+              style={{
+                animationDuration: '36s',
+                animationPlayState: isInView ? 'running' : 'paused',
+              }}
+            >
+              {[0, 1].map((i) => (
+                <React.Fragment key={i}>
+                  {MARQUEE_ROW_2.map((skill, j) => (
+                    <div
+                      key={`${i}-${j}`}
+                      className="inline-flex items-center gap-2 rounded-full stitch-marquee-pill px-4 py-1.5"
+                    >
+                      <div className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                      <span className="text-xs sm:text-sm font-medium text-zinc-100">{skill}</span>
+                    </div>
+                  ))}
+                </React.Fragment>
+              ))}
+            </div>
           </div>
         </div>
       </Reveal>

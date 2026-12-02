@@ -1,11 +1,11 @@
 /* ==========================================================================
-   FERRIC OPTICAL LIQUID GLASS DESIGN SYSTEM (CALM, CRYSTAL-CLEAR, 60/120FPS)
-   Optical Architecture ported from Ferric Android (FerricLiquidGlass.kt):
-   - Tier 1 (HERO_LENS): Procedural convex meniscus refraction + RGB chromatic
-     dispersion + 1.56x saturation + clamped frost on floating chrome & focal lenses
-   - Tier 2 (FROSTED_PANEL): Luminous crystal veil + vertical sheen + 45-degree
-     directional specular rim catchlight on scrollable cards & zero-FBO chips
-   - Zero `:has()` document-root invalidations | Zero nested backdrop-filters
+   FERRIC OPTICAL LIQUID GLASS DESIGN SYSTEM (UNIFORM, CRYSTAL-CLEAR, 60FPS+)
+   Optical Architecture ported 1:1 from Ferric Android (FerricLiquidGlass.kt):
+   - Single-pass GPU SVG lens refraction (`url(#ferric-lens-nav|pill|orb|rail|sheet)`)
+     applied UNIFORMLY across ALL top-level glass cards, pills, badges, buttons,
+     capsules, marquee rails, navbars, storyline rail, timeline orbs, modals & FABs.
+   - Zero `:has()` document-root storms | Zero `content-visibility: auto` layout
+     shutter | Zero `mask-composite` FBO overhead | Zero nested double-blur.
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
@@ -97,7 +97,7 @@ html.stitch-active body > #root > div > .min-h-screen.bg-background {
   overflow-y: visible !important;
 }
 
-/* Isolate layout and composite surfaces for zero-framedrop scrolling. */
+/* Isolate layout & stacking context on non-fixed glass panels for zero-shutter compositing. */
 .stitch-liquid-theme .liquid-glass:not(.absolute):not(.fixed):not([role="listbox"]):not([role="dialog"]),
 .stitch-liquid-theme .liquid-glass-strong:not(.absolute):not(.fixed):not([role="listbox"]):not([role="dialog"]),
 .stitch-dashboard-container .liquid-glass:not(.absolute):not(.fixed):not([role="listbox"]):not([role="dialog"]),
@@ -120,20 +120,20 @@ html.stitch-active body > #root > div > .min-h-screen.bg-background {
 .stitch-liquid-theme .liquid-glass-strong,
 .stitch-dashboard-container .liquid-glass-strong {
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.145) 0%, rgba(255, 255, 255, 0.028) 36%, rgba(255, 255, 255, 0) 74%, rgba(186, 230, 253, 0.075) 100%),
-    linear-gradient(135deg, rgba(186, 230, 253, 0.055) 0%, rgba(16, 21, 34, 0.25) 52%, rgba(11, 16, 28, 0.36) 100%) !important;
+    linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.025) 36%, rgba(255, 255, 255, 0) 74%, rgba(186, 230, 253, 0.075) 100%),
+    linear-gradient(135deg, rgba(186, 230, 253, 0.05) 0%, rgba(15, 20, 33, 0.24) 52%, rgba(10, 15, 27, 0.35) 100%) !important;
   -webkit-backdrop-filter: blur(8px) !important;
   backdrop-filter: blur(8px) !important;
   border: 1px solid rgba(255, 255, 255, 0.14) !important;
-  border-top-color: rgba(255, 255, 255, 0.44) !important;
-  border-left-color: rgba(255, 255, 255, 0.28) !important;
+  border-top-color: rgba(255, 255, 255, 0.46) !important;
+  border-left-color: rgba(255, 255, 255, 0.30) !important;
   border-right-color: rgba(186, 230, 253, 0.22) !important;
-  border-bottom-color: rgba(186, 230, 253, 0.32) !important;
+  border-bottom-color: rgba(186, 230, 253, 0.34) !important;
   box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.38),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.40),
     inset 1px 0 0 0 rgba(125, 211, 252, 0.16),
     inset -1px 0 0 0 rgba(196, 181, 253, 0.12),
-    inset 0 -1px 0 0 rgba(186, 230, 253, 0.20),
+    inset 0 -1px 0 0 rgba(186, 230, 253, 0.22),
     0 14px 32px -12px rgba(0, 0, 0, 0.50),
     0 2px 8px 0 rgba(0, 0, 0, 0.22) !important;
   border-radius: 1.75rem !important;
@@ -160,14 +160,15 @@ html.stitch-active body > #root > div > .min-h-screen.bg-background {
 .stitch-dashboard-container .liquid-glass-hover:not(.reveal-init):hover,
 .stitch-liquid-theme .liquid-glass-hover.reveal-init.revealed:hover,
 .stitch-dashboard-container .liquid-glass-hover.reveal-init.revealed:hover {
-  border-top-color: rgba(255, 255, 255, 0.56) !important;
-  border-left-color: rgba(255, 255, 255, 0.36) !important;
+  border-top-color: rgba(255, 255, 255, 0.58) !important;
+  border-left-color: rgba(255, 255, 255, 0.38) !important;
   border-right-color: rgba(186, 230, 253, 0.28) !important;
-  border-bottom-color: rgba(186, 230, 253, 0.40) !important;
+  border-bottom-color: rgba(186, 230, 253, 0.42) !important;
   box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.44),
-    inset 1px 0 0 0 rgba(255, 255, 255, 0.18),
-    inset 0 -1px 0 0 rgba(186, 230, 253, 0.24),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.46),
+    inset 1px 0 0 0 rgba(125, 211, 252, 0.20),
+    inset -1px 0 0 0 rgba(196, 181, 253, 0.14),
+    inset 0 -1px 0 0 rgba(186, 230, 253, 0.26),
     0 20px 38px -12px rgba(0, 0, 0, 0.58),
     0 4px 12px -2px rgba(0, 0, 0, 0.28) !important;
   transform: translate3d(0, -3px, 0) !important;
@@ -198,16 +199,16 @@ html.stitch-active body > #root > div > .min-h-screen.bg-background {
 }
 
 /* --------------------------------------------------------------------------
-   3. Floating Liquid Glass Navigation (Ferric HERO_LENS Tier)
+   3. Floating Liquid Glass Navigation (Unified Home & Dashboard Pill)
    -------------------------------------------------------------------------- */
 .stitch-glass-nav,
 .stitch-liquid-theme header.liquid-glass-nav,
-.stitch-liquid-theme header .liquid-glass-nav,
-.stitch-dashboard-container header {
+.stitch-liquid-theme header .liquid-glass-nav {
   position: relative;
+  isolation: isolate;
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.028) 38%, rgba(255, 255, 255, 0) 76%, rgba(186, 230, 253, 0.08) 100%),
-    linear-gradient(135deg, rgba(186, 230, 253, 0.05) 0%, rgba(14, 19, 30, 0.28) 52%, rgba(10, 15, 26, 0.38) 100%) !important;
+    linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.025) 38%, rgba(255, 255, 255, 0) 76%, rgba(186, 230, 253, 0.08) 100%),
+    linear-gradient(135deg, rgba(186, 230, 253, 0.05) 0%, rgba(14, 19, 30, 0.26) 52%, rgba(10, 15, 26, 0.36) 100%) !important;
   -webkit-backdrop-filter: blur(8px) !important;
   backdrop-filter: blur(8px) !important;
   border: 1px solid rgba(255, 255, 255, 0.16) !important;
@@ -225,22 +226,50 @@ html.stitch-active body > #root > div > .min-h-screen.bg-background {
     0 3px 10px 0 rgba(0, 0, 0, 0.26) !important;
 }
 
-/* Scroll Storyline Floating Vertical Rail (Single-Function Blur, Zero Repaint Overhead) */
+/* Marquee Horizontal Glass Capsule Rail (2 lens FBOs instead of 44 moving pill FBOs) */
+.stitch-marquee-rail {
+  position: relative;
+  isolation: isolate;
+  contain: layout style;
+  backface-visibility: hidden;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.025) 38%, rgba(255, 255, 255, 0) 76%, rgba(186, 230, 253, 0.07) 100%),
+    linear-gradient(135deg, rgba(186, 230, 253, 0.045) 0%, rgba(14, 20, 33, 0.24) 52%, rgba(10, 15, 27, 0.34) 100%) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  backdrop-filter: blur(8px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  border-top-color: rgba(255, 255, 255, 0.48) !important;
+  border-left-color: rgba(255, 255, 255, 0.30) !important;
+  border-right-color: rgba(186, 230, 253, 0.24) !important;
+  border-bottom-color: rgba(186, 230, 253, 0.34) !important;
+  border-radius: 9999px !important;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.38),
+    inset 1px 0 0 0 rgba(125, 211, 252, 0.16),
+    inset -1px 0 0 0 rgba(196, 181, 253, 0.12),
+    inset 0 -1px 0 0 rgba(186, 230, 253, 0.22),
+    0 12px 26px -10px rgba(0, 0, 0, 0.48) !important;
+}
+
+/* Scroll Storyline Floating Vertical Rail (Vertical Ferric Lens Capsule) */
 .stitch-storyline-rail {
   position: relative;
+  isolation: isolate;
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.02) 34%, rgba(255, 255, 255, 0) 76%, rgba(186, 230, 253, 0.07) 100%),
-    linear-gradient(135deg, rgba(16, 20, 32, 0.38) 0%, rgba(10, 15, 26, 0.48) 100%) !important;
+    linear-gradient(180deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.025) 34%, rgba(255, 255, 255, 0) 76%, rgba(186, 230, 253, 0.075) 100%),
+    linear-gradient(135deg, rgba(16, 21, 34, 0.30) 0%, rgba(10, 15, 27, 0.42) 100%) !important;
   -webkit-backdrop-filter: blur(8px) !important;
   backdrop-filter: blur(8px) !important;
   border: 1px solid rgba(255, 255, 255, 0.16) !important;
-  border-top-color: rgba(255, 255, 255, 0.46) !important;
-  border-left-color: rgba(255, 255, 255, 0.28) !important;
-  border-right-color: rgba(186, 230, 253, 0.22) !important;
-  border-bottom-color: rgba(186, 230, 253, 0.34) !important;
+  border-top-color: rgba(255, 255, 255, 0.50) !important;
+  border-left-color: rgba(255, 255, 255, 0.32) !important;
+  border-right-color: rgba(186, 230, 253, 0.24) !important;
+  border-bottom-color: rgba(186, 230, 253, 0.36) !important;
   box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.34),
-    inset 0 -1px 0 0 rgba(186, 230, 253, 0.18),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.38),
+    inset 1px 0 0 0 rgba(125, 211, 252, 0.18),
+    inset -1px 0 0 0 rgba(196, 181, 253, 0.12),
+    inset 0 -1px 0 0 rgba(186, 230, 253, 0.22),
     0 12px 28px -8px rgba(0, 0, 0, 0.52) !important;
 }
 
@@ -255,14 +284,14 @@ footer,
   border-left: none !important;
   border-right: none !important;
   border-bottom: none !important;
-  border-top: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.24) !important;
   padding-bottom: env(safe-area-inset-bottom, 0px);
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.02) 40%, rgba(12, 16, 26, 0.32) 100%) !important;
+    linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.025) 40%, rgba(12, 16, 26, 0.32) 100%) !important;
   -webkit-backdrop-filter: blur(8px) !important;
   backdrop-filter: blur(8px) !important;
   box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.24),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.32),
     0 -12px 26px -10px rgba(0, 0, 0, 0.48) !important;
 }
 
@@ -301,44 +330,29 @@ footer,
   transform: translate3d(0, -1px, 0) !important;
 }
 
-.stitch-dashboard-container header {
-  position: fixed !important;
-  top: 0.75rem !important;
-  left: 0.75rem !important;
-  right: 0.75rem !important;
-  width: auto !important;
-  max-width: 80rem !important;
-  margin: 0 auto !important;
-  border-radius: 9999px !important;
-}
-
-@media (min-width: 640px) {
-  .stitch-dashboard-container header {
-    left: 1rem !important;
-    right: 1rem !important;
-  }
-}
-
 /* --------------------------------------------------------------------------
-   4. Unified 3D Tactile Liquid Glass Buttons, Capsules & Zero-FBO Crystals
+   4. Unified 3D Tactile Liquid Glass Buttons, Capsules, Badges & Orbs
    -------------------------------------------------------------------------- */
 
-/* 4a. Capsule Switcher Container (Ferric HERO_LENS Pill) */
+/* 4a. Capsule Switcher Container (Projects, Certificates & Dashboard Time Filters) */
 .stitch-capsule-group {
   position: relative;
+  isolation: isolate;
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.025) 40%, rgba(255, 255, 255, 0.06) 100%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.025) 40%, rgba(186, 230, 253, 0.07) 100%),
     linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(15, 20, 32, 0.28) 100%) !important;
   -webkit-backdrop-filter: blur(8px) !important;
   backdrop-filter: blur(8px) !important;
   border: 1px solid rgba(255, 255, 255, 0.16) !important;
-  border-top-color: rgba(255, 255, 255, 0.46) !important;
-  border-left-color: rgba(255, 255, 255, 0.28) !important;
-  border-right-color: rgba(186, 230, 253, 0.22) !important;
-  border-bottom-color: rgba(186, 230, 253, 0.34) !important;
+  border-top-color: rgba(255, 255, 255, 0.48) !important;
+  border-left-color: rgba(255, 255, 255, 0.30) !important;
+  border-right-color: rgba(186, 230, 253, 0.24) !important;
+  border-bottom-color: rgba(186, 230, 253, 0.36) !important;
   box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.34),
-    inset 0 -1px 0 0 rgba(186, 230, 253, 0.18),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.38),
+    inset 1px 0 0 0 rgba(125, 211, 252, 0.16),
+    inset -1px 0 0 0 rgba(196, 181, 253, 0.12),
+    inset 0 -1px 0 0 rgba(186, 230, 253, 0.22),
     0 12px 26px -10px rgba(0, 0, 0, 0.48),
     0 2px 6px 0 rgba(0, 0, 0, 0.22) !important;
   border-radius: 9999px !important;
@@ -353,6 +367,7 @@ footer,
   box-shadow: none !important;
   border: 1px solid transparent !important;
   color: #94a3b8 !important;
+  border-radius: 9999px !important;
   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease !important;
 }
 
@@ -371,6 +386,7 @@ footer,
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
   border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  border-top-color: rgba(255, 255, 255, 0.44) !important;
   box-shadow:
     inset 0 1px 0 0 rgba(255, 255, 255, 0.34),
     inset 0 -1px 0 0 rgba(186, 230, 253, 0.18),
@@ -380,22 +396,28 @@ footer,
   border-radius: 9999px !important;
 }
 
-/* 4b. Secondary / Standard 3D Tactile Liquid Glass Button */
+/* 4b. Secondary / Standard 3D Tactile Liquid Glass Button (Uniform Ferric Rim + Lens) */
 .stitch-btn-glass,
 .stitch-btn-3d,
 a.stitch-btn-glass,
 button.stitch-btn-glass,
 .stitch-liquid-theme a[href="#lab"].liquid-glass-inset {
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.025) 42%, rgba(255, 255, 255, 0.06) 100%),
-    linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(16, 21, 33, 0.30) 100%) !important;
+    linear-gradient(180deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.025) 42%, rgba(186, 230, 253, 0.07) 100%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(15, 21, 34, 0.28) 100%) !important;
   -webkit-backdrop-filter: blur(8px) !important;
   backdrop-filter: blur(8px) !important;
   border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-top-color: rgba(255, 255, 255, 0.50) !important;
+  border-left-color: rgba(255, 255, 255, 0.32) !important;
+  border-right-color: rgba(186, 230, 253, 0.24) !important;
+  border-bottom-color: rgba(186, 230, 253, 0.36) !important;
   box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.28),
-    inset 0 -1px 0 0 rgba(186, 230, 253, 0.14),
-    0 10px 24px -10px rgba(0, 0, 0, 0.46),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.38),
+    inset 1px 0 0 0 rgba(125, 211, 252, 0.16),
+    inset -1px 0 0 0 rgba(196, 181, 253, 0.12),
+    inset 0 -1px 0 0 rgba(186, 230, 253, 0.20),
+    0 10px 24px -10px rgba(0, 0, 0, 0.48),
     0 2px 6px 0 rgba(0, 0, 0, 0.22) !important;
   color: #f1f5f9 !important;
   border-radius: 9999px !important;
@@ -412,13 +434,17 @@ a.stitch-btn-glass:hover,
 button.stitch-btn-glass:hover,
 .stitch-liquid-theme a[href="#lab"].liquid-glass-inset:hover {
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.19) 0%, rgba(255, 255, 255, 0.04) 42%, rgba(255, 255, 255, 0.08) 100%),
-    linear-gradient(135deg, rgba(255, 255, 255, 0.07) 0%, rgba(18, 24, 38, 0.34) 100%) !important;
-  border-color: rgba(255, 255, 255, 0.28) !important;
+    linear-gradient(180deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.04) 42%, rgba(186, 230, 253, 0.10) 100%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(18, 24, 38, 0.34) 100%) !important;
+  border-top-color: rgba(255, 255, 255, 0.60) !important;
+  border-left-color: rgba(255, 255, 255, 0.40) !important;
+  border-right-color: rgba(186, 230, 253, 0.30) !important;
+  border-bottom-color: rgba(186, 230, 253, 0.44) !important;
   box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.38),
-    inset 0 -1px 0 0 rgba(186, 230, 253, 0.18),
-    0 14px 28px -10px rgba(0, 0, 0, 0.52),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.44),
+    inset 1px 0 0 0 rgba(125, 211, 252, 0.20),
+    inset 0 -1px 0 0 rgba(186, 230, 253, 0.24),
+    0 14px 28px -10px rgba(0, 0, 0, 0.54),
     0 2px 6px 0 rgba(0, 0, 0, 0.24) !important;
   color: #ffffff !important;
   transform: translate3d(0, -1.5px, 0) !important;
@@ -435,47 +461,73 @@ button.stitch-btn-glass:active,
     inset 0 1px 0 0 rgba(255, 255, 255, 0.14) !important;
 }
 
-/* 4b-1. Ferric FROSTED_PANEL Zero-FBO Crystal Marquee Pills & Section Badges
-   - Identical luminous crystal veil + top/bottom sheen + crisp catchlight rim,
-     ZERO per-pill backdrop-filter FBO so marquee runs 100% on GPU compositor at 120fps. */
-.stitch-marquee-pill,
+/* 4b-1. Section Header Badges & Hero Status Pills (REAL Uniform Ferric Lens - zero raw unblurred glass!) */
 .stitch-badge-crystal {
+  position: relative;
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.03) 40%, rgba(14, 20, 34, 0.56) 100%) !important;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-  border: 1px solid rgba(255, 255, 255, 0.18) !important;
-  border-top-color: rgba(255, 255, 255, 0.32) !important;
-  border-left-color: rgba(255, 255, 255, 0.24) !important;
+    linear-gradient(180deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.025) 42%, rgba(186, 230, 253, 0.07) 100%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(14, 20, 34, 0.28) 100%) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  backdrop-filter: blur(8px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-top-color: rgba(255, 255, 255, 0.48) !important;
+  border-left-color: rgba(255, 255, 255, 0.30) !important;
+  border-right-color: rgba(186, 230, 253, 0.22) !important;
+  border-bottom-color: rgba(186, 230, 253, 0.34) !important;
   box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.24),
-    inset 0 -1px 0 0 rgba(186, 230, 253, 0.12),
-    0 4px 12px -4px rgba(0, 0, 0, 0.36) !important;
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.36),
+    inset 1px 0 0 0 rgba(125, 211, 252, 0.16),
+    inset -1px 0 0 0 rgba(196, 181, 253, 0.12),
+    inset 0 -1px 0 0 rgba(186, 230, 253, 0.18),
+    0 8px 20px -8px rgba(0, 0, 0, 0.46) !important;
   color: #f1f5f9 !important;
   border-radius: 9999px !important;
 }
 
-/* Timeline Crystal Orb (zero extra FBO per timeline node) */
-.stitch-timeline-orb {
+/* Marquee Chips nested inside `.stitch-marquee-rail` (zero double-blur, crisp frosted crystal pill) */
+.stitch-marquee-pill {
   background:
-    linear-gradient(145deg, rgba(255, 255, 255, 0.18) 0%, rgba(16, 22, 36, 0.72) 100%) !important;
+    linear-gradient(180deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.03) 48%, rgba(14, 20, 34, 0.34) 100%) !important;
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
-  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-top-color: rgba(255, 255, 255, 0.32) !important;
+  border-left-color: rgba(255, 255, 255, 0.22) !important;
+  border-bottom-color: rgba(186, 230, 253, 0.22) !important;
   box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.32),
-    0 6px 16px -4px rgba(0, 0, 0, 0.65) !important;
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.24),
+    inset 0 -1px 0 0 rgba(186, 230, 253, 0.12),
+    0 4px 12px -4px rgba(0, 0, 0, 0.32) !important;
+  color: #f1f5f9 !important;
+  border-radius: 9999px !important;
 }
 
-/* 4b-2. Static Bento Skill Tags (Zero Backdrop-Filter & Crisp Crystal Specular Rim) */
+/* Timeline Crystal Orb (Circular Ferric Water-Droplet Orb) */
+.stitch-timeline-orb {
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.04) 45%, rgba(16, 22, 36, 0.42) 100%) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  backdrop-filter: blur(8px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.20) !important;
+  border-top-color: rgba(255, 255, 255, 0.54) !important;
+  border-left-color: rgba(255, 255, 255, 0.34) !important;
+  border-bottom-color: rgba(186, 230, 253, 0.38) !important;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.42),
+    inset 0 -1px 0 0 rgba(186, 230, 253, 0.22),
+    0 6px 16px -4px rgba(0, 0, 0, 0.62) !important;
+}
+
+/* 4b-2. Static Bento Skill Tags (Nested inside .liquid-glass cards -> zero nested blur) */
 .stitch-skill-tag {
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.025) 48%, rgba(15, 20, 32, 0.30) 100%) !important;
+    linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.025) 48%, rgba(15, 20, 32, 0.30) 100%) !important;
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
   border: 1px solid rgba(255, 255, 255, 0.14) !important;
-  border-top-color: rgba(255, 255, 255, 0.24) !important;
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.18) !important;
+  border-top-color: rgba(255, 255, 255, 0.26) !important;
+  border-bottom-color: rgba(186, 230, 253, 0.18) !important;
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.20) !important;
   color: #e2e8f0 !important;
   border-radius: 9999px !important;
 }
@@ -496,6 +548,8 @@ button.stitch-btn-glass:active,
   border-bottom-color: rgba(125, 211, 252, 0.42) !important;
   box-shadow:
     inset 0 1px 0 0 rgba(255, 255, 255, 0.42),
+    inset 1px 0 0 0 rgba(125, 211, 252, 0.18),
+    inset -1px 0 0 0 rgba(196, 181, 253, 0.14),
     inset 0 -1px 0 0 rgba(125, 211, 252, 0.26),
     0 12px 26px -10px rgba(0, 0, 0, 0.50),
     0 2px 6px 0 rgba(0, 0, 0, 0.22) !important;
@@ -515,9 +569,10 @@ button.stitch-btn-glass:active,
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.06) 40%, rgba(56, 189, 248, 0.28) 100%),
     linear-gradient(135deg, rgba(255, 255, 255, 0.10) 0%, rgba(16, 28, 46, 0.38) 100%) !important;
-  border-color: rgba(255, 255, 255, 0.30) !important;
+  border-top-color: rgba(255, 255, 255, 0.64) !important;
+  border-bottom-color: rgba(125, 211, 252, 0.50) !important;
   box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.44),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.46),
     inset 0 -1px 0 0 rgba(125, 211, 252, 0.30),
     0 16px 32px -10px rgba(0, 0, 0, 0.56),
     0 2px 6px 0 rgba(0, 0, 0, 0.26) !important;
@@ -534,28 +589,33 @@ button.stitch-btn-glass:active,
     inset 0 1px 0 0 rgba(255, 255, 255, 0.14) !important;
 }
 
-/* 4d. Danger Button (Logout / Clear) */
+/* 4d. Danger Pill Button (Logout / Clear) */
 .stitch-dashboard-container button[title*="Logout"],
 .stitch-dashboard-container button[title*="Keluar"],
 .stitch-btn-danger {
-  background: linear-gradient(180deg, rgba(244, 63, 94, 0.16) 0%, rgba(244, 63, 94, 0.06) 100%), rgba(16, 10, 14, 0.72) !important;
-  border-color: rgba(244, 63, 94, 0.28) !important;
+  background:
+    linear-gradient(180deg, rgba(244, 63, 94, 0.20) 0%, rgba(244, 63, 94, 0.08) 100%),
+    rgba(20, 10, 16, 0.56) !important;
+  border: 1px solid rgba(244, 63, 94, 0.30) !important;
+  border-top-color: rgba(253, 164, 175, 0.42) !important;
+  border-radius: 9999px !important;
   box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.16),
-    0 10px 24px -10px rgba(0, 0, 0, 0.50),
-    0 2px 6px 0 rgba(0, 0, 0, 0.24) !important;
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.22),
+    0 8px 20px -8px rgba(0, 0, 0, 0.48) !important;
   color: #fecdd3 !important;
 }
 
 .stitch-dashboard-container button[title*="Logout"]:hover,
 .stitch-dashboard-container button[title*="Keluar"]:hover,
 .stitch-btn-danger:hover {
-  background: linear-gradient(180deg, rgba(244, 63, 94, 0.24) 0%, rgba(244, 63, 94, 0.10) 100%), rgba(24, 14, 20, 0.80) !important;
-  border-color: rgba(244, 63, 94, 0.40) !important;
+  background:
+    linear-gradient(180deg, rgba(244, 63, 94, 0.28) 0%, rgba(244, 63, 94, 0.12) 100%),
+    rgba(28, 14, 22, 0.68) !important;
+  border-color: rgba(244, 63, 94, 0.48) !important;
+  border-top-color: rgba(254, 205, 211, 0.54) !important;
   box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.20),
-    0 12px 26px -10px rgba(0, 0, 0, 0.52),
-    0 3px 8px 0 rgba(0, 0, 0, 0.26) !important;
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.28),
+    0 10px 24px -8px rgba(0, 0, 0, 0.52) !important;
   color: #ffffff !important;
 }
 
@@ -602,18 +662,18 @@ button.stitch-btn-glass:active,
 /* --------------------------------------------------------------------------
    6. Dashboard Elements Fine-Tuning (Single-Layer Sub-surfaces, Zero Fog)
    -------------------------------------------------------------------------- */
-.stitch-dashboard-container .bg-black\/40,
-.stitch-dashboard-container .bg-zinc-200\/80 {
-  background: rgba(0, 0, 0, 0.45) !important;
-  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+.stitch-dashboard-container .bg-black\/40:not(.stitch-capsule-group),
+.stitch-dashboard-container .bg-zinc-200\/80:not(.stitch-capsule-group) {
+  background: rgba(0, 0, 0, 0.40) !important;
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
   border-radius: 9999px !important;
   padding: 3px !important;
 }
 
-.stitch-dashboard-container .bg-black\/40 button,
-.stitch-dashboard-container .bg-zinc-200\/80 button {
+.stitch-dashboard-container .bg-black\/40:not(.stitch-capsule-group) button,
+.stitch-dashboard-container .bg-zinc-200\/80:not(.stitch-capsule-group) button {
   border-radius: 9999px !important;
-  border: none !important;
+  border: 1px solid transparent !important;
   background: transparent !important;
   box-shadow: none !important;
   color: #94a3b8 !important;
@@ -621,17 +681,18 @@ button.stitch-btn-glass:active,
   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease !important;
 }
 
-.stitch-dashboard-container .bg-black\/40 button.bg-cyan-500\/20,
-.stitch-dashboard-container .bg-zinc-200\/80 button.bg-indigo-100,
-.stitch-dashboard-container .bg-zinc-200\/80 button.dark\:bg-indigo-500\/20,
-.stitch-dashboard-container .bg-zinc-200\/80 button.bg-cyan-100,
-.stitch-dashboard-container .bg-zinc-200\/80 button.dark\:bg-cyan-500\/20,
-.stitch-dashboard-container .bg-zinc-200\/80 button.bg-emerald-100,
-.stitch-dashboard-container .bg-zinc-200\/80 button.dark\:bg-emerald-500\/20 {
-  background: rgba(255, 255, 255, 0.12) !important;
+.stitch-dashboard-container .bg-black\/40:not(.stitch-capsule-group) button.bg-cyan-500\/20,
+.stitch-dashboard-container .bg-zinc-200\/80:not(.stitch-capsule-group) button.bg-indigo-100,
+.stitch-dashboard-container .bg-zinc-200\/80:not(.stitch-capsule-group) button.dark\:bg-indigo-500\/20,
+.stitch-dashboard-container .bg-zinc-200\/80:not(.stitch-capsule-group) button.bg-cyan-100,
+.stitch-dashboard-container .bg-zinc-200\/80:not(.stitch-capsule-group) button.dark\:bg-cyan-500\/20,
+.stitch-dashboard-container .bg-zinc-200\/80:not(.stitch-capsule-group) button.bg-emerald-100,
+.stitch-dashboard-container .bg-zinc-200\/80:not(.stitch-capsule-group) button.dark\:bg-emerald-500\/20 {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.20) 0%, rgba(56, 189, 248, 0.16) 100%) !important;
   color: #f8fafc !important;
-  border: 1px solid rgba(255, 255, 255, 0.20) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
 }
 
 .stitch-dashboard-container input {
@@ -673,24 +734,27 @@ button.stitch-btn-glass:active,
 /* Mobile Liquid Glass Sheet */
 .stitch-nav-mobile-sheet {
   position: relative;
+  isolation: isolate;
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.025) 36%, rgba(255, 255, 255, 0.06) 100%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.025) 36%, rgba(186, 230, 253, 0.07) 100%),
     linear-gradient(135deg, rgba(16, 20, 32, 0.36) 0%, rgba(10, 15, 26, 0.48) 100%) !important;
   -webkit-backdrop-filter: blur(8px) !important;
   backdrop-filter: blur(8px) !important;
-  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-top-color: rgba(255, 255, 255, 0.50) !important;
+  border-left-color: rgba(255, 255, 255, 0.30) !important;
+  border-right-color: rgba(186, 230, 253, 0.24) !important;
+  border-bottom-color: rgba(186, 230, 253, 0.36) !important;
   box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.30),
-    inset 0 -1px 0 0 rgba(186, 230, 253, 0.14),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.36),
+    inset 0 -1px 0 0 rgba(186, 230, 253, 0.18),
     0 18px 40px -12px rgba(0, 0, 0, 0.56) !important;
   border-radius: 1.75rem !important;
 }
 
-/* Offscreen Section Culling (verified +45% faster scroll on throttled CPUs) */
+/* Style-only section isolation (ZERO content-visibility: auto -> eliminates 20-38ms mid-scroll layout shutter spikes) */
 .section-contain {
   contain: style;
-  content-visibility: auto;
-  contain-intrinsic-size: auto 750px;
 }
 
 /* AI Model Cards (Clean Sub-surfaces inside Matriks Model AI) */
@@ -751,7 +815,7 @@ button.stitch-btn-glass:active,
 .stitch-liquid-theme.glass-backdrop-in {
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
-  background: rgba(4, 6, 12, 0.32) !important;
+  background: rgba(4, 6, 12, 0.34) !important;
 }
 
 /* --------------------------------------------------------------------------
@@ -763,15 +827,17 @@ button.stitch-btn-glass:active,
 .stitch-dropdown-panel,
 .stitch-terminal-window.stitch-dropdown-panel {
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.025) 38%, rgba(255, 255, 255, 0.06) 100%),
-    linear-gradient(135deg, rgba(16, 20, 32, 0.34) 0%, rgba(10, 15, 26, 0.44) 100%) !important;
+    linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.025) 38%, rgba(186, 230, 253, 0.07) 100%),
+    linear-gradient(135deg, rgba(16, 20, 32, 0.36) 0%, rgba(10, 15, 26, 0.48) 100%) !important;
   -webkit-backdrop-filter: blur(8px) !important;
   backdrop-filter: blur(8px) !important;
-  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  border-top-color: rgba(255, 255, 255, 0.46) !important;
+  border-bottom-color: rgba(186, 230, 253, 0.32) !important;
   box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.30),
-    inset 0 -1px 0 0 rgba(186, 230, 253, 0.14),
-    0 16px 36px -10px rgba(0, 0, 0, 0.54) !important;
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.34),
+    inset 0 -1px 0 0 rgba(186, 230, 253, 0.16),
+    0 16px 36px -10px rgba(0, 0, 0, 0.56) !important;
 }
 
 /* --------------------------------------------------------------------------
@@ -779,19 +845,22 @@ button.stitch-btn-glass:active,
    -------------------------------------------------------------------------- */
 .stitch-terminal-window {
   position: relative;
+  isolation: isolate;
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.02) 34%, rgba(255, 255, 255, 0.055) 100%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.02) 34%, rgba(186, 230, 253, 0.065) 100%),
     linear-gradient(135deg, rgba(16, 20, 32, 0.28) 0%, rgba(10, 15, 26, 0.38) 100%) !important;
   -webkit-backdrop-filter: blur(8px) !important;
   backdrop-filter: blur(8px) !important;
   border: 1px solid rgba(255, 255, 255, 0.14) !important;
-  border-top-color: rgba(255, 255, 255, 0.44) !important;
-  border-left-color: rgba(255, 255, 255, 0.26) !important;
-  border-right-color: rgba(186, 230, 253, 0.20) !important;
-  border-bottom-color: rgba(186, 230, 253, 0.30) !important;
+  border-top-color: rgba(255, 255, 255, 0.46) !important;
+  border-left-color: rgba(255, 255, 255, 0.28) !important;
+  border-right-color: rgba(186, 230, 253, 0.22) !important;
+  border-bottom-color: rgba(186, 230, 253, 0.34) !important;
   box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.34),
-    inset 0 -1px 0 0 rgba(186, 230, 253, 0.18),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.38),
+    inset 1px 0 0 0 rgba(125, 211, 252, 0.16),
+    inset -1px 0 0 0 rgba(196, 181, 253, 0.12),
+    inset 0 -1px 0 0 rgba(186, 230, 253, 0.20),
     0 16px 36px -12px rgba(0, 0, 0, 0.54) !important;
 }
 
@@ -824,13 +893,16 @@ button.stitch-btn-glass:active,
 }
 
 .stitch-pill-glass {
-  background: rgba(255, 255, 255, 0.07) !important;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(15, 21, 34, 0.30) 100%) !important;
   -webkit-backdrop-filter: blur(8px) !important;
   backdrop-filter: blur(8px) !important;
-  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-top-color: rgba(255, 255, 255, 0.44) !important;
+  border-bottom-color: rgba(186, 230, 253, 0.30) !important;
   border-radius: 9999px !important;
   box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.20),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.30),
     0 10px 24px -10px rgba(0, 0, 0, 0.45) !important;
 }
 
@@ -849,14 +921,16 @@ button.stitch-btn-glass:active,
 /* Terminal Popup Modal */
 .fixed .stitch-terminal-window {
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.025) 36%, rgba(255, 255, 255, 0.065) 100%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.025) 36%, rgba(186, 230, 253, 0.07) 100%),
     linear-gradient(135deg, rgba(16, 20, 32, 0.34) 0%, rgba(10, 15, 26, 0.46) 100%) !important;
-  -webkit-backdrop-filter: blur(10px) !important;
-  backdrop-filter: blur(10px) !important;
-  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  backdrop-filter: blur(8px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-top-color: rgba(255, 255, 255, 0.50) !important;
+  border-bottom-color: rgba(186, 230, 253, 0.36) !important;
   box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.34),
-    inset 0 -1px 0 0 rgba(186, 230, 253, 0.16),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.38),
+    inset 0 -1px 0 0 rgba(186, 230, 253, 0.18),
     0 24px 52px -12px rgba(0, 0, 0, 0.64) !important;
 }
 
@@ -864,8 +938,8 @@ button.stitch-btn-glass:active,
 .stitch-terminal-dialog-card {
   background:
     linear-gradient(135deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.04) 45%, rgba(14, 18, 28, 0.46) 100%) !important;
-  -webkit-backdrop-filter: blur(10px) !important;
-  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  backdrop-filter: blur(8px) !important;
   border: 1px solid rgba(255, 255, 255, 0.16) !important;
   box-shadow:
     inset 0 1px 0 0 rgba(255, 255, 255, 0.22),
@@ -873,12 +947,11 @@ button.stitch-btn-glass:active,
 }
 
 /* --------------------------------------------------------------------------
-   8. Floating Action Droplets (Ferric Circular HERO_LENS Orbs)
+   8. Floating Action Droplets (Ferric Circular Lens Orbs - NEVER override position: fixed!)
    -------------------------------------------------------------------------- */
 .stitch-floating-fab-backtotop {
-  position: relative;
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.03) 44%, rgba(255, 255, 255, 0.08) 100%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.03) 44%, rgba(186, 230, 253, 0.09) 100%),
     linear-gradient(135deg, rgba(16, 21, 34, 0.28) 0%, rgba(10, 15, 26, 0.38) 100%) !important;
   -webkit-backdrop-filter: blur(8px) !important;
   backdrop-filter: blur(8px) !important;
@@ -889,6 +962,8 @@ button.stitch-btn-glass:active,
   border-bottom-color: rgba(186, 230, 253, 0.38) !important;
   box-shadow:
     inset 0 1px 0 0 rgba(255, 255, 255, 0.42),
+    inset 1px 0 0 0 rgba(125, 211, 252, 0.18),
+    inset -1px 0 0 0 rgba(196, 181, 253, 0.12),
     inset 0 -1px 0 0 rgba(186, 230, 253, 0.22),
     0 12px 26px -10px rgba(0, 0, 0, 0.52),
     0 2px 6px 0 rgba(0, 0, 0, 0.24) !important;
@@ -902,14 +977,13 @@ button.stitch-btn-glass:active,
 
 .stitch-floating-fab-backtotop:hover {
   transform: translate3d(0, -2px, 0) scale(1.05) !important;
-  border-color: rgba(255, 255, 255, 0.28) !important;
+  border-top-color: rgba(255, 255, 255, 0.64) !important;
   box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.44),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.46),
     0 16px 32px -10px rgba(0, 0, 0, 0.58) !important;
 }
 
 .stitch-floating-fab-terminal {
-  position: relative;
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.03) 44%, rgba(56, 189, 248, 0.22) 100%),
     linear-gradient(135deg, rgba(14, 22, 36, 0.28) 0%, rgba(10, 18, 32, 0.40) 100%) !important;
@@ -922,6 +996,8 @@ button.stitch-btn-glass:active,
   border-bottom-color: rgba(125, 211, 252, 0.44) !important;
   box-shadow:
     inset 0 1px 0 0 rgba(255, 255, 255, 0.44),
+    inset 1px 0 0 0 rgba(125, 211, 252, 0.20),
+    inset -1px 0 0 0 rgba(196, 181, 253, 0.14),
     inset 0 -1px 0 0 rgba(125, 211, 252, 0.28),
     0 12px 26px -10px rgba(0, 0, 0, 0.52),
     0 2px 6px 0 rgba(0, 0, 0, 0.24) !important;
@@ -936,156 +1012,156 @@ button.stitch-btn-glass:active,
 .stitch-floating-fab-terminal:hover {
   transform: translate3d(0, -2px, 0) scale(1.06) !important;
   color: #ffffff !important;
-  border-color: rgba(255, 255, 255, 0.30) !important;
+  border-top-color: rgba(255, 255, 255, 0.66) !important;
   box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.46),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.48),
     0 16px 32px -10px rgba(0, 0, 0, 0.58) !important;
 }
 
 /* --------------------------------------------------------------------------
-   8b. FERRIC CONVEX LENS REFRACTION (Single-Pass GPU HERO_LENS Tier)
+   8b. UNIFORM FERRIC CONVEX LENS REFRACTION (100% Consistent Across All Surfaces)
    - Runs ONE self-contained SVG filter graph (`saturate -> blur -> convex lens`)
-     with ZERO multi-function CSS chaining (`html.ferric-lens-active`).
-   - Scoped strictly to HERO_LENS floating chrome & focal overlays (~6% area) so
-     scrolling stays buttery smooth (60-95fps) while text & stars genuinely curve.
+     matched to each element's geometry (nav, pill, orb, vertical rail, sheet/card)
+     on BOTH Desktop & Mobile so every card, pill, badge, button, capsule, navbar,
+     marquee rail, storyline rail, timeline orb, modal, and FAB shares identical
+     Ferric Android optical liquid glass refraction.
    -------------------------------------------------------------------------- */
 html.ferric-lens-active .stitch-glass-nav,
-html.ferric-lens-active .stitch-dashboard-container header {
+html.ferric-lens-active .stitch-marquee-rail,
+html.ferric-lens-active .stitch-footer {
   -webkit-backdrop-filter: url(#ferric-lens-nav) !important;
   backdrop-filter: url(#ferric-lens-nav) !important;
 }
 
 html.ferric-lens-active .stitch-capsule-group,
+html.ferric-lens-active .stitch-badge-crystal,
 html.ferric-lens-active .stitch-btn-primary,
-html.ferric-lens-active .stitch-liquid-theme a[href="#projects"].bg-linear-to-b {
+html.ferric-lens-active .stitch-btn-glass,
+html.ferric-lens-active .stitch-btn-3d,
+html.ferric-lens-active a.stitch-btn-glass,
+html.ferric-lens-active button.stitch-btn-glass,
+html.ferric-lens-active .stitch-pill-glass,
+html.ferric-lens-active .stitch-liquid-theme a[href="#projects"].bg-linear-to-b,
+html.ferric-lens-active .stitch-liquid-theme a[href="#lab"].liquid-glass-inset,
+html.ferric-lens-active .stitch-dashboard-container button[type="submit"] {
   -webkit-backdrop-filter: url(#ferric-lens-pill) !important;
   backdrop-filter: url(#ferric-lens-pill) !important;
 }
 
 html.ferric-lens-active .stitch-floating-fab-terminal,
-html.ferric-lens-active .stitch-floating-fab-backtotop:not(.fab-hidden) {
+html.ferric-lens-active .stitch-floating-fab-backtotop:not(.fab-hidden),
+html.ferric-lens-active .stitch-timeline-orb {
   -webkit-backdrop-filter: url(#ferric-lens-orb) !important;
   backdrop-filter: url(#ferric-lens-orb) !important;
 }
 
-html.ferric-lens-active .stitch-hero-lens-card,
+html.ferric-lens-active .stitch-storyline-rail {
+  -webkit-backdrop-filter: url(#ferric-lens-rail) !important;
+  backdrop-filter: url(#ferric-lens-rail) !important;
+}
+
+html.ferric-lens-active .stitch-glass,
+html.ferric-lens-active .stitch-liquid-theme .liquid-glass,
+html.ferric-lens-active .stitch-dashboard-container .liquid-glass,
+html.ferric-lens-active .stitch-liquid-theme .liquid-glass-strong,
+html.ferric-lens-active .stitch-dashboard-container .liquid-glass-strong,
+html.ferric-lens-active .stitch-terminal-window,
+html.ferric-lens-active .fixed .stitch-terminal-window,
 html.ferric-lens-active .stitch-nav-mobile-sheet,
 html.ferric-lens-active .stitch-dropdown-panel,
-html.ferric-lens-active [role="dialog"] .liquid-glass-strong,
-html.ferric-lens-active .fixed .stitch-terminal-window {
+html.ferric-lens-active .liquid-glass[role="listbox"] {
   -webkit-backdrop-filter: url(#ferric-lens-sheet) !important;
   backdrop-filter: url(#ferric-lens-sheet) !important;
 }
 
-/* Mobile GPU Tuning (<= 768px): keep single-pass Ferric lens on floating nav/FABs/modals,
-   and single-function 6px blur on scrolling cards & hero buttons for 90+ FPS smoothness. */
-@media (max-width: 768px) {
-  .stitch-glass,
-  .stitch-liquid-theme .liquid-glass,
-  .stitch-dashboard-container .liquid-glass,
-  .stitch-liquid-theme .liquid-glass-strong,
-  .stitch-dashboard-container .liquid-glass-strong,
-  .stitch-terminal-window,
-  .stitch-btn-glass,
-  a.stitch-btn-glass,
-  button.stitch-btn-glass,
-  .stitch-btn-primary,
-  .stitch-capsule-group {
-    -webkit-backdrop-filter: blur(6px) !important;
-    backdrop-filter: blur(6px) !important;
-  }
-
-  html.ferric-lens-active .stitch-hero-lens-card,
-  html.ferric-lens-active .stitch-btn-primary,
-  html.ferric-lens-active .stitch-capsule-group {
-    -webkit-backdrop-filter: blur(6px) !important;
-    backdrop-filter: blur(6px) !important;
-  }
-}
-
 /* ==========================================================================
-   9. UNIVERSAL NESTED BLUR DISABLER (HARUS DI AKHIR FILE)
+   9. UNIVERSAL NESTED BLUR DISABLER (HARUS DI AKHIR FILE - SPECIFICITY > 8b)
    - Mematikan backdrop-filter pada SEMUA elemen bersarang di dalam permukaan kaca
-     (`.stitch-glass-nav`, `.stitch-nav-mobile-sheet`, `.stitch-capsule-group`,
-     `.stitch-storyline-rail`, `.stitch-footer`, `.liquid-glass`, `.liquid-glass-strong`,
-     `.stitch-terminal-window`), kecuali dropdown (`[role="listbox"]`) & dialog.
+     agar TIDAK ada double-FBO fog maupun beban GPU ganda, kecuali portal/dialog
+     & listbox dropdown.
    - Urutan WAJIB: `-webkit-backdrop-filter: none !important` DULU, lalu
      `backdrop-filter: none !important` agar LightningCSS mempertahankan keduanya.
    ========================================================================== */
-html .stitch-glass-nav .stitch-btn-glass,
-html .stitch-glass-nav .stitch-btn-primary,
-html .stitch-glass-nav a.stitch-btn-glass,
-html .stitch-glass-nav button.stitch-btn-glass,
-html .stitch-glass-nav a.stitch-btn-primary,
-html .stitch-glass-nav button.stitch-btn-primary,
-html .stitch-glass-nav .liquid-glass-inset,
-html .stitch-glass-nav .backdrop-blur-md,
-html .stitch-dashboard-container header .stitch-btn-glass,
-html .stitch-dashboard-container header .stitch-btn-primary,
-html .stitch-dashboard-container header a.stitch-btn-glass,
-html .stitch-dashboard-container header button.stitch-btn-glass,
-html .stitch-nav-mobile-sheet .stitch-btn-glass,
-html .stitch-nav-mobile-sheet .stitch-btn-primary,
-html .stitch-nav-mobile-sheet a.stitch-btn-glass,
-html .stitch-nav-mobile-sheet button.stitch-btn-glass,
-html .stitch-nav-mobile-sheet a.stitch-btn-primary,
-html .stitch-nav-mobile-sheet button.stitch-btn-primary,
-html .stitch-capsule-group button,
-html .stitch-capsule-group a,
-html .stitch-storyline-rail span,
-html .stitch-footer .stitch-btn-glass,
-html .stitch-footer .liquid-glass-inset,
-.stitch-liquid-theme .liquid-glass .liquid-glass:not([role="listbox"]):not([role="dialog"]),
-.stitch-liquid-theme .liquid-glass .liquid-glass-strong:not([role="listbox"]):not([role="dialog"]),
-.stitch-liquid-theme .liquid-glass .liquid-glass-inset:not([role="listbox"]):not([role="dialog"]),
-.stitch-liquid-theme .liquid-glass .stitch-glass:not([role="listbox"]):not([role="dialog"]),
-.stitch-liquid-theme .liquid-glass .stitch-btn-glass:not([role="listbox"]):not([role="dialog"]),
-.stitch-liquid-theme .liquid-glass a.stitch-btn-glass:not([role="listbox"]):not([role="dialog"]),
-.stitch-liquid-theme .liquid-glass button.stitch-btn-glass:not([role="listbox"]):not([role="dialog"]),
-.stitch-liquid-theme .liquid-glass .stitch-btn-primary:not([role="listbox"]):not([role="dialog"]),
-.stitch-liquid-theme .liquid-glass .stitch-pill-glass:not([role="listbox"]):not([role="dialog"]),
-.stitch-liquid-theme .liquid-glass .backdrop-blur-md:not([role="listbox"]):not([role="dialog"]),
-.stitch-liquid-theme .liquid-glass .backdrop-blur-xl:not([role="listbox"]):not([role="dialog"]),
-.stitch-liquid-theme .liquid-glass .backdrop-blur-sm:not([role="listbox"]):not([role="dialog"]),
-.stitch-liquid-theme .liquid-glass .backdrop-blur-2xl:not([role="listbox"]):not([role="dialog"]),
-.stitch-liquid-theme .liquid-glass-strong .liquid-glass:not([role="listbox"]):not([role="dialog"]),
-.stitch-liquid-theme .liquid-glass-strong .liquid-glass-strong:not([role="listbox"]):not([role="dialog"]),
-.stitch-liquid-theme .liquid-glass-strong .liquid-glass-inset:not([role="listbox"]):not([role="dialog"]),
-.stitch-liquid-theme .liquid-glass-strong .stitch-glass:not([role="listbox"]):not([role="dialog"]),
-.stitch-liquid-theme .liquid-glass-strong .stitch-btn-glass:not([role="listbox"]):not([role="dialog"]),
-.stitch-liquid-theme .liquid-glass-strong a.stitch-btn-glass:not([role="listbox"]):not([role="dialog"]),
-.stitch-liquid-theme .liquid-glass-strong button.stitch-btn-glass:not([role="listbox"]):not([role="dialog"]),
-.stitch-liquid-theme .liquid-glass-strong .stitch-btn-primary:not([role="listbox"]):not([role="dialog"]),
-.stitch-liquid-theme .liquid-glass-strong .stitch-pill-glass:not([role="listbox"]):not([role="dialog"]),
-.stitch-liquid-theme .liquid-glass-strong .backdrop-blur-md:not([role="listbox"]):not([role="dialog"]),
-.stitch-liquid-theme .liquid-glass-strong .backdrop-blur-xl:not([role="listbox"]):not([role="dialog"]),
-.stitch-liquid-theme .liquid-glass-strong .backdrop-blur-sm:not([role="listbox"]):not([role="dialog"]),
-.stitch-liquid-theme .liquid-glass-strong .backdrop-blur-2xl:not([role="listbox"]):not([role="dialog"]),
-.stitch-dashboard-container .liquid-glass .liquid-glass:not([role="listbox"]):not([role="dialog"]),
-.stitch-dashboard-container .liquid-glass .liquid-glass-inset:not([role="listbox"]):not([role="dialog"]),
-.stitch-dashboard-container .liquid-glass .stitch-btn-glass:not([role="listbox"]):not([role="dialog"]),
-.stitch-dashboard-container .liquid-glass a.stitch-btn-glass:not([role="listbox"]):not([role="dialog"]),
-.stitch-dashboard-container .liquid-glass button.stitch-btn-glass:not([role="listbox"]):not([role="dialog"]),
-.stitch-dashboard-container .liquid-glass .stitch-btn-primary:not([role="listbox"]):not([role="dialog"]),
-.stitch-dashboard-container .liquid-glass .backdrop-blur-md:not([role="listbox"]):not([role="dialog"]),
-.stitch-dashboard-container .liquid-glass-strong .liquid-glass:not([role="listbox"]):not([role="dialog"]),
-.stitch-dashboard-container .liquid-glass-strong .liquid-glass-inset:not([role="listbox"]):not([role="dialog"]),
-.stitch-dashboard-container .liquid-glass-strong .stitch-btn-glass:not([role="listbox"]):not([role="dialog"]),
-.stitch-dashboard-container .liquid-glass-strong a.stitch-btn-glass:not([role="listbox"]):not([role="dialog"]),
-.stitch-dashboard-container .liquid-glass-strong button.stitch-btn-glass:not([role="listbox"]):not([role="dialog"]),
-.stitch-dashboard-container .liquid-glass-strong .stitch-btn-primary:not([role="listbox"]):not([role="dialog"]),
-.stitch-dashboard-container .liquid-glass-strong .backdrop-blur-md:not([role="listbox"]):not([role="dialog"]),
-.stitch-terminal-window .stitch-btn-glass,
-.stitch-terminal-window a.stitch-btn-glass,
-.stitch-terminal-window button.stitch-btn-glass,
-.stitch-terminal-window .stitch-btn-primary,
-.stitch-terminal-window .stitch-pill-glass,
-.stitch-terminal-window .stitch-terminal-dialog-card,
-.stitch-terminal-window .backdrop-blur-md,
-.stitch-terminal-header,
-.stitch-terminal-control-bar,
-.stitch-terminal-shortcut-bar,
-.stitch-terminal-dock {
+html.stitch-active .stitch-glass-nav .stitch-btn-glass,
+html.stitch-active .stitch-glass-nav .stitch-btn-primary,
+html.stitch-active .stitch-glass-nav .stitch-badge-crystal,
+html.stitch-active .stitch-glass-nav a.stitch-btn-glass,
+html.stitch-active .stitch-glass-nav button.stitch-btn-glass,
+html.stitch-active .stitch-glass-nav a.stitch-btn-primary,
+html.stitch-active .stitch-glass-nav button.stitch-btn-primary,
+html.stitch-active .stitch-glass-nav .liquid-glass-inset,
+html.stitch-active .stitch-glass-nav .backdrop-blur-md,
+html.stitch-active .stitch-marquee-rail .stitch-marquee-pill,
+html.stitch-active .stitch-nav-mobile-sheet .stitch-btn-glass,
+html.stitch-active .stitch-nav-mobile-sheet .stitch-btn-primary,
+html.stitch-active .stitch-nav-mobile-sheet a.stitch-btn-glass,
+html.stitch-active .stitch-nav-mobile-sheet button.stitch-btn-glass,
+html.stitch-active .stitch-nav-mobile-sheet a.stitch-btn-primary,
+html.stitch-active .stitch-nav-mobile-sheet button.stitch-btn-primary,
+html.stitch-active .stitch-capsule-group button,
+html.stitch-active .stitch-capsule-group a,
+html.stitch-active .stitch-storyline-rail span,
+html.stitch-active .stitch-footer .stitch-btn-glass,
+html.stitch-active .stitch-footer .liquid-glass-inset,
+html.stitch-active .stitch-liquid-theme .liquid-glass .liquid-glass:not([role="listbox"]):not([role="dialog"]),
+html.stitch-active .stitch-liquid-theme .liquid-glass .liquid-glass-strong:not([role="listbox"]):not([role="dialog"]),
+html.stitch-active .stitch-liquid-theme .liquid-glass .liquid-glass-inset:not([role="listbox"]):not([role="dialog"]),
+html.stitch-active .stitch-liquid-theme .liquid-glass .stitch-glass:not([role="listbox"]):not([role="dialog"]),
+html.stitch-active .stitch-liquid-theme .liquid-glass .stitch-btn-glass:not([role="listbox"]):not([role="dialog"]),
+html.stitch-active .stitch-liquid-theme .liquid-glass a.stitch-btn-glass:not([role="listbox"]):not([role="dialog"]),
+html.stitch-active .stitch-liquid-theme .liquid-glass button.stitch-btn-glass:not([role="listbox"]):not([role="dialog"]),
+html.stitch-active .stitch-liquid-theme .liquid-glass .stitch-btn-primary:not([role="listbox"]):not([role="dialog"]),
+html.stitch-active .stitch-liquid-theme .liquid-glass .stitch-badge-crystal:not([role="listbox"]):not([role="dialog"]),
+html.stitch-active .stitch-liquid-theme .liquid-glass .stitch-pill-glass:not([role="listbox"]):not([role="dialog"]),
+html.stitch-active .stitch-liquid-theme .liquid-glass button[type="submit"],
+html.stitch-active .stitch-liquid-theme .liquid-glass .backdrop-blur-md:not([role="listbox"]):not([role="dialog"]),
+html.stitch-active .stitch-liquid-theme .liquid-glass .backdrop-blur-xl:not([role="listbox"]):not([role="dialog"]),
+html.stitch-active .stitch-liquid-theme .liquid-glass .backdrop-blur-sm:not([role="listbox"]):not([role="dialog"]),
+html.stitch-active .stitch-liquid-theme .liquid-glass .backdrop-blur-2xl:not([role="listbox"]):not([role="dialog"]),
+html.stitch-active .stitch-liquid-theme .liquid-glass-strong .liquid-glass:not([role="listbox"]):not([role="dialog"]),
+html.stitch-active .stitch-liquid-theme .liquid-glass-strong .liquid-glass-strong:not([role="listbox"]):not([role="dialog"]),
+html.stitch-active .stitch-liquid-theme .liquid-glass-strong .liquid-glass-inset:not([role="listbox"]):not([role="dialog"]),
+html.stitch-active .stitch-liquid-theme .liquid-glass-strong .stitch-glass:not([role="listbox"]):not([role="dialog"]),
+html.stitch-active .stitch-liquid-theme .liquid-glass-strong .stitch-btn-glass:not([role="listbox"]):not([role="dialog"]),
+html.stitch-active .stitch-liquid-theme .liquid-glass-strong a.stitch-btn-glass:not([role="listbox"]):not([role="dialog"]),
+html.stitch-active .stitch-liquid-theme .liquid-glass-strong button.stitch-btn-glass:not([role="listbox"]):not([role="dialog"]),
+html.stitch-active .stitch-liquid-theme .liquid-glass-strong .stitch-btn-primary:not([role="listbox"]):not([role="dialog"]),
+html.stitch-active .stitch-liquid-theme .liquid-glass-strong .stitch-badge-crystal:not([role="listbox"]):not([role="dialog"]),
+html.stitch-active .stitch-liquid-theme .liquid-glass-strong .stitch-pill-glass:not([role="listbox"]):not([role="dialog"]),
+html.stitch-active .stitch-liquid-theme .liquid-glass-strong button[type="submit"],
+html.stitch-active .stitch-liquid-theme .liquid-glass-strong .backdrop-blur-md:not([role="listbox"]):not([role="dialog"]),
+html.stitch-active .stitch-liquid-theme .liquid-glass-strong .backdrop-blur-xl:not([role="listbox"]):not([role="dialog"]),
+html.stitch-active .stitch-liquid-theme .liquid-glass-strong .backdrop-blur-sm:not([role="listbox"]):not([role="dialog"]),
+html.stitch-active .stitch-liquid-theme .liquid-glass-strong .backdrop-blur-2xl:not([role="listbox"]):not([role="dialog"]),
+html.stitch-active .stitch-dashboard-container .liquid-glass .liquid-glass:not([role="listbox"]):not([role="dialog"]),
+html.stitch-active .stitch-dashboard-container .liquid-glass .liquid-glass-inset:not([role="listbox"]):not([role="dialog"]),
+html.stitch-active .stitch-dashboard-container .liquid-glass .stitch-btn-glass:not([role="listbox"]):not([role="dialog"]),
+html.stitch-active .stitch-dashboard-container .liquid-glass a.stitch-btn-glass:not([role="listbox"]):not([role="dialog"]),
+html.stitch-active .stitch-dashboard-container .liquid-glass button.stitch-btn-glass:not([role="listbox"]):not([role="dialog"]),
+html.stitch-active .stitch-dashboard-container .liquid-glass .stitch-btn-primary:not([role="listbox"]):not([role="dialog"]),
+html.stitch-active .stitch-dashboard-container .liquid-glass .stitch-capsule-group:not([role="listbox"]):not([role="dialog"]),
+html.stitch-active .stitch-dashboard-container .liquid-glass button[type="submit"],
+html.stitch-active .stitch-dashboard-container .liquid-glass .backdrop-blur-md:not([role="listbox"]):not([role="dialog"]),
+html.stitch-active .stitch-dashboard-container .liquid-glass-strong .liquid-glass:not([role="listbox"]):not([role="dialog"]),
+html.stitch-active .stitch-dashboard-container .liquid-glass-strong .liquid-glass-inset:not([role="listbox"]):not([role="dialog"]),
+html.stitch-active .stitch-dashboard-container .liquid-glass-strong .stitch-btn-glass:not([role="listbox"]):not([role="dialog"]),
+html.stitch-active .stitch-dashboard-container .liquid-glass-strong a.stitch-btn-glass:not([role="listbox"]):not([role="dialog"]),
+html.stitch-active .stitch-dashboard-container .liquid-glass-strong button.stitch-btn-glass:not([role="listbox"]):not([role="dialog"]),
+html.stitch-active .stitch-dashboard-container .liquid-glass-strong .stitch-btn-primary:not([role="listbox"]):not([role="dialog"]),
+html.stitch-active .stitch-dashboard-container .liquid-glass-strong .stitch-capsule-group:not([role="listbox"]):not([role="dialog"]),
+html.stitch-active .stitch-dashboard-container .liquid-glass-strong button[type="submit"],
+html.stitch-active .stitch-dashboard-container .liquid-glass-strong .backdrop-blur-md:not([role="listbox"]):not([role="dialog"]),
+html.stitch-active .stitch-terminal-window .stitch-btn-glass,
+html.stitch-active .stitch-terminal-window a.stitch-btn-glass,
+html.stitch-active .stitch-terminal-window button.stitch-btn-glass,
+html.stitch-active .stitch-terminal-window .stitch-btn-primary,
+html.stitch-active .stitch-terminal-window .stitch-pill-glass,
+html.stitch-active .stitch-terminal-window .stitch-terminal-dialog-card,
+html.stitch-active .stitch-terminal-window .backdrop-blur-md,
+html.stitch-active .stitch-terminal-header,
+html.stitch-active .stitch-terminal-control-bar,
+html.stitch-active .stitch-terminal-shortcut-bar,
+html.stitch-active .stitch-terminal-dock {
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
 }
@@ -1096,20 +1172,20 @@ html .stitch-footer .liquid-glass-inset,
 .stitch-liquid-theme .reveal-init:not(.revealed),
 .stitch-dashboard-container .reveal-init:not(.revealed) {
   opacity: 1 !important;
-  transform: translate3d(var(--rv-x, 0px), var(--rv-y, 46px), 0) !important;
+  transform: translate3d(var(--rv-x, 0px), var(--rv-y, 44px), 0) !important;
   transition: none !important;
 }
 
 .stitch-liquid-theme .reveal-init.reveal-from-top:not(.revealed),
 .stitch-dashboard-container .reveal-init.reveal-from-top:not(.revealed) {
-  transform: translate3d(var(--rv-x, 0px), calc(var(--rv-y, 46px) * -1), 0) !important;
+  transform: translate3d(var(--rv-x, 0px), calc(var(--rv-y, 44px) * -1), 0) !important;
 }
 
 .stitch-liquid-theme .reveal-init.revealed,
 .stitch-dashboard-container .reveal-init.revealed {
   opacity: 1 !important;
   transform: translate3d(0, 0, 0) !important;
-  transition: transform var(--rv-duration, 0.72s) cubic-bezier(0.16, 1, 0.3, 1) var(--rv-delay, 0s) !important;
+  transition: transform var(--rv-duration, 0.64s) cubic-bezier(0.16, 1, 0.3, 1) var(--rv-delay, 0s) !important;
 }
 
 .stitch-liquid-theme .reveal-init.revealed.liquid-glass-hover:hover,

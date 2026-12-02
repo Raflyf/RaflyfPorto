@@ -82,11 +82,11 @@ function getSharedObserver() {
 }
 
 export default function Reveal({
-  y = 46,
+  y = 40,
   x = 0,
   scale = null,
   fade = false,
-  duration = 0.76,
+  duration = 0.64,
   delay = 0,
   amount = 0.01,
   as: Tag = 'div',

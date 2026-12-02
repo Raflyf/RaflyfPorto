@@ -4,6 +4,7 @@ import { Link } from '../lib/router.jsx';
 import { useLanguage } from '../context/LanguageContext.jsx';
 const InteractiveScrollBackground = React.lazy(() => import('../components/ui/interactive-scroll-background.jsx'));
 import { telemetry } from '../lib/telemetry';
+import { smoothScrollTo } from '../lib/smooth-scroll.js';
 import {
   Lock,
   ArrowRight,
@@ -1481,40 +1482,43 @@ export default function Dashboard({ isStitch = true } = {}) {
           <InteractiveScrollBackground />
         </React.Suspense>
       )}
-      <main className="w-full min-h-screen relative z-10 pb-20 bg-transparent text-zinc-900 dark:text-white font-sans">
-
-
-      {/* Top Header Controls Bar (Sleek Compact Navbar with Smart Auto-Hide) */}
-      <header className={`fixed top-0 inset-x-0 z-50 liquid-glass-nav border-b border-white/10 transition-transform duration-300 ease-in-out ${
-        dashboardNavVisible ? 'translate-y-0' : '-translate-y-full'
-      }`}>
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2 sm:py-2.5 flex items-center justify-between gap-1.5 sm:gap-3 relative overflow-hidden">
-          
-          <div className="flex items-center gap-2 sm:gap-3 relative z-10 shrink-0">
+      {/* Top Header Controls Bar (Floating Ferric Liquid Glass Pill - outside <main> to prevent overflow-x: clip lens clipping) */}
+      <header
+        className={`fixed top-0 inset-x-0 z-50 flex flex-col items-center pt-2 sm:pt-3 px-3 sm:px-6 pointer-events-none transition-transform duration-300 ease-out ${
+          dashboardNavVisible ? 'translate-y-0' : '-translate-y-[120%]'
+        }`}
+      >
+        <div
+          className={`pointer-events-auto h-13 max-w-7xl w-full rounded-full px-3 sm:px-5 flex items-center justify-between gap-2 sm:gap-3 relative ${
+            isStitch ? 'stitch-glass-nav' : 'liquid-glass-nav border border-white/10'
+          }`}
+        >
+          <div className="flex items-center gap-2 sm:gap-3 relative z-10 shrink-0 min-w-0">
             <Link
               to="/"
-              className="stitch-btn-glass p-1.5 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-mono font-medium text-zinc-300 hover:text-white flex items-center gap-1.5 transition-all cursor-pointer group/back"
+              className="stitch-btn-glass px-2.5 py-1.5 sm:px-3 rounded-full text-[11px] font-mono font-medium text-slate-200 hover:text-white flex items-center gap-1.5 transition-all cursor-pointer group/back shrink-0"
               title={language === 'id' ? 'Kembali ke Beranda' : 'Back to Home'}
             >
               <ArrowLeft className="w-3.5 h-3.5 text-cyan-400 transition-transform group-hover/back:-translate-x-0.5" />
               <span className="hidden sm:inline">{language === 'id' ? 'Beranda' : 'Home'}</span>
             </Link>
-            <div className="flex items-center gap-1.5 sm:gap-2">
+            <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
               <span className={`w-2 h-2 rounded-full shrink-0 ${isLiveConnected ? 'bg-emerald-400 animate-pulse shadow-[0_0_8px_#34d399]' : 'bg-amber-400'}`} />
-              <h1 className="text-xs sm:text-base font-bold tracking-tight text-zinc-900 dark:text-white flex items-center gap-1.5 sm:gap-2 whitespace-nowrap">
+              <h1 className="text-xs sm:text-sm font-bold tracking-tight text-zinc-900 dark:text-white flex items-center gap-1.5 whitespace-nowrap truncate">
                 {t('dashboard.header.title')}
               </h1>
             </div>
-            <span className="hidden md:inline-flex items-center px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-white/5 border border-zinc-200 dark:border-white/10 text-[10px] font-mono text-zinc-600 dark:text-zinc-400">
+            <span className="hidden md:inline-flex items-center px-2.5 py-0.5 rounded-full bg-white/6 border border-white/12 text-[10px] font-mono text-zinc-300 shrink-0">
               {isLiveConnected ? t('dashboard.header.live') : t('dashboard.header.cached')}
             </span>
           </div>
 
-          <div className="flex items-center gap-1 sm:gap-2 relative z-10 overflow-x-auto no-scrollbar py-0.5 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 relative z-10 overflow-x-auto no-scrollbar py-0.5 shrink-0">
             {/* Language Switcher Pill */}
             <button
+              type="button"
               onClick={toggleLanguage}
-              className="stitch-btn-glass p-1.5 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-mono font-bold text-zinc-200 hover:text-white flex items-center gap-1 sm:gap-1.5 transition-all cursor-pointer shrink-0"
+              className="stitch-btn-glass px-2.5 py-1.5 rounded-full text-[11px] font-mono font-bold text-slate-200 hover:text-white flex items-center gap-1 sm:gap-1.5 transition-all cursor-pointer shrink-0"
               title={t('dashboard.header.switchLang')}
               aria-label={t('dashboard.header.switchLang')}
             >
@@ -1522,48 +1526,53 @@ export default function Dashboard({ isStitch = true } = {}) {
               <span>{language === 'id' ? 'ID' : 'EN'}</span>
             </button>
 
-            {/* Theme Toggle Button */}
             <button
+              type="button"
               onClick={() => setIsChangePinOpen(true)}
-              className="p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200 dark:hover:bg-white/10 border border-zinc-300 dark:border-white/10 text-[11px] font-medium text-zinc-700 dark:text-zinc-300 flex items-center gap-1.5 transition-all cursor-pointer shrink-0"
+              className="stitch-btn-glass p-2 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-medium text-slate-200 hover:text-white flex items-center gap-1.5 transition-all cursor-pointer shrink-0"
               title={t('dashboard.header.changePinTitle')}
             >
-              <KeyRound className="w-3 h-3 text-purple-500 dark:text-purple-400" />
+              <KeyRound className="w-3.5 h-3.5 text-purple-400" />
               <span className="hidden sm:inline">{t('dashboard.header.changePin')}</span>
             </button>
 
             <button
+              type="button"
               onClick={handleSendPing}
-              className="p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 text-[11px] font-medium text-cyan-600 dark:text-cyan-300 flex items-center gap-1.5 transition-all cursor-pointer shrink-0"
+              className="stitch-btn-primary p-2 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-medium text-cyan-200 hover:text-white flex items-center gap-1.5 transition-all cursor-pointer shrink-0"
               title={t('dashboard.header.testPingTitle')}
             >
-              <Zap className="w-3 h-3 text-cyan-500 dark:text-cyan-400" />
+              <Zap className="w-3.5 h-3.5 text-cyan-300" />
               <span className="hidden sm:inline">{t('dashboard.header.testPing')}</span>
             </button>
 
             <button
+              type="button"
               onClick={fetchTelemetryData}
               disabled={isLoading}
-              className="p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg bg-zinc-100 dark:bg-white/5 hover:bg-zinc-200 dark:hover:bg-white/10 border border-zinc-300 dark:border-white/10 text-[11px] font-medium text-zinc-700 dark:text-zinc-200 flex items-center gap-1.5 transition-all cursor-pointer disabled:opacity-50 shrink-0"
+              className="stitch-btn-glass p-2 sm:px-3 sm:py-1.5 rounded-full text-[11px] font-medium text-slate-200 hover:text-white flex items-center gap-1.5 transition-all cursor-pointer disabled:opacity-50 shrink-0"
               title={t('dashboard.header.refreshTitle')}
             >
-              <RefreshCw className={`w-3 h-3 text-cyan-400 ${isLoading ? 'animate-spin' : ''}`} />
+              <RefreshCw className={`w-3.5 h-3.5 text-cyan-400 ${isLoading ? 'animate-spin' : ''}`} />
               <span className="hidden sm:inline">{t('dashboard.header.refresh')}</span>
             </button>
 
             <button
+              type="button"
               onClick={handleLogout}
-              className="p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-[11px] font-medium text-rose-300 flex items-center gap-1 sm:gap-1.5 transition-all cursor-pointer shrink-0"
+              className="stitch-btn-danger px-2.5 py-1.5 sm:px-3 rounded-full text-[11px] font-medium flex items-center gap-1 sm:gap-1.5 transition-all cursor-pointer shrink-0"
               title={t('dashboard.header.logoutTitle')}
             >
-              <LogOut className="w-3 h-3" />
+              <LogOut className="w-3.5 h-3.5" />
               <span>{t('dashboard.header.logout')}</span>
             </button>
           </div>
         </div>
       </header>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-8 space-y-8">
+      <main className="w-full min-h-screen relative z-10 pb-20 bg-transparent text-zinc-900 dark:text-white font-sans">
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-22 pb-8 space-y-8">
 
         {pingStatus && (
           <div className="p-3 rounded-2xl bg-cyan-500/15 border border-cyan-500/30 text-xs font-mono text-cyan-300 text-center animate-fade-in">
@@ -1604,7 +1613,7 @@ export default function Dashboard({ isStitch = true } = {}) {
               <Activity className="w-4 h-4 text-cyan-400" />
               <h2 className="text-base font-bold text-white">{t('dashboard.kpi.title')}</h2>
             </div>
-            <div className="flex items-center gap-1 bg-black/40 p-1 rounded-xl border border-white/10 text-[11px] font-mono">
+            <div className={isStitch ? 'stitch-capsule-group text-[11px] font-mono' : 'flex items-center gap-1 bg-black/40 p-1 rounded-xl border border-white/10 text-[11px] font-mono'}>
               {[
                 { id: 'today', label: t('dashboard.ranges.today') },
                 { id: '7d', label: t('dashboard.ranges.7d') },
@@ -1614,8 +1623,12 @@ export default function Dashboard({ isStitch = true } = {}) {
               ].map(tab => (
                 <button
                   key={tab.id}
+                  type="button"
                   onClick={() => setKpiRange(tab.id)}
-                  className={`px-2.5 py-1 rounded-lg transition-colors cursor-pointer ${kpiRange === tab.id ? 'bg-cyan-500/20 text-cyan-300 font-semibold border border-cyan-500/30' : 'text-zinc-400 hover:text-white'}`}
+                  className={isStitch
+                    ? `px-2.5 py-1 rounded-full transition-colors cursor-pointer ${kpiRange === tab.id ? 'stitch-tab-active' : 'stitch-tab-flat'}`
+                    : `px-2.5 py-1 rounded-lg transition-colors cursor-pointer ${kpiRange === tab.id ? 'bg-cyan-500/20 text-cyan-300 font-semibold border border-cyan-500/30' : 'text-zinc-400 hover:text-white'}`
+                  }
                 >
                   {tab.label}
                 </button>
@@ -1760,7 +1773,7 @@ export default function Dashboard({ isStitch = true } = {}) {
               <Radar className="w-4 h-4 text-indigo-500 dark:text-indigo-400" />
               <h2 className="text-base font-bold text-zinc-900 dark:text-white">{language === 'id' ? 'Analisis Intelijen Platform & Konten' : 'Platform & Content Intelligence'}</h2>
             </div>
-            <div className="flex items-center gap-1 bg-zinc-200/80 dark:bg-black/40 p-1 rounded-xl border border-zinc-300/80 dark:border-white/10 text-[11px] font-mono">
+            <div className={isStitch ? 'stitch-capsule-group text-[11px] font-mono' : 'flex items-center gap-1 bg-zinc-200/80 dark:bg-black/40 p-1 rounded-xl border border-zinc-300/80 dark:border-white/10 text-[11px] font-mono'}>
               {[
                 { id: 'today', label: t('dashboard.ranges.today') },
                 { id: '7d', label: t('dashboard.ranges.7d') },
@@ -1769,8 +1782,12 @@ export default function Dashboard({ isStitch = true } = {}) {
               ].map(tab => (
                 <button
                   key={tab.id}
+                  type="button"
                   onClick={() => setGridRange(tab.id)}
-                  className={`px-2.5 py-1 rounded-lg transition-colors cursor-pointer ${gridRange === tab.id ? 'bg-indigo-100 dark:bg-indigo-500/20 text-indigo-800 dark:text-indigo-300 font-semibold border border-indigo-300 dark:border-indigo-500/30' : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'}`}
+                  className={isStitch
+                    ? `px-2.5 py-1 rounded-full transition-colors cursor-pointer ${gridRange === tab.id ? 'stitch-tab-active' : 'stitch-tab-flat'}`
+                    : `px-2.5 py-1 rounded-lg transition-colors cursor-pointer ${gridRange === tab.id ? 'bg-indigo-100 dark:bg-indigo-500/20 text-indigo-800 dark:text-indigo-300 font-semibold border border-indigo-300 dark:border-indigo-500/30' : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'}`
+                  }
                 >
                   {tab.label}
                 </button>
@@ -2372,23 +2389,17 @@ export default function Dashboard({ isStitch = true } = {}) {
         </div>
       )}
 
-      {/* Floating Smooth Scroll to Top Button for Admin & Mobile */}
+    </main>
+
+      {/* Floating Smooth Scroll to Top Button for Admin & Mobile (outside <main>, fixed to viewport) */}
       <button
         type="button"
         onClick={(e) => {
           e.preventDefault();
-          if (window.__lenis) {
-            try {
-              window.__lenis.scrollTo(0, { immediate: false, duration: 0.8 });
-            } catch {
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }
-          }
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-          document.documentElement.scrollTo({ top: 0, behavior: 'smooth' });
-          document.body.scrollTo({ top: 0, behavior: 'smooth' });
+          smoothScrollTo(0, { duration: 0.8 });
         }}
         style={{
+          bottom: 'calc(1.5rem + env(safe-area-inset-bottom, 0px))',
           opacity: showDashboardBackToTop ? 1 : 0,
           visibility: showDashboardBackToTop ? 'visible' : 'hidden',
           transform: showDashboardBackToTop ? 'translate3d(0, 0, 0) scale(1)' : 'translate3d(0, 14px, 0) scale(0.72)',
@@ -2397,16 +2408,16 @@ export default function Dashboard({ isStitch = true } = {}) {
             ? 'opacity 320ms cubic-bezier(0.22, 1, 0.36, 1), transform 360ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s'
             : 'opacity 220ms ease, transform 260ms ease, visibility 0s linear 260ms'
         }}
-        className={`fixed bottom-6 sm:bottom-8 right-5 sm:right-8 z-50 w-11 h-11 sm:w-12 sm:h-12 rounded-full stitch-floating-fab-backtotop flex items-center justify-center cursor-pointer select-none text-slate-200 hover:text-white ${showDashboardBackToTop ? '' : 'fab-hidden'}`}
+        className={`fixed right-5 sm:right-8 z-50 w-12 h-12 rounded-full stitch-floating-fab-backtotop flex items-center justify-center cursor-pointer select-none text-slate-200 hover:text-white ${showDashboardBackToTop ? '' : 'fab-hidden'}`}
         aria-label={t('dashboard.backToTop')}
         title={t('dashboard.backToTop')}
+        aria-hidden={!showDashboardBackToTop}
+        tabIndex={showDashboardBackToTop ? 0 : -1}
       >
         <svg className="w-5 h-5 text-cyan-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M5 15l7-7 7 7" />
         </svg>
       </button>
-
-    </main>
     </>
   );
 }
