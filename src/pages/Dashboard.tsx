@@ -2,7 +2,6 @@ import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from '../lib/router.tsx';
 import { useLanguage } from '../context/LanguageContext.tsx';
-const InteractiveScrollBackground = React.lazy(() => import('../components/ui/interactive-scroll-background.tsx'));
 import { telemetry } from '../lib/telemetry';
 import { smoothScrollTo } from '../lib/smooth-scroll.ts';
 import {
@@ -1472,11 +1471,6 @@ export default function Dashboard({ isStitch = true } = {}) {
   if (!isAuthenticated) {
     return (
       <>
-        {!isStitch && (
-          <React.Suspense fallback={null}>
-            <InteractiveScrollBackground />
-          </React.Suspense>
-        )}
         <main className="w-full min-h-screen relative z-10 flex items-center justify-center p-4 pt-24 bg-transparent text-zinc-900 dark:text-white font-sans">
           {/* Auth Glass Card */}
         <div className="w-full max-w-md liquid-glass-strong p-8 relative overflow-hidden group">
@@ -1656,11 +1650,6 @@ export default function Dashboard({ isStitch = true } = {}) {
   // ==========================================
   return (
     <>
-      {!isStitch && (
-        <React.Suspense fallback={null}>
-          <InteractiveScrollBackground />
-        </React.Suspense>
-      )}
       {/* Top Header Controls Bar (Floating Ferric Liquid Glass Pill - outside <main> to prevent overflow-x: clip lens clipping) */}
       <header
         className={`fixed top-0 inset-x-0 z-50 flex flex-col items-center pt-2 sm:pt-3 px-3 sm:px-6 pointer-events-none transition-transform duration-300 ease-out ${

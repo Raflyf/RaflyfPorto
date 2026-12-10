@@ -423,8 +423,7 @@ textarea:focus-visible,
   height: 0 !important;
 }
 
-/* Light-mode overrides moved to src/styles/legacy-light.css (lazy /archive-v1).
-   Terminal markdown typography moved to src/styles/terminal-markdown.css (lazy TerminalAI). */
+/* Terminal markdown typography moved to src/styles/terminal-markdown.css (lazy TerminalAI). */
 
 
 

@@ -18,7 +18,7 @@ test('homepage does not eagerly import dashboard chart code', () => {
   }
   initial.forEach(visit);
   assert.ok(seen.size > 0);
-  assert.ok(readdirSync(new URL('../dist/assets', import.meta.url)).some(name => name.startsWith('Dashboard-')));
+  assert.ok(readdirSync(new URL('../dist/assets', import.meta.url)).some(name => /^(?:Stitch)?Dashboard-/.test(name)));
 });
 
 test('App does not subscribe to per-keystroke terminal state', () => {

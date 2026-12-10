@@ -1,12 +1,9 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { Routes, Route, Link, useLocation } from './lib/router.tsx';
 import { Terminal } from 'lucide-react';
-const Home = React.lazy(() => import('./pages/Home'));
-// Dashboard is heavy (Chart.js) - code-split so the landing bundle stays light.
-const Dashboard = React.lazy(() => import('./pages/Dashboard'));
 import FlatLanding from './flat-landing/FlatLanding.tsx';
+// Dashboard is heavy (Chart.js) - code-split so the landing bundle stays light.
 const StitchDashboard = React.lazy(() => import('./stitch-ui/StitchDashboard'));
-const LegacyFloatingNavbar = React.lazy(() => import('./components/layout/LegacyFloatingNavbar'));
 import { useTerminal } from './context/TerminalContext.tsx';
 import { useLanguage, type LanguageContextValue } from './context/LanguageContext.tsx';
 import { telemetry } from './lib/telemetry';
@@ -95,15 +92,14 @@ export default function App() {
   useEffect(() => initLenisOnDemand(), []);
 
   const prevPathnameRef = useRef(location.pathname);
-  const isLegacyArchiveRoute = location.pathname.startsWith('/archive-v1');
 
   useEffect(() => {
-    document.documentElement.classList.toggle('stitch-active', !isLegacyArchiveRoute);
-    if (!isLegacyArchiveRoute && !document.documentElement.classList.contains('dark')) {
+    document.documentElement.classList.add('stitch-active');
+    if (!document.documentElement.classList.contains('dark')) {
       document.documentElement.classList.add('dark');
       document.documentElement.style.colorScheme = 'dark';
     }
-  }, [isLegacyArchiveRoute]);
+  }, []);
 
   // Scroll to top on route change, or scroll to a pending deep-link hash target on landing mount
   useEffect(() => {
@@ -181,13 +177,7 @@ export default function App() {
         {/* Root-Level Unobstructed Scroll Progress Bar (z-[100] always floats above navbar) */}
         <GlobalScrollProgressBar />
 
-        <div className={`min-h-screen relative font-sans ${isLegacyArchiveRoute ? 'bg-background dark:bg-zinc-950 text-foreground selection:bg-cyan-500/20' : 'bg-[#0b0a09] text-[#ece7dd] selection:bg-[#d97757] selection:text-[#1a0c06]'}`}>
-          {isLegacyArchiveRoute && (
-            <React.Suspense fallback={null}>
-              <LegacyFloatingNavbar />
-            </React.Suspense>
-          )}
-
+        <div className="min-h-screen relative font-sans bg-[#0b0a09] text-[#ece7dd] selection:bg-[#d97757] selection:text-[#1a0c06]">
           <Routes>
             <Route
               path="/"
@@ -199,47 +189,6 @@ export default function App() {
                 <React.Suspense fallback={
                   <div className="min-h-screen flex items-center justify-center bg-[#0b0a09]">
                     <div className="w-9 h-9 rounded-full border-2 border-[#d97757]/35 border-t-[#d97757] animate-spin" aria-label="Memuat Dashboard" />
-                  </div>
-                }>
-                  <StitchDashboard />
-                </React.Suspense>
-              }
-            />
-            <Route
-              path="/archive-v1"
-              element={
-                <React.Suspense fallback={
-                  <div className="min-h-screen flex items-center justify-center bg-[#0b0a09]">
-                    <div className="w-9 h-9 rounded-full border-2 border-[#d97757]/35 border-t-[#d97757] animate-spin" aria-label="Memuat Archive V1" />
-                  </div>
-                }>
-                  <Home />
-                </React.Suspense>
-              }
-            />
-            <Route
-              path="/archive-v1/dashboard"
-              element={
-                <React.Suspense fallback={
-                  <div className="min-h-screen flex items-center justify-center bg-background dark:bg-zinc-950">
-                    <div className="w-9 h-9 rounded-full border-2 border-[#d97757]/35 border-t-[#d97757] animate-spin" aria-label="Memuat Dashboard V1" />
-                  </div>
-                }>
-                  <Dashboard isStitch={false} />
-                </React.Suspense>
-              }
-            />
-            {/* Backwards compatibility aliases for preview links */}
-            <Route
-              path="/preview-stitch"
-              element={<FlatLanding />}
-            />
-            <Route
-              path="/preview-stitch/dashboard"
-              element={
-                <React.Suspense fallback={
-                  <div className="min-h-screen flex items-center justify-center bg-[#0b0a09]">
-                    <div className="w-9 h-9 rounded-full border-2 border-[#d97757]/35 border-t-[#d97757] animate-spin" aria-label="Memuat Stitch Dashboard" />
                   </div>
                 }>
                   <StitchDashboard />
