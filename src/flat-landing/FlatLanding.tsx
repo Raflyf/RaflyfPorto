@@ -1482,21 +1482,29 @@ function FlatContact() {
         name: name.trim(),
         email: email.trim(),
         message: message.trim(),
-        _subject: `Pesan Portofolio Baru dari ${name.trim()} (${email.trim()})`,
-        _template: 'table',
-        _captcha: 'false',
+        _honeypot: formState._honeypot,
       };
-      const response = await fetch(`https://formsubmit.co/ajax/${DEVELOPER_PROFILE.email}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(payload),
-      });
-      const data = (await response.json().catch(() => null)) as { success?: string | boolean; message?: string } | null;
-      const isOk =
-        response.ok &&
-        data !== null &&
-        data.success !== 'false' &&
-        data.success !== false;
+      const controller = new AbortController();
+      const timeoutId = window.setTimeout(() => controller.abort(), 12000);
+      let response: Response;
+      try {
+        response = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(payload),
+          signal: controller.signal,
+        });
+      } finally {
+        window.clearTimeout(timeoutId);
+      }
+      const data = (await response.json().catch(() => null)) as {
+        success?: boolean;
+        delivered?: boolean;
+        message?: string;
+        rateLimited?: boolean;
+        retry_after_seconds?: number;
+      } | null;
+      const isOk = response.ok && data?.success === true;
 
       if (isOk) {
         try {
@@ -1505,16 +1513,28 @@ function FlatContact() {
         telemetry.logEvent('contact_submit', 'contact_form', 'Kirim Formulir Pesan Kontak');
         setStatus({ type: 'success', message: t('contact.successMsg'), waUrl });
         setFormState({ name: '', email: '', message: '', _honeypot: '' });
+      } else if (response.status === 429 && data?.retry_after_seconds) {
+        setStatus({
+          type: 'error',
+          message:
+            language === 'id'
+              ? `Terlalu banyak pesan dikirim. Mohon coba lagi dalam ${data.retry_after_seconds} detik atau hubungi via WhatsApp.`
+              : `Too many messages sent. Please retry in ${data.retry_after_seconds} seconds or reach out via WhatsApp.`,
+          waUrl,
+        });
       } else {
         throw new Error(data?.message || (language === 'id' ? 'Gagal mengirimkan pesan' : 'Failed to send message'));
       }
-    } catch {
+    } catch (err) {
+      const isTimeout = err instanceof DOMException && err.name === 'AbortError';
+      const detail = err instanceof Error && !isTimeout && err.message && err.message !== 'Failed to fetch' ? err.message : '';
       setStatus({
         type: 'error',
         message:
-          language === 'id'
+          detail ||
+          (language === 'id'
             ? 'Pengiriman formulir email mengalami kendala jaringan. Anda dapat mengirimkan pesan secara instan via WhatsApp berikut.'
-            : 'Email form submission encountered a network issue. You can send your message directly via WhatsApp below.',
+            : 'Email form submission encountered a network issue. You can send your message directly via WhatsApp below.'),
         waUrl,
       });
     } finally {
@@ -2405,49 +2425,56 @@ export default function FlatLanding() {
       </main>
 
       <footer className="relative border-t border-white/10 bg-[#0b0a09]">
-        <div className="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6">
-          <Reveal>
-            <div className="flat-display text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
-              {profile.name}
-              <span className="text-[#d97757]">.</span>
+        <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-9">
+          <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+            <div className="min-w-0">
+              <div className="flat-display text-2xl font-extrabold tracking-tight text-white sm:text-[1.75rem]">
+                {profile.name}
+                <span className="text-[#d97757]">.</span>
+              </div>
+              <p className="mt-1 text-xs text-[#9e978c]">
+                {profile.handle} - {profile.title}
+              </p>
             </div>
-            <p className="mt-2 text-sm text-[#c2bbb0]">
-              {profile.handle} - {profile.title}
-            </p>
-            <div className="mt-7 flex flex-wrap items-center gap-2">
-              {NAV_ITEMS.map((item) => (
-                <a
-                  key={item.id}
-                  href={`#${item.id}`}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    scrollToId(item.id);
-                  }}
-                  className="flat-chip !normal-case !tracking-normal transition-colors hover:border-[#d97757]/60 hover:text-white"
+
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 lg:justify-end">
+              <nav aria-label={language === 'id' ? 'Navigasi footer' : 'Footer navigation'} className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-medium text-[#c2bbb0]">
+                {NAV_ITEMS.map((item) => (
+                  <a
+                    key={item.id}
+                    href={`#${item.id}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      scrollToId(item.id);
+                    }}
+                    className="py-1 transition-colors hover:text-[#e6957a]"
+                  >
+                    {t(`nav.${item.id}`)}
+                  </a>
+                ))}
+                <Link
+                  to="/dashboard"
+                  className="py-1 transition-colors hover:text-[#e6957a]"
                 >
-                  {t(`nav.${item.id}`)}
-                </a>
-              ))}
-              <Link
-                to="/dashboard"
-                className="flat-chip !normal-case !tracking-normal transition-colors hover:border-[#d97757]/60 hover:text-white"
+                  {t('nav.dashboard')}
+                </Link>
+              </nav>
+              <a
+                href="/contoh-portfolio-react-tailwind"
+                className="flat-btn-primary !min-h-9 !px-4 !py-1.5 text-xs"
               >
-                {t('nav.dashboard')}
-              </Link>
-            </div>
-            <div className="mt-7">
-              <a href="/contoh-portfolio-react-tailwind" className="flat-btn-primary !px-5 !py-2.5 text-sm">
-                {language === 'id' ? 'Studi Kasus: Contoh Portfolio React' : 'Case Study: React Portfolio Example'}
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                {language === 'id' ? 'Studi Kasus React' : 'React Case Study'}
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
             </div>
-            <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 pr-16 text-xs text-[#9e978c]">
-              <span>
-                © {new Date().getFullYear()} {profile.name}. {t('footer.rights')}
-              </span>
-              <span>React 19 - TypeScript - Tailwind CSS v4 - Rust</span>
-            </div>
-          </Reveal>
+          </div>
+
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4 pr-16 text-xs text-[#9e978c]">
+            <span>
+              © {new Date().getFullYear()} {profile.name}. {t('footer.rights')}
+            </span>
+            <span>React 19 - TypeScript - Tailwind CSS v4 - Rust</span>
+          </div>
         </div>
       </footer>
     </div>

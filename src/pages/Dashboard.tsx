@@ -519,6 +519,7 @@ export default function Dashboard({ isStitch = true } = {}) {
   const [isAuthenticated, setIsAuthenticated] = useState(() => typeof window !== 'undefined' && Boolean(storedAdminSession()));
   const [pinInput, setPinInput] = useState('');
   const [authError, setAuthError] = useState('');
+  const [authNotice, setAuthNotice] = useState('');
   const [lockoutSeconds, setLockoutSeconds] = useState(0);
 
   // Modals State
@@ -845,6 +846,7 @@ export default function Dashboard({ isStitch = true } = {}) {
     if (!/^\d{4,8}$/.test(pinInput)) { setAuthError('PIN harus 4-8 digit angka.'); return; }
     const generation = authGenerationRef.current;
     if (typeof setIsLoggingIn === 'function') setIsLoggingIn(true);
+    if (typeof setAuthNotice === 'function') setAuthNotice('');
     try {
       const res = await fetch('/api/admin-otp', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -904,7 +906,8 @@ export default function Dashboard({ isStitch = true } = {}) {
         return;
       }
       clearAdminSession();
-      setAuthError(language === 'en' ? 'Master PIN updated. Please sign in with your new PIN.' : 'Master PIN diperbarui. Silakan login dengan PIN baru.');
+      setAuthError('');
+      setAuthNotice(language === 'en' ? 'Master PIN updated. Please sign in with your new PIN.' : 'Master PIN diperbarui. Silakan login dengan PIN baru.');
     } catch {
       if (mountedRef.current) setChangePinMessage(language === 'en' ? 'Failed to update PIN. Try again when online.' : 'Gagal mengubah PIN. Coba lagi saat koneksi pulih.');
     } finally {
@@ -922,7 +925,8 @@ export default function Dashboard({ isStitch = true } = {}) {
       const res = await fetch('/api/admin-otp', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'send_otp' })
+        body: JSON.stringify({ action: 'send_otp' }),
+        signal: AbortSignal.timeout(15000),
       });
       const data = await res.json().catch(() => null);
       if (!mountedRef.current) return;
@@ -955,13 +959,15 @@ export default function Dashboard({ isStitch = true } = {}) {
       const res = await fetch('/api/admin-otp', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'verify_otp_and_reset_pin', otp_code: otpInput, new_pin: newPinInput })
+        body: JSON.stringify({ action: 'verify_otp_and_reset_pin', otp_code: otpInput, new_pin: newPinInput }),
+        signal: AbortSignal.timeout(15000),
       });
       const data = await res.json().catch(() => null);
       if (!mountedRef.current) return;
       if (res.ok && data?.success) {
         clearAdminSession();
-        setAuthError(language === 'en' ? 'Master PIN reset. Sign in with your new PIN.' : 'Master PIN direset. Silakan masuk dengan PIN baru.');
+        setAuthError('');
+        setAuthNotice(language === 'en' ? 'Master PIN reset. Sign in with your new PIN.' : 'Master PIN berhasil direset. Silakan masuk dengan PIN baru.');
       } else {
         setOtpMessage(data?.message || data?.error || (language === 'en' ? 'Invalid or expired OTP code.' : 'Kode OTP salah atau kedaluwarsa.'));
       }
@@ -1547,6 +1553,13 @@ export default function Dashboard({ isStitch = true } = {}) {
                   className="w-full liquid-glass-inset border border-white/15 rounded-xl px-4 py-3.5 text-center text-2xl tracking-[0.5em] text-white focus:border-[#d97757] transition-colors placeholder:text-[#8c857b] disabled:opacity-50"
                 />
               </div>
+
+              {authNotice && !authError && (
+                <div role="status" className="text-emerald-200 text-xs text-center font-medium bg-emerald-500/10 border border-emerald-500/35 p-2.5 rounded-xl flex items-center justify-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-300" />
+                  <span>{authNotice}</span>
+                </div>
+              )}
 
               {authError && (
                 <div role="alert" className="text-rose-300 text-xs text-center font-medium bg-rose-500/10 border border-rose-500/30 p-2.5 rounded-xl flex items-center justify-center gap-2">

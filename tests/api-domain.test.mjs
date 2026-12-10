@@ -12,7 +12,7 @@ import { promisify } from 'node:util';
 const canonical = 'https://raflyf.vercel.app';
 const legacy = 'https://raflyfirmansyah-portofolio.vercel.app';
 const read = file => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
-const files = ['chat', 'save-memory', 'dashboard-data', 'admin-otp'];
+const files = ['chat', 'save-memory', 'dashboard-data', 'admin-otp', 'contact'];
 const chatSource = read('api/chat.ts');
 
 function loadHandler(file, env = {}) {
@@ -98,7 +98,7 @@ for (const file of files) {
     await api.handler({
       method: 'POST', headers: { origin: canonical, 'content-type': 'application/json', 'content-length': '51201' }, body: {},
     }, res);
-    assert.equal(res.statusCode, { chat: 400, 'save-memory': 413, 'dashboard-data': 405, 'admin-otp': 413 }[file]);
+    assert.equal(res.statusCode, { chat: 400, 'save-memory': 413, 'dashboard-data': 405, 'admin-otp': 413, contact: 413 }[file]);
     assert.equal(res.headers['Access-Control-Allow-Origin'], canonical);
     assert.equal(api.effects(), 0);
   });
