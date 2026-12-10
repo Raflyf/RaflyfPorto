@@ -402,34 +402,52 @@ function HeroDeck({
 }) {
   const { t } = useLanguage();
   const [index, setIndex] = useState(0);
+  const [cycle, setCycle] = useState(0);
   const [manualPaused, setManualPaused] = useState(false);
   const [hoverPaused, setHoverPaused] = useState(false);
-  const isPaused = manualPaused || hoverPaused;
+  const [focusPaused, setFocusPaused] = useState(false);
+  const [tabHidden, setTabHidden] = useState(() => (typeof document !== 'undefined' ? document.hidden : false));
+  const isPaused = manualPaused || hoverPaused || focusPaused || tabHidden;
   const project = projects[index] ?? projects[0];
 
   useEffect(() => {
-    if (isPaused) return undefined;
-    const id = window.setInterval(() => {
-      if (!document.hidden) setIndex((prev) => (prev + 1) % projects.length);
-    }, 8000);
-    return () => window.clearInterval(id);
-  }, [isPaused, index, projects.length]);
+    const onVisibility = () => setTabHidden(document.hidden);
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => document.removeEventListener('visibilitychange', onVisibility);
+  }, []);
 
   if (!project) return null;
-  const prev = () => setIndex((value) => (value - 1 + projects.length) % projects.length);
-  const next = () => setIndex((value) => (value + 1) % projects.length);
+  const selectIndex = (nextIndex: number) => {
+    setIndex(nextIndex);
+    setCycle((value) => value + 1);
+  };
+  const prev = () => selectIndex((index - 1 + projects.length) % projects.length);
+  const next = () => selectIndex((index + 1) % projects.length);
+  const handleProgressEnd = (e: React.AnimationEvent<HTMLDivElement>) => {
+    if (e.target !== e.currentTarget || projects.length <= 1) return;
+    setIndex((value) => (value + 1) % projects.length);
+    setCycle((value) => value + 1);
+  };
   const pauseLabel = manualPaused ? t('hero.resumeAuto') : t('hero.pauseAuto');
 
   return (
     <div
       className="flat-card flat-spotlight flat-instrument p-5 sm:p-7"
       data-tilt="true"
-      onMouseEnter={() => setHoverPaused(true)}
-      onMouseLeave={() => setHoverPaused(false)}
-      onFocus={() => setHoverPaused(true)}
+      onPointerEnter={(e) => {
+        if (e.pointerType === 'mouse') setHoverPaused(true);
+      }}
+      onPointerLeave={(e) => {
+        if (e.pointerType === 'mouse') setHoverPaused(false);
+      }}
+      onFocus={(e) => {
+        if ((e.target as HTMLElement).matches?.(':focus-visible')) {
+          setFocusPaused(true);
+        }
+      }}
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
-          setHoverPaused(false);
+          setFocusPaused(false);
         }
       }}
     >
@@ -527,10 +545,11 @@ function HeroDeck({
         </div>
       </div>
 
-      <div className="flat-deck-progress mt-5" aria-hidden="true" key={`progress-${project.id}`}>
+      <div className="flat-deck-progress mt-5" aria-hidden="true" key={`progress-${index}-${cycle}-${project.id}`}>
         <div
           className="flat-deck-progress-fill"
           style={{ animationPlayState: isPaused ? 'paused' : 'running' }}
+          onAnimationEnd={handleProgressEnd}
         />
       </div>
 
@@ -546,7 +565,7 @@ function HeroDeck({
             aria-current={itemIndex === index ? 'true' : undefined}
             aria-label={item.title}
             title={item.title}
-            onClick={() => setIndex(itemIndex)}
+            onClick={() => selectIndex(itemIndex)}
             className="flex min-h-10 items-center px-1 cursor-pointer"
           >
             <span
@@ -2165,11 +2184,7 @@ export default function FlatLanding() {
                     WIB (UTC+7) - <LiveClock />
                   </span>
                   <span className="flat-chip !normal-case !tracking-normal">
-                    <MapPin className="h-3.5 w-3.5 text-[#d97757]" aria-hidden="true" />
-                    {profile.location}
-                  </span>
-                  <span className="flat-chip !normal-case !tracking-normal">
-                    <ScrambleText text={profile.handle} />
+                    <ScrambleText text={profile.name} />
                   </span>
                 </div>
               </Reveal>
