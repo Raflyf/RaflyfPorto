@@ -423,6 +423,34 @@ textarea:focus-visible,
   height: 0 !important;
 }
 
+@keyframes route-stage-enter {
+  from {
+    opacity: 0.01;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.route-stage-enter {
+  animation: route-stage-enter 0.34s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@keyframes dash-card-enter {
+  from {
+    opacity: 0.01;
+    transform: translate3d(0, 22px, 0) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.dash-card-enter {
+  animation: dash-card-enter 0.46s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
 /* Terminal markdown typography moved to src/styles/terminal-markdown.css (lazy TerminalAI). */
 
 

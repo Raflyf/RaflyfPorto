@@ -346,25 +346,30 @@ const INDIVIDUAL_MODELS: IndividualModel[] = [
 
 const CustomSelect = ({ value, onChange, options, ariaLabel }: CustomSelectProps) => {
   const [isOpen, setIsOpen] = useState(false);
-  const [menuPos, setMenuPos] = useState({ top: 0, left: 0, width: 208 });
+  const [menuPos, setMenuPos] = useState<{ top: number; left: number; width: number } | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
+
+  const computePosition = () => {
+    if (!buttonRef.current) return null;
+    const rect = buttonRef.current.getBoundingClientRect();
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const menuWidth = vw < 640 ? Math.min(220, vw - 24) : 224;
+    const estHeight = Math.min(288, options.length * 40 + 12);
+    const left = Math.max(8, Math.min(rect.right - menuWidth, vw - menuWidth - 8));
+    const openAbove = rect.bottom + estHeight + 12 > vh && rect.top > estHeight;
+    const top = openAbove ? Math.max(8, rect.top - estHeight - 6) : rect.bottom + 6;
+    return { top, left, width: menuWidth };
+  };
 
   useEffect(() => {
     if (!isOpen) return;
 
     const updatePosition = () => {
-      if (!buttonRef.current) return;
-      const rect = buttonRef.current.getBoundingClientRect();
-      const vw = window.innerWidth;
-      const vh = window.innerHeight;
-      const menuWidth = vw < 640 ? Math.min(220, vw - 24) : 224;
-      const estHeight = Math.min(288, options.length * 40 + 12);
-      const left = Math.max(8, Math.min(rect.right - menuWidth, vw - menuWidth - 8));
-      const openAbove = rect.bottom + estHeight + 12 > vh && rect.top > estHeight;
-      const top = openAbove ? Math.max(8, rect.top - estHeight - 6) : rect.bottom + 6;
-      setMenuPos({ top, left, width: menuWidth });
+      const next = computePosition();
+      if (next) setMenuPos(next);
     };
 
     updatePosition();
@@ -415,7 +420,15 @@ const CustomSelect = ({ value, onChange, options, ariaLabel }: CustomSelectProps
       <button
         ref={buttonRef}
         type="button"
-        onClick={() => setIsOpen(!isOpen)}
+        onClick={() => {
+          if (isOpen) {
+            setIsOpen(false);
+          } else {
+            const next = computePosition();
+            if (next) setMenuPos(next);
+            setIsOpen(true);
+          }
+        }}
         aria-haspopup="listbox"
         aria-expanded={isOpen}
         aria-label={ariaLabel ? `${ariaLabel}: ${selectedOption?.label || ''}` : selectedOption?.label}
@@ -429,7 +442,7 @@ const CustomSelect = ({ value, onChange, options, ariaLabel }: CustomSelectProps
         <ChevronDown className={`w-3.5 h-3.5 ml-1 transition-transform duration-200 shrink-0 ${isOpen ? "rotate-180 text-[#d97757]" : "rotate-0 text-[#9e978c]"}`} />
       </button>
 
-      {isOpen && typeof document !== 'undefined' && createPortal(
+      {isOpen && menuPos && typeof document !== 'undefined' && createPortal(
         <div
           ref={menuRef}
           role="listbox"
@@ -1471,9 +1484,9 @@ export default function Dashboard({ isStitch = true } = {}) {
   if (!isAuthenticated) {
     return (
       <>
-        <main className="w-full min-h-screen relative z-10 flex items-center justify-center p-4 pt-24 bg-transparent text-zinc-900 dark:text-white font-sans">
-          {/* Auth Glass Card */}
-        <div className="w-full max-w-md liquid-glass-strong p-8 relative overflow-hidden group">
+        <main key="dash-auth-stage" className="route-stage-enter w-full min-h-screen relative z-10 flex items-center justify-center p-4 pt-24 bg-transparent text-zinc-900 dark:text-white font-sans">
+          {/* Auth Card */}
+        <div className="dash-card-enter w-full max-w-md liquid-glass-strong p-8 relative overflow-hidden group">
           
           {/* Top-Left Back to Home Button Pill */}
           <div className="absolute top-4 left-4 z-20">
@@ -1649,7 +1662,7 @@ export default function Dashboard({ isStitch = true } = {}) {
   // MAIN AUTHENTICATED OBSERVABILITY DASHBOARD
   // ==========================================
   return (
-    <>
+    <div key="dash-main-stage" className="route-stage-enter">
       {/* Top Header Controls Bar (Floating Ferric Liquid Glass Pill - outside <main> to prevent overflow-x: clip lens clipping) */}
       <header
         className={`fixed top-0 inset-x-0 z-50 flex flex-col items-center pt-2 sm:pt-3 px-3 sm:px-6 pointer-events-none transition-transform duration-300 ease-out ${
@@ -2645,6 +2658,6 @@ export default function Dashboard({ isStitch = true } = {}) {
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M5 15l7-7 7 7" />
         </svg>
       </button>
-    </>
+    </div>
   );
 }

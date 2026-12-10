@@ -799,8 +799,15 @@ html.stitch-active::-webkit-scrollbar-thumb:hover {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding-top: 4.75rem;
-  padding-bottom: 1.25rem;
+  padding-top: 4.35rem;
+  padding-bottom: 1rem;
+}
+
+@media (min-width: 1024px) {
+  .flat-showcase-sticky {
+    padding-top: 4.75rem;
+    padding-bottom: 1.25rem;
+  }
 }
 
 @keyframes flat-showcase-enter-next {

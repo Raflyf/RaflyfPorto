@@ -178,37 +178,39 @@ export default function App() {
         <GlobalScrollProgressBar />
 
         <div className="min-h-screen relative font-sans bg-[#0b0a09] text-[#ece7dd] selection:bg-[#d97757] selection:text-[#1a0c06]">
-          <Routes>
-            <Route
-              path="/"
-              element={<FlatLanding />}
-            />
-            <Route
-              path="/dashboard"
-              element={
-                <React.Suspense fallback={
-                  <div className="min-h-screen flex items-center justify-center bg-[#0b0a09]">
-                    <div className="w-9 h-9 rounded-full border-2 border-[#d97757]/35 border-t-[#d97757] animate-spin" aria-label="Memuat Dashboard" />
-                  </div>
-                }>
-                  <StitchDashboard />
-                </React.Suspense>
-              }
-            />
-            <Route
-              path="*"
-              element={
-                <main className="min-h-screen flex flex-col items-center justify-center bg-[#0b0a09] px-6 text-center text-[#ece7dd]">
-                  <p className="font-mono text-xs uppercase tracking-widest text-[#d97757]">404</p>
-                  <h1 className="mt-3 text-3xl font-bold tracking-tight text-white">Halaman tidak ditemukan</h1>
-                  <p className="mt-2 max-w-md text-sm text-[#c2bbb0]">Rute yang diminta tidak tersedia pada aplikasi ini.</p>
-                  <Link to="/" className="mt-6 inline-flex items-center rounded-full bg-[#d97757] px-5 py-2.5 text-sm font-bold text-[#1a0c06] hover:bg-[#e6957a]">
-                    Kembali ke Beranda
-                  </Link>
-                </main>
-              }
-            />
-          </Routes>
+          <div key={location.pathname} className="route-stage-enter">
+            <Routes>
+              <Route
+                path="/"
+                element={<FlatLanding />}
+              />
+              <Route
+                path="/dashboard"
+                element={
+                  <React.Suspense fallback={
+                    <div className="min-h-screen flex items-center justify-center bg-[#0b0a09]">
+                      <div className="w-9 h-9 rounded-full border-2 border-[#d97757]/35 border-t-[#d97757] animate-spin" aria-label="Memuat Dashboard" />
+                    </div>
+                  }>
+                    <StitchDashboard />
+                  </React.Suspense>
+                }
+              />
+              <Route
+                path="*"
+                element={
+                  <main className="min-h-screen flex flex-col items-center justify-center bg-[#0b0a09] px-6 text-center text-[#ece7dd]">
+                    <p className="font-mono text-xs uppercase tracking-widest text-[#d97757]">404</p>
+                    <h1 className="mt-3 text-3xl font-bold tracking-tight text-white">Halaman tidak ditemukan</h1>
+                    <p className="mt-2 max-w-md text-sm text-[#c2bbb0]">Rute yang diminta tidak tersedia pada aplikasi ini.</p>
+                    <Link to="/" className="mt-6 inline-flex items-center rounded-full bg-[#d97757] px-5 py-2.5 text-sm font-bold text-[#1a0c06] hover:bg-[#e6957a]">
+                      Kembali ke Beranda
+                    </Link>
+                  </main>
+                }
+              />
+            </Routes>
+          </div>
         
           {/* Floating Action Buttons */}
           {!location.pathname.includes('dashboard') && (

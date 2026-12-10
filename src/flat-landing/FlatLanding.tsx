@@ -71,12 +71,7 @@ function toCertThumbUrl(imageUrl: string): string {
 function scrollToId(id: string) {
   const el = document.getElementById(id);
   if (!el) return;
-  const isDesktopShowcase =
-    id === 'projects' &&
-    typeof window !== 'undefined' &&
-    typeof window.matchMedia === 'function' &&
-    window.matchMedia('(min-width: 1024px)').matches;
-  smoothScrollTo(el, { duration: 0.85, offset: isDesktopShowcase ? 0 : -76 });
+  smoothScrollTo(el, { duration: 0.85, offset: id === 'projects' ? 0 : -76 });
 }
 
 function copyTextSafe(text: string): Promise<boolean> {
@@ -652,17 +647,9 @@ function ProjectsSection({
     return () => mq.removeEventListener('change', sync);
   }, []);
 
-  // Scroll-craft timeline scrubbing on desktop: updates GPU progress bar directly in rAF
-  // and only calls setState when the active chapter crosses a boundary.
+  // Scroll-craft timeline scrubbing across desktop AND mobile: updates GPU progress bar
+  // directly in rAF and only calls setState when the active chapter crosses a boundary.
   useEffect(() => {
-    if (!isDesktop) {
-      if (progressBarRef.current) {
-        const frac = filtered.length <= 1 ? 1 : safeIndex / (filtered.length - 1);
-        progressBarRef.current.style.transform = `scaleX(${frac.toFixed(4)})`;
-      }
-      return undefined;
-    }
-
     let rafId = 0;
     const updateFromScroll = () => {
       rafId = 0;
@@ -714,7 +701,7 @@ function ProjectsSection({
       window.removeEventListener('wheel', releaseJumpLock);
       window.removeEventListener('touchstart', releaseJumpLock);
     };
-  }, [isDesktop, filtered.length, safeIndex]);
+  }, [filtered.length]);
 
   const jumpToProject = useCallback(
     (targetIndex: number) => {
@@ -725,7 +712,6 @@ function ProjectsSection({
       activeIndexRef.current = clampedIdx;
       setActiveIndex(clampedIdx);
 
-      if (!isDesktop) return;
       const pin = pinRef.current;
       if (!pin) return;
       const pinTop = pin.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0);
@@ -735,56 +721,58 @@ function ProjectsSection({
       programmaticJumpUntilRef.current = performance.now() + 720;
       smoothScrollTo(targetY, { duration: 0.65 });
     },
-    [filtered.length, isDesktop],
+    [filtered.length],
   );
 
   const handleFilterChange = (category: string) => {
-    setFilter(category);
+    // Re-anchor scrollY to pinTop IMMEDIATELY BEFORE shrinking runway height so the sticky
+    // viewport stays pixel-locked with zero jump or reverse-scroll glitch.
+    if (pinRef.current) {
+      const rect = pinRef.current.getBoundingClientRect();
+      if (rect.top < 0) {
+        const pinTop = Math.round(rect.top + (window.scrollY || window.pageYOffset || 0));
+        programmaticJumpUntilRef.current = performance.now() + 260;
+        smoothScrollTo(pinTop, { immediate: true });
+      }
+    }
+
+    directionRef.current = 1;
     activeIndexRef.current = 0;
+    setFilter(category);
     setActiveIndex(0);
     if (progressBarRef.current) {
       progressBarRef.current.style.transform = 'scaleX(0)';
     }
-    telemetry.logEvent('filter_click', `project_${category}`, `Filter Proyek: ${filterLabel(category)}`);
-
-    // Keep viewport anchored to the top of #projects when switching to a shorter filtered runway.
-    if (isDesktop && pinRef.current) {
-      const rect = pinRef.current.getBoundingClientRect();
-      if (rect.top < 0) {
-        const pinTop = rect.top + (window.scrollY || window.pageYOffset || 0);
-        programmaticJumpUntilRef.current = performance.now() + 460;
-        smoothScrollTo(pinTop, { duration: 0.4 });
-      }
+    if (watermarkRef.current) {
+      watermarkRef.current.style.transform = 'translate3d(22px, 0, 0)';
     }
+    telemetry.logEvent('filter_click', `project_${category}`, `Filter Proyek: ${filterLabel(category)}`);
   };
 
-  const desktopRunwayHeight =
-    isDesktop && filtered.length > 1 ? `calc(100svh + ${(filtered.length - 1) * 58}svh)` : undefined;
+  const runwayStepSvh = isDesktop ? 58 : 44;
+  const runwayHeight =
+    filtered.length > 1 ? `calc(100svh + ${(filtered.length - 1) * runwayStepSvh}svh)` : undefined;
 
   return (
     <section id="projects" className="flat-section flat-field-cool">
       <div
         ref={pinRef}
-        className={isDesktop ? 'flat-showcase-pin' : undefined}
-        style={desktopRunwayHeight ? { minHeight: desktopRunwayHeight } : undefined}
+        className="flat-showcase-pin"
+        style={runwayHeight ? { minHeight: runwayHeight } : undefined}
       >
-        <div
-          className={`flat-section-inner mx-auto w-full max-w-7xl px-4 sm:px-6 ${
-            isDesktop ? 'flat-showcase-sticky' : 'py-20 sm:py-24'
-          }`}
-        >
+        <div className="flat-section-inner flat-showcase-sticky mx-auto w-full max-w-7xl px-4 sm:px-6">
           {/* Header + category filter bar */}
-          <div className="mb-4 flex flex-col gap-3 lg:mb-5 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-xl space-y-1.5">
+          <div className="mb-3 flex flex-col gap-2.5 lg:mb-5 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-xl space-y-1">
               <span aria-hidden="true" className="block h-1 w-10 bg-[#d97757]" />
-              <h2 className="flat-display text-2xl font-extrabold leading-tight tracking-tight text-white sm:text-3xl lg:text-[2.15rem]">
+              <h2 className="flat-display text-xl font-extrabold leading-tight tracking-tight text-white sm:text-3xl lg:text-[2.15rem]">
                 {t('projects.title')}
               </h2>
-              <p className="text-xs leading-relaxed text-[#c2bbb0] sm:text-sm">{t('projects.subtitle')}</p>
+              <p className="hidden text-xs leading-relaxed text-[#c2bbb0] sm:block sm:text-sm">{t('projects.subtitle')}</p>
             </div>
 
             <div
-              className="flex flex-wrap gap-1.5"
+              className="no-scrollbar flex flex-nowrap gap-1.5 overflow-x-auto pb-0.5 lg:flex-wrap lg:overflow-visible"
               role="group"
               aria-label={language === 'id' ? 'Filter kategori proyek' : 'Filter project categories'}
             >
@@ -796,7 +784,7 @@ function ProjectsSection({
                     type="button"
                     onClick={() => handleFilterChange(category)}
                     aria-pressed={active}
-                    className={`inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold transition-colors duration-200 cursor-pointer ${
+                    className={`inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold transition-colors duration-200 cursor-pointer ${
                       active
                         ? 'bg-[#d97757] text-[#1a0c06]'
                         : 'border border-white/12 bg-[#171512] text-[#c2bbb0] hover:border-[#d97757]/60 hover:text-white'
@@ -819,7 +807,7 @@ function ProjectsSection({
           {/* Active scroll-craft showcase stage (single card mounted: zero ghost overlap, locked height prevents layout bounce) */}
           {activeProject && (
             <div
-              className="flat-card flat-spotlight flat-instrument p-5 sm:p-6 lg:min-h-[348px] lg:p-6"
+              className="flat-card flat-spotlight flat-instrument p-4 sm:p-6 lg:min-h-[348px] lg:p-6"
               tabIndex={0}
               onKeyDown={(e) => {
                 if (filtered.length <= 1) return;
@@ -837,7 +825,7 @@ function ProjectsSection({
               onTouchEnd={(e) => {
                 const startX = touchStartXRef.current;
                 touchStartXRef.current = null;
-                if (startX === null || isDesktop || filtered.length <= 1) return;
+                if (startX === null || filtered.length <= 1) return;
                 const endX = e.changedTouches[0]?.clientX ?? startX;
                 const dx = endX - startX;
                 if (Math.abs(dx) > 48) {
@@ -854,7 +842,7 @@ function ProjectsSection({
               />
               <div
                 key={`showcase-${activeProject.id}`}
-                className={`${directionRef.current >= 0 ? 'flat-showcase-enter-next' : 'flat-showcase-enter-prev'} grid gap-5 lg:grid-cols-12 lg:items-start lg:gap-7`}
+                className={`${directionRef.current >= 0 ? 'flat-showcase-enter-next' : 'flat-showcase-enter-prev'} grid gap-4 lg:grid-cols-12 lg:items-start lg:gap-7`}
               >
                 <div className="min-w-0 lg:col-span-7">
                   <div className="flex flex-wrap items-center gap-2">
@@ -864,29 +852,32 @@ function ProjectsSection({
                     <span className="flat-chip !border-transparent !bg-[#d97757] !normal-case !tracking-normal !text-[#1a0c06]">
                       {activeProject.badge}
                     </span>
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-[#e6957a]">
+                    <span className="hidden text-[11px] font-semibold uppercase tracking-wider text-[#e6957a] sm:inline">
                       {activeProject.categoryLabel}
                     </span>
                   </div>
 
-                  <h3 className="flat-display mt-3 break-words text-2xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-3xl lg:text-[2.05rem]">
+                  <h3 className="flat-display mt-2.5 break-words text-xl font-extrabold leading-[1.08] tracking-tight text-white sm:mt-3 sm:text-3xl lg:text-[2.05rem]">
                     {activeProject.title}
                   </h3>
 
-                  <p className="mt-2.5 max-w-[62ch] text-sm leading-relaxed text-[#c2bbb0] lg:line-clamp-3">
+                  <p className="mt-2 max-w-[62ch] line-clamp-3 text-xs leading-relaxed text-[#c2bbb0] sm:mt-2.5 sm:text-sm">
                     {activeProject.description}
                   </p>
 
-                  <div className="mt-3.5 flex flex-wrap gap-1.5">
-                    {activeProject.techStack.map((tech) => (
-                      <span key={tech} className="flat-tag flat-tag-interactive !py-0.5 !text-[11px]">
+                  <div className="mt-3 flex flex-wrap gap-1.5 sm:mt-3.5">
+                    {activeProject.techStack.map((tech, techIdx) => (
+                      <span
+                        key={tech}
+                        className={`flat-tag flat-tag-interactive !py-0.5 !text-[11px] ${techIdx >= 4 ? 'hidden sm:inline-flex' : ''}`}
+                      >
                         {tech}
                       </span>
                     ))}
                   </div>
 
-                  <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-3.5">
-                    <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-white tabular-nums">
+                  <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2.5 border-t border-white/10 pt-3 sm:mt-4 sm:pt-3.5">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-white tabular-nums sm:text-sm">
                       <Star className="h-4 w-4 fill-amber-300 text-amber-300" aria-hidden="true" />
                       {getStars(activeProject)}
                       <span className="font-normal text-[#9e978c]">{t('projects.stars')}</span>
@@ -920,13 +911,18 @@ function ProjectsSection({
                   </div>
                 </div>
 
-                <div className="min-w-0 border-t border-white/10 pt-4 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-7 lg:pt-0">
+                <div className="min-w-0 border-t border-white/10 pt-3 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-7 lg:pt-0">
                   <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#9e978c]">
                     {t('projects.indexedDbs')}
                   </p>
-                  <ul className="mt-2.5 space-y-2">
-                    {activeProject.keyFeatures.slice(0, 4).map((feature) => (
-                      <li key={feature} className="flex gap-2.5 text-xs leading-snug text-[#c2bbb0] sm:text-[13px]">
+                  <ul className="mt-2 space-y-1.5 sm:mt-2.5 sm:space-y-2">
+                    {activeProject.keyFeatures.slice(0, 4).map((feature, featIdx) => (
+                      <li
+                        key={feature}
+                        className={`gap-2 text-xs leading-snug text-[#c2bbb0] sm:gap-2.5 sm:text-[13px] ${
+                          featIdx >= 2 ? 'hidden lg:flex' : 'flex'
+                        }`}
+                      >
                         <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#d97757]" aria-hidden="true" />
                         <span>{feature}</span>
                       </li>
@@ -937,7 +933,7 @@ function ProjectsSection({
                     <button
                       type="button"
                       onClick={() => jumpToProject((safeIndex + 1) % filtered.length)}
-                      className="mt-3.5 flex w-full items-center justify-between gap-3 rounded-md border border-white/10 bg-[#100f0d] px-3.5 py-2 text-left transition-colors hover:border-[#d97757]/55 hover:bg-[#171512] cursor-pointer"
+                      className="mt-3 flex w-full items-center justify-between gap-3 rounded-md border border-white/10 bg-[#100f0d] px-3 py-2 text-left transition-colors hover:border-[#d97757]/55 hover:bg-[#171512] cursor-pointer sm:mt-3.5 sm:px-3.5"
                     >
                       <span className="min-w-0">
                         <span className="block font-mono text-[11px] uppercase tracking-wider text-[#9e978c]">
@@ -1851,6 +1847,8 @@ export default function FlatLanding() {
     const marqueeBand = marqueeTrack?.parentElement ?? null;
     const heroFrame = root.querySelector<HTMLElement>('[data-hero-frame]');
     const heroSec = root.querySelector<HTMLElement>('#hero');
+    const heroScrollLeft = root.querySelector<HTMLElement>('[data-hero-scroll-left]');
+    const heroScrollRight = root.querySelector<HTMLElement>('[data-hero-scroll-right]');
 
     let scrollRaf = 0;
     let marqueeRaf = 0;
@@ -1916,6 +1914,17 @@ export default function FlatLanding() {
       if (marqueeInView && Math.abs(deltaY) > 0.5) {
         marqueeDir = deltaY >= 0 ? 1 : -1;
         marqueeVelocity = Math.min(6.2, Math.max(marqueeVelocity, Math.abs(deltaY) * 0.22));
+      }
+
+      // 2-plane GPU scroll parallax inside #hero while scrolling through the top fold
+      if (heroSec && (heroScrollLeft || heroScrollRight)) {
+        const heroH = heroSec.offsetHeight || 720;
+        if (curY <= heroH + 120) {
+          const leftY = curY <= 1 ? 0 : -(curY * 0.075);
+          const rightY = curY <= 1 ? 0 : -(curY * 0.135);
+          if (heroScrollLeft) heroScrollLeft.style.transform = `translate3d(0, ${leftY.toFixed(1)}px, 0)`;
+          if (heroScrollRight) heroScrollRight.style.transform = `translate3d(0, ${rightY.toFixed(1)}px, 0)`;
+        }
       }
 
       const vh = window.innerHeight || 1;
@@ -2096,91 +2105,107 @@ export default function FlatLanding() {
           <div className="flat-accent-block" data-hero-frame="" aria-hidden="true" />
 
           <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-8">
-            <div className="min-w-0 lg:col-span-7">
-              <div className="flat-rise" style={{ animationDelay: '0.03s' }}>
-                <span className="flex items-start gap-2.5 text-sm font-medium text-[#c2bbb0]">
-                  <span aria-hidden="true" className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-emerald-400" />
-                  <span className="min-w-0">{profile.status}</span>
-                </span>
-              </div>
-              <h1 className="flat-hero-title flat-curtain-rise mt-5" style={{ animationDelay: '0.08s' }}>
-                {firstName}
-                <br />
-                <span className="accent">{restName}</span>
-              </h1>
-              <p className="flat-rise mt-5 text-lg font-semibold text-white sm:text-xl" style={{ animationDelay: '0.16s' }}>
-                {profile.title}
-              </p>
-              <p className="flat-rise mt-3.5 max-w-xl text-base leading-relaxed text-[#c2bbb0] sm:text-lg" style={{ animationDelay: '0.22s' }}>
-                {t('hero.tagline')}
-              </p>
-              <div className="flat-rise mt-7 flex flex-col gap-3 sm:flex-row" style={{ animationDelay: '0.28s' }}>
-                <a
-                  href="#projects"
-                  data-magnetic="true"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    scrollToId('projects');
-                  }}
-                  className="flat-btn-primary"
-                >
-                  {t('hero.exploreBtn')}
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </a>
-                <a
-                  href="#lab"
-                  data-magnetic="true"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    scrollToId('lab');
-                  }}
-                  className="flat-btn-ghost"
-                >
-                  <Terminal className="h-4 w-4 text-[#d97757]" aria-hidden="true" />
-                  {t('hero.terminalBtn')}
-                </a>
-              </div>
-              <div className="flat-rise mt-7 flex flex-wrap gap-2" style={{ animationDelay: '0.34s' }}>
-                <span className="flat-chip !normal-case !tracking-normal">
-                  WIB (UTC+7) - <LiveClock />
-                </span>
-                <span className="flat-chip !normal-case !tracking-normal">
-                  <MapPin className="h-3.5 w-3.5 text-[#d97757]" aria-hidden="true" />
-                  {profile.location}
-                </span>
-                <span className="flat-chip !normal-case !tracking-normal">
-                  <ScrambleText text={profile.handle} />
-                </span>
-              </div>
+            <div className="min-w-0 lg:col-span-7" data-hero-scroll-left="">
+              <Reveal y={26} delay={0}>
+                <div className="flat-rise" style={{ animationDelay: '0.03s' }}>
+                  <span className="flex items-start gap-2.5 text-sm font-medium text-[#c2bbb0]">
+                    <span aria-hidden="true" className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-emerald-400" />
+                    <span className="min-w-0">{profile.status}</span>
+                  </span>
+                </div>
+              </Reveal>
+              <Reveal y={36} delay={0.04}>
+                <h1 className="flat-hero-title flat-curtain-rise mt-5" style={{ animationDelay: '0.08s' }}>
+                  {firstName}
+                  <br />
+                  <span className="accent">{restName}</span>
+                </h1>
+              </Reveal>
+              <Reveal y={30} delay={0.08}>
+                <p className="flat-rise mt-5 text-lg font-semibold text-white sm:text-xl" style={{ animationDelay: '0.16s' }}>
+                  {profile.title}
+                </p>
+              </Reveal>
+              <Reveal y={30} delay={0.12}>
+                <p className="flat-rise mt-3.5 max-w-xl text-base leading-relaxed text-[#c2bbb0] sm:text-lg" style={{ animationDelay: '0.22s' }}>
+                  {t('hero.tagline')}
+                </p>
+              </Reveal>
+              <Reveal y={28} delay={0.16}>
+                <div className="flat-rise mt-7 flex flex-col gap-3 sm:flex-row" style={{ animationDelay: '0.28s' }}>
+                  <a
+                    href="#projects"
+                    data-magnetic="true"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      scrollToId('projects');
+                    }}
+                    className="flat-btn-primary"
+                  >
+                    {t('hero.exploreBtn')}
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </a>
+                  <a
+                    href="#lab"
+                    data-magnetic="true"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      scrollToId('lab');
+                    }}
+                    className="flat-btn-ghost"
+                  >
+                    <Terminal className="h-4 w-4 text-[#d97757]" aria-hidden="true" />
+                    {t('hero.terminalBtn')}
+                  </a>
+                </div>
+              </Reveal>
+              <Reveal y={26} delay={0.2}>
+                <div className="flat-rise mt-7 flex flex-wrap gap-2" style={{ animationDelay: '0.34s' }}>
+                  <span className="flat-chip !normal-case !tracking-normal">
+                    WIB (UTC+7) - <LiveClock />
+                  </span>
+                  <span className="flat-chip !normal-case !tracking-normal">
+                    <MapPin className="h-3.5 w-3.5 text-[#d97757]" aria-hidden="true" />
+                    {profile.location}
+                  </span>
+                  <span className="flat-chip !normal-case !tracking-normal">
+                    <ScrambleText text={profile.handle} />
+                  </span>
+                </div>
+              </Reveal>
 
               {/* Interactive metric tiles: click any tile to jump smoothly to its section */}
-              <div className="flat-rise mt-6 grid max-w-lg grid-cols-3 gap-2.5" style={{ animationDelay: '0.4s' }}>
-                {[
-                  { id: 'projects', value: PROJECTS_DATA.length, suffix: '', label: language === 'id' ? 'Proyek Aktif' : 'Shipped Builds' },
-                  { id: 'certificates', value: CERTIFICATES_DATA.length, suffix: '', label: language === 'id' ? 'Sertifikasi' : 'Credentials' },
-                  { id: 'skills', value: techTermsAll.length, suffix: '+', label: language === 'id' ? 'Stack Terindeks' : 'Indexed Tech' },
-                ].map((stat) => (
-                  <button
-                    key={stat.id}
-                    type="button"
-                    onClick={() => scrollToId(stat.id)}
-                    className="flat-card flat-spotlight group px-3.5 py-3 text-left transition-transform duration-200 hover:-translate-y-0.5 cursor-pointer"
-                  >
-                    <span className="flat-display block text-xl font-extrabold text-white transition-colors group-hover:text-[#e6957a] sm:text-2xl">
-                      <CountUpMetric value={stat.value} suffix={stat.suffix} />
-                    </span>
-                    <span className="mt-0.5 block font-mono text-[11px] text-[#9e978c]">
-                      {stat.label}
-                    </span>
-                  </button>
-                ))}
-              </div>
+              <Reveal y={28} delay={0.24}>
+                <div className="flat-rise mt-6 grid max-w-lg grid-cols-3 gap-2.5" style={{ animationDelay: '0.4s' }}>
+                  {[
+                    { id: 'projects', value: PROJECTS_DATA.length, suffix: '', label: language === 'id' ? 'Proyek Aktif' : 'Shipped Builds' },
+                    { id: 'certificates', value: CERTIFICATES_DATA.length, suffix: '', label: language === 'id' ? 'Sertifikasi' : 'Credentials' },
+                    { id: 'skills', value: techTermsAll.length, suffix: '+', label: language === 'id' ? 'Stack Terindeks' : 'Indexed Tech' },
+                  ].map((stat) => (
+                    <button
+                      key={stat.id}
+                      type="button"
+                      onClick={() => scrollToId(stat.id)}
+                      className="flat-card flat-spotlight group px-3.5 py-3 text-left transition-transform duration-200 hover:-translate-y-0.5 cursor-pointer"
+                    >
+                      <span className="flat-display block text-xl font-extrabold text-white transition-colors group-hover:text-[#e6957a] sm:text-2xl">
+                        <CountUpMetric value={stat.value} suffix={stat.suffix} />
+                      </span>
+                      <span className="mt-0.5 block font-mono text-[11px] text-[#9e978c]">
+                        {stat.label}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </Reveal>
             </div>
 
-            <div className="min-w-0 lg:col-span-5">
-              <div className="flat-rise" style={{ animationDelay: '0.14s' }}>
-                <HeroDeck projects={projects} language={language} getStars={getStars} />
-              </div>
+            <div className="min-w-0 lg:col-span-5" data-hero-scroll-right="">
+              <Reveal x={28} y={24} delay={0.08}>
+                <div className="flat-rise" style={{ animationDelay: '0.14s' }}>
+                  <HeroDeck projects={projects} language={language} getStars={getStars} />
+                </div>
+              </Reveal>
             </div>
           </div>
         </section>

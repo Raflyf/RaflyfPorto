@@ -158,7 +158,7 @@ const COMMAND_REGISTRY: Record<string, () => string[]> = {
 
 const CustomSelectEffort = ({ value, onChange }: CustomSelectEffortProps) => {
   const [isOpen, setIsOpen] = useState(false);
-  const [menuPos, setMenuPos] = useState({ top: 0, left: 0, width: 208 });
+  const [menuPos, setMenuPos] = useState<{ top: number; left: number; width: number } | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -171,20 +171,25 @@ const CustomSelectEffort = ({ value, onChange }: CustomSelectEffortProps) => {
     { value: 'low', label: 'Low (Fast)' }
   ];
 
+  const computeMenuPosition = () => {
+    if (!buttonRef.current) return null;
+    const rect = buttonRef.current.getBoundingClientRect();
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const menuWidth = 208;
+    const estHeight = 236;
+    const left = Math.max(8, Math.min(rect.right - menuWidth, vw - menuWidth - 8));
+    const openAbove = rect.bottom + estHeight + 12 > vh && rect.top > estHeight;
+    const top = openAbove ? Math.max(8, rect.top - estHeight - 6) : rect.bottom + 6;
+    return { top, left, width: menuWidth };
+  };
+
   useEffect(() => {
     if (!isOpen) return;
 
     const updatePosition = () => {
-      if (!buttonRef.current) return;
-      const rect = buttonRef.current.getBoundingClientRect();
-      const vw = window.innerWidth;
-      const vh = window.innerHeight;
-      const menuWidth = 208;
-      const estHeight = 236;
-      const left = Math.max(8, Math.min(rect.right - menuWidth, vw - menuWidth - 8));
-      const openAbove = rect.bottom + estHeight + 12 > vh && rect.top > estHeight;
-      const top = openAbove ? Math.max(8, rect.top - estHeight - 6) : rect.bottom + 6;
-      setMenuPos({ top, left, width: menuWidth });
+      const next = computeMenuPosition();
+      if (next) setMenuPos(next);
     };
 
     updatePosition();
@@ -231,7 +236,15 @@ const CustomSelectEffort = ({ value, onChange }: CustomSelectEffortProps) => {
       <button 
         ref={buttonRef}
         type="button"
-        onClick={() => setIsOpen(prev => !prev)}
+        onClick={() => {
+          if (isOpen) {
+            setIsOpen(false);
+          } else {
+            const next = computeMenuPosition();
+            if (next) setMenuPos(next);
+            setIsOpen(true);
+          }
+        }}
         aria-haspopup="listbox"
         aria-expanded={isOpen}
         aria-label={`Reasoning Effort: ${selected.label}`}
@@ -245,7 +258,7 @@ const CustomSelectEffort = ({ value, onChange }: CustomSelectEffortProps) => {
         <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 shrink-0 ${isOpen ? 'rotate-180 text-orange-400' : 'text-zinc-400'}`} />
       </button>
       
-      {isOpen && typeof document !== 'undefined' && createPortal(
+      {isOpen && menuPos && typeof document !== 'undefined' && createPortal(
         <div 
           ref={menuRef}
           role="listbox"
