@@ -128,7 +128,7 @@
     border-color: var(--color-border);
   }
   html {
-    background-color: #080b11;
+    background-color: #0b0a09;
     color-scheme: dark;
     overflow-x: clip;
     scroll-behavior: auto;
@@ -265,18 +265,6 @@
   border-radius: 9999px;
 }
 
-/* ==========================================================================
-   Always-On Motion (the site is Always-On Motion - animations NEVER disable,
-   even when the OS requests reduced motion or is in battery saver mode.
-   Micro-interactions and spring dynamics always execute at full fidelity.)
-   ========================================================================== */
-@media (prefers-reduced-motion: reduce) {
-  *, ::before, ::after {
-    animation-play-state: paused !important;
-    transition-duration: 0.01s !important;
-  }
-}
-
 
 /* Marquee edge fade: mask transparan (bukan gradient warna solid).
    PENTING (fix 25 Sep): edge fade lama memakai `from-[#06080d]` (warna solid
@@ -288,7 +276,7 @@
   mask-image: linear-gradient(to right, transparent 0, #000 3rem, #000 calc(100% - 3rem), transparent 100%);
 }
 /* ==========================================================================
-   Scroll Reveal (CSS Compositor GPU) - lihat components/ui/Reveal.jsx.
+   Scroll Reveal (CSS Compositor GPU) - lihat components/ui/Reveal.tsx.
    - PENTING (anti-lag & anti-ghost-blur): JANGAN animasikan `opacity` atau `scale`
      pada kartu ber-backdrop-filter. Mengubah opacity < 1 membuat Chromium membentuk
      Backdrop Root sementara (efek kaca menjadi berlapis-lapis / pop-in), dan mengubah
@@ -297,20 +285,20 @@
      tanpa realokasi tekstur blur.
    - Saat off-screen (:not(.revealed)), `transition: none` mereset posisi dalam 0ms.
    ========================================================================== */
-.reveal-init {
+.reveal-init:not(.revealed) {
   opacity: 1;
   transform: translate3d(var(--rv-x, 0px), var(--rv-y, 40px), 0);
-  transition: none !important;
+  transition: none;
 }
 
-.reveal-init.reveal-from-top {
+.reveal-init.reveal-from-top:not(.revealed) {
   transform: translate3d(var(--rv-x, 0px), calc(var(--rv-y, 40px) * -1), 0);
 }
 
 .reveal-init.revealed {
   opacity: 1;
-  transform: none;
-  transition: transform var(--rv-duration, 0.60s) cubic-bezier(0.16, 1, 0.3, 1) var(--rv-delay, 0s);
+  transform: translate3d(0, 0, 0);
+  transition: transform var(--rv-duration, 0.65s) cubic-bezier(0.22, 1, 0.36, 1) var(--rv-delay, 0s);
 }
 
 .reveal-init.revealed.liquid-glass-hover:hover {
@@ -418,21 +406,17 @@ input:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
 [role="button"]:focus-visible {
-  outline: 2px solid rgba(34, 211, 238, 0.9);
+  outline: 2px solid var(--focus-ring, #d97757);
   outline-offset: 2px;
   border-radius: 0.5rem;
 }
 
-/* Hide OS native scrollbar globally while preserving full scrolling capabilities */
-html,
-body,
+/* Hide scrollbars only on explicit .no-scrollbar utility containers */
 .no-scrollbar {
-  -ms-overflow-style: none !important;  /* IE and Edge */
-  scrollbar-width: none !important;  /* Firefox */
+  -ms-overflow-style: none !important;
+  scrollbar-width: none !important;
 }
 
-html::-webkit-scrollbar,
-body::-webkit-scrollbar,
 .no-scrollbar::-webkit-scrollbar {
   display: none !important;
   width: 0 !important;

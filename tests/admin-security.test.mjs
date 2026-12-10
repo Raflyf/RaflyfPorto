@@ -5,7 +5,9 @@ import { isIP } from 'node:net';
 import path from 'node:path';
 import { promisify } from 'node:util';
 import test from 'node:test';
-import { runInNewContext } from 'node:vm';
+import { runInNewContext as _vmRunInNewContext } from 'node:vm';
+import { stripTypes } from './_ts-loader.mjs';
+const runInNewContext = (code, context, options) => _vmRunInNewContext(stripTypes(code), context, options);
 
 const read = file => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
 const pin = '4826';
@@ -120,13 +122,13 @@ function fixture(options = {}) {
     ${read(file).replace(/^import[\s\S]*?;\n/gm, '').replace(/^export (?:default )?/gm, '')}
     return { ${exports.join(', ')} };
   })()`, context, { filename: file });
-  Object.assign(context, load('api/_security.js', ['databaseRequest', 'databaseConfig', 'httpError', 'applyCors', 'readJsonBody', 'getClientIp', 'enforceRateLimit', 'safeEqual', 'signValue']));
+  Object.assign(context, load('api/_security.ts', ['databaseRequest', 'databaseConfig', 'httpError', 'applyCors', 'readJsonBody', 'getClientIp', 'enforceRateLimit', 'safeEqual', 'signValue']));
   let auth = {};
-  if (existsSync(new URL('../api/_admin-auth.js', import.meta.url))) {
-    auth = load('api/_admin-auth.js', ['readAdminRow', 'patchAdminRow', 'hashPin', 'hashLegacyPinHash', 'verifyPin', 'hashToken', 'activeSessions', 'requireAdmin']);
+  if (existsSync(new URL('../api/_admin-auth.ts', import.meta.url))) {
+    auth = load('api/_admin-auth.ts', ['readAdminRow', 'patchAdminRow', 'hashPin', 'hashLegacyPinHash', 'verifyPin', 'hashToken', 'activeSessions', 'requireAdmin']);
     Object.assign(context, auth);
   }
-  const { handler } = load('api/admin-otp.js', ['handler']);
+  const { handler } = load('api/admin-otp.ts', ['handler']);
   return { handler, auth, stats, row: current, time, advance(ms) { now += ms; }, setRow(changes) { row = { ...row, ...changes }; } };
 }
 
@@ -393,7 +395,7 @@ test('email failure or missing credentials never reports delivery success', asyn
 });
 
 function dashboardFunction(name, endMarker, context) {
-  const source = read('src/pages/Dashboard.jsx');
+  const source = read('src/pages/Dashboard.tsx');
   const start = source.indexOf(`  const ${name} = `);
   const end = source.indexOf(endMarker, start);
   assert.ok(start >= 0 && end > start);
@@ -421,7 +423,7 @@ function dashboardContext() {
   for (const name of ['setIsAuthenticated', 'setEvents', 'setMemories', 'setPinInput', 'setIsLiveConnected', 'setIsLoading', 'setCurrentPinChange', 'setNewPinChange', 'setConfirmPinChange', 'setNewPinInput', 'setOtpInput', 'setAuthError', 'setIsChangePinOpen', 'setIsForgotPinOpen', 'setOtpStep', 'setChangePinMessage', 'setOtpMessage', 'setOtpLoading', 'setLockoutSeconds']) {
     context[name] = value => { states[name] = value; };
   }
-  const source = read('src/pages/Dashboard.jsx');
+  const source = read('src/pages/Dashboard.tsx');
   const start = source.indexOf('function storedAdminSession()');
   const end = source.indexOf('// 16 Individual', start);
   assert.ok(start >= 0 && end > start);

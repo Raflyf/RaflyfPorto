@@ -22,7 +22,7 @@ test('homepage does not eagerly import dashboard chart code', () => {
 });
 
 test('App does not subscribe to per-keystroke terminal state', () => {
-  const app = read('src/App.jsx').split('export default function App()')[1];
+  const app = read('src/App.tsx').split('export default function App()')[1];
   assert.ok(app);
   assert.doesNotMatch(app, /useTerminal\(\)/);
   assert.match(app, /<TerminalLauncher t=\{t\}/);

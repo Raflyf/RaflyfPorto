@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { DEVELOPER_PROFILE_I18N, PROJECTS_DATA, PROJECTS_DATA_I18N, getProjectsData } from '../src/data.js';
+import { DEVELOPER_PROFILE_I18N, PROJECTS_DATA, PROJECTS_DATA_I18N, getProjectsData } from '../src/data.ts';
 
 const canonicalOrderIds = [
   'livelydesk', 'ferric', 'wallpaper-live', 'transparent-bar',

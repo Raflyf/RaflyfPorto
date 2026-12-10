@@ -3,10 +3,12 @@ import { existsSync, readFileSync } from 'node:fs';
 import { EventEmitter } from 'node:events';
 import { PassThrough } from 'node:stream';
 import { BlockList, isIP } from 'node:net';
-import { runInNewContext } from 'node:vm';
+import { runInNewContext as _vmRunInNewContext } from 'node:vm';
+import { stripTypes } from './_ts-loader.mjs';
+const runInNewContext = (code, context, options) => _vmRunInNewContext(stripTypes(code), context, options);
 import test from 'node:test';
 
-const file = new URL('../api/_public-fetch.js', import.meta.url);
+const file = new URL('../api/_public-fetch.ts', import.meta.url);
 const PUBLIC = { address: '8.8.8.8', family: 4 };
 
 function fixture({ records = [PUBLIC], resolve, steps = [] } = {}) {
@@ -64,7 +66,7 @@ function fixture({ records = [PUBLIC], resolve, steps = [] } = {}) {
   };
   const api = runInNewContext(readFileSync(file, 'utf8')
     .replace(/^import[^\n]*\n/gm, '').replace(/^export /gm, '')
-    + '\n({ isSafePublicUrl, fetchPublic });', context, { filename: 'api/_public-fetch.js' });
+    + '\n({ isSafePublicUrl, fetchPublic });', context, { filename: 'api/_public-fetch.ts' });
   return { ...api, calls, dnsCalls, responses, timers,
     expire() { [...timers.values()][0].callback(); },
   };

@@ -3,7 +3,9 @@ import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { runInNewContext } from 'node:vm';
+import { runInNewContext as _vmRunInNewContext } from 'node:vm';
+import { stripTypes } from './_ts-loader.mjs';
+const runInNewContext = (code, context, options) => _vmRunInNewContext(stripTypes(code), context, options);
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import ReactMarkdown from 'react-markdown';
@@ -29,7 +31,7 @@ test('project-owned text contains no literal em dash', () => {
   assert.deepEqual(offenders, []);
 });
 
-const terminal = read('src/components/terminal/TerminalAI.jsx');
+const terminal = read('src/components/terminal/TerminalAI.tsx');
 const { formatMessageContent: format, MARKDOWN_PLUGINS } = runInNewContext(terminal.slice(terminal.indexOf('function formatMessageContent('), terminal.indexOf('const MessageMarkdown')) + '\n({ formatMessageContent, MARKDOWN_PLUGINS });', { remarkGfm });
 const render = content => renderToStaticMarkup(React.createElement(ReactMarkdown, { remarkPlugins: MARKDOWN_PLUGINS }, format(content)));
 
@@ -52,7 +54,7 @@ test('punctuation cleanup leaves link destinations and code samples intact', () 
   assert.match(render('https://example.test/a\u2014b'), /href="https:\/\/example\.test\/a(?:%E2%80%94|\u2014)b"/);
 });
 
-const chat = read('api/chat.js');
+const chat = read('api/chat.ts');
 const extract = runInNewContext(chat.slice(chat.indexOf('function extractFitMarkdownContent('), chat.indexOf('async function scrapeDirectWebpageContent(')) + '\nextractFitMarkdownContent;');
 
 test('HTML extraction converts em-dash entities instead of emitting mojibake', () => {

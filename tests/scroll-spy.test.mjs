@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import vm from 'node:vm';
+import { stripTypes } from './_ts-loader.mjs';
 import { test } from 'node:test';
 
-const file = new URL('../src/lib/scroll-spy.js', import.meta.url);
+const file = new URL('../src/lib/scroll-spy.ts', import.meta.url);
 const ids = ['hero', 'about', 'skills', 'projects', 'certificates', 'timeline', 'lab', 'contact'];
 
 function setup({ observers = true } = {}) {
@@ -40,7 +41,7 @@ function setup({ observers = true } = {}) {
     disconnect() { this.targets.clear(); }
   }
   const context = { window, document, Set, ResizeObserver: observers ? ResizeObserver : undefined };
-  const { subscribeScrollSpy } = vm.runInNewContext(readFileSync(file, 'utf8').replace(/\bexport /g, '') + '\n({ subscribeScrollSpy });', context);
+  const { subscribeScrollSpy } = vm.runInNewContext(stripTypes(readFileSync(file, 'utf8').replace(/\bexport /g, '') + '\n({ subscribeScrollSpy });'), context);
   return {
     subscribe: subscribeScrollSpy, stats, frames, listeners, fontListeners, resizeObservers, nodes, positions,
     scrollTo(y) { scroll = y; for (const callback of listeners.get('scroll') || []) callback(); },
@@ -129,7 +130,7 @@ test('last unsubscribe cancels work and remount discards old geometry', () => {
 
 test('no ResizeObserver still supports scroll and viewport changes; no import-time DOM access', () => {
   assert.ok(existsSync(file), 'shared scroll-spy owner is missing');
-  assert.doesNotThrow(() => vm.runInNewContext(readFileSync(file, 'utf8').replace(/\bexport /g, ''), {}));
+  assert.doesNotThrow(() => vm.runInNewContext(stripTypes(readFileSync(file, 'utf8').replace(/\bexport /g, '')), {}));
   const env = setup({ observers: false }); let value;
   const off = env.subscribe(next => { value = next; });
   env.scrollTo(900); env.flush();

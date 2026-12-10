@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { runInNewContext } from 'node:vm';
+import { runInNewContext as _vmRunInNewContext } from 'node:vm';
+import { stripTypes } from './_ts-loader.mjs';
+const runInNewContext = (code, context, options) => _vmRunInNewContext(stripTypes(code), context, options);
 
 const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
 const config = JSON.parse(read('vercel.json'));
@@ -44,7 +46,7 @@ test('robots allows Google to read noindex and points to the deployed sitemap', 
 
 test('returning from dashboard restores the static homepage title', () => {
   const title = read('index.html').match(/<title>(.*?)<\/title>/)[1];
-  const effect = read('src/stitch-ui/StitchPortfolio.jsx').match(/useEffect\(\(\) => \{([\s\S]*?)\}, \[\]\)/)[1];
+  const effect = read('src/stitch-ui/StitchPortfolio.tsx').match(/useEffect\(\(\) => \{([\s\S]*?)\}, \[\]\)/)[1];
   const document = { title: 'Dashboard Telemetri & Observatorium - Rafly Firmansyah' };
   runInNewContext(effect, { document, telemetry: { init() {}, logEvent() {} } });
   assert.equal(document.title, title);

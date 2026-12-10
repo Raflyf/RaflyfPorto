@@ -10,12 +10,12 @@ import { transformSync } from 'rolldown/utils';
 import { createHash } from 'node:crypto';
 import { createPortal } from 'react-dom';
 import * as icons from 'lucide-react';
-import { cn } from '../src/lib/utils.js';
-import { PROJECTS_DATA, CERTIFICATES_DATA, DEVELOPER_PROFILE } from '../src/data.js';
+import { cn } from '../src/lib/utils.ts';
+import { PROJECTS_DATA, CERTIFICATES_DATA, DEVELOPER_PROFILE } from '../src/data.ts';
 
-const source = readFileSync(new URL('../src/components/terminal/TerminalAI.jsx', import.meta.url), 'utf8');
+const source = readFileSync(new URL('../src/components/terminal/TerminalAI.tsx', import.meta.url), 'utf8');
 // Execute production declarations without app imports, effects, network, or a build.
-const transformed = transformSync('TerminalAI.jsx', source
+const transformed = transformSync('TerminalAI.tsx', source
   .replace(/^import[^\n]*\r?\n/gm, '')
   .replace('export default function TerminalAI', 'function TerminalAI'), {
   jsx: { runtime: 'classic' },
@@ -172,7 +172,7 @@ test('input, loading and popup changes reuse existing transcript nodes', () => {
 
 test('transcript DOM matches baseline including attachments, GFM, source badges and typing caret', () => {
   const digest = createHash('sha256').update(html(harness(fixture()).render())).digest('hex');
-  assert.equal(digest, 'af68c989cacdddf7c7670966d947d2e7d6fa0c86d8195b8ee9cdab52e8c80f92');
+  assert.equal(digest, '7401528f365703f97085300d3a9f58d6bd1ce85be96d9e3069d62c72c7268da1');
 });
 
 test('message content, effort fallback and typing completion remain live', () => {

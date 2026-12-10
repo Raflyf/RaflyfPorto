@@ -2,9 +2,9 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { inflateSync } from 'node:zlib';
 import test from 'node:test';
-import { extractFitMarkdownContent, filterRelevantMemories } from '../api/_rag-engine.js';
-import { FERRIC_LENS_SPECS, computeLensDisplacementField } from '../scripts/ferric-lens-kernel.js';
-import { FERRIC_LENS_MAPS } from '../src/stitch-ui/components/ferric-lens-maps.generated.js';
+import { extractFitMarkdownContent, filterRelevantMemories } from '../api/_rag-engine.ts';
+import { FERRIC_LENS_SPECS, computeLensDisplacementField } from '../scripts/ferric-lens-kernel.ts';
+import { FERRIC_LENS_MAPS } from '../src/stitch-ui/components/ferric-lens-maps.generated.ts';
 
 const SAMPLE_MEMORIES = [
   '[Context: Research & Science] Skripsi Spam-Email Detection System memakai Complement Naive Bayes (CNB) dan XGBoost untuk mengatasi Covariate Shift.',
@@ -59,8 +59,8 @@ test('Rust native ports match pure JS fallback bit-for-bit (FAST_ANYTHING_DISABL
   };
 
   const script = `
-    import { extractFitMarkdownContent, filterRelevantMemories } from './api/_rag-engine.js';
-    import { FERRIC_LENS_SPECS, computeLensDisplacementField } from './scripts/ferric-lens-kernel.js';
+    import { extractFitMarkdownContent, filterRelevantMemories } from './api/_rag-engine.ts';
+    import { FERRIC_LENS_SPECS, computeLensDisplacementField } from './scripts/ferric-lens-kernel.ts';
     const payload = JSON.parse(process.env.TEST_PAYLOAD);
     const jsOut = {
       md: extractFitMarkdownContent(payload.html, 'https://example.test'),

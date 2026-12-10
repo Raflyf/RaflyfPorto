@@ -48,6 +48,7 @@ archive_v1/
 backup_v1/
 AUDIT_REPORT.md
 DOCUMENTATION.md
+MIGRATION.md
 database/fix_*.sql
 database/EMERGENCY_*.sql
 database/cleanup_*.sql
@@ -94,3 +95,7 @@ video/
 .fast/verify/
 .fast/state.json
 .fast/ports/*/TASK.md
+
+# Rust ports (sources in rust/ports stay tracked; rebuild with `npm run build:rust`)
+rust/**/target/
+native/lib/*.node

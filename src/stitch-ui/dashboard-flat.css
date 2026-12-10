@@ -1,0 +1,284 @@
+/* ==========================================================================
+   Dashboard flat design system (unified warm obsidian + parchment + terracotta)
+   Scoped under .dash-flat (and [data-dash-flat-listbox] for portaled menus).
+   Zero glassmorphism blur, zero cold slate/cyan leaks.
+   ========================================================================== */
+
+.dash-flat {
+  --dash-bg: #0b0a09;
+  --dash-surface: #171512;
+  --dash-surface-2: #201d1a;
+  --dash-inset: #100f0d;
+  --dash-line: rgba(236, 231, 221, 0.1);
+  --dash-line-strong: rgba(236, 231, 221, 0.18);
+  --dash-ink: #ece7dd;
+  --dash-ink-soft: #c2bbb0;
+  --dash-muted: #9e978c;
+  --dash-accent: #d97757;
+  --dash-accent-hover: #e6957a;
+  --dash-accent-ink: #1a0c06;
+  --dash-display: "Bricolage Grotesque", "Schibsted Grotesk", system-ui, sans-serif;
+
+  background-color: var(--dash-bg);
+  color: var(--dash-ink);
+  font-family: "Schibsted Grotesk", system-ui, sans-serif;
+  color-scheme: dark;
+  -webkit-font-smoothing: antialiased;
+}
+
+.dash-flat ::selection {
+  background: var(--dash-accent);
+  color: var(--dash-accent-ink);
+}
+
+.dash-flat :focus-visible {
+  outline: 2px solid var(--dash-accent);
+  outline-offset: 2px;
+}
+
+.dash-flat h1,
+.dash-flat h2 {
+  font-family: var(--dash-display);
+  letter-spacing: -0.02em;
+}
+
+/* Surfaces */
+.dash-flat.stitch-dashboard-container .liquid-glass,
+.dash-flat.stitch-dashboard-container .liquid-glass-strong,
+.dash-flat.stitch-dashboard-container .stitch-glass {
+  background: var(--dash-surface);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border: 1px solid var(--dash-line);
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+.dash-flat.stitch-dashboard-container .liquid-glass-strong {
+  background: var(--dash-surface-2);
+  border-color: var(--dash-line-strong);
+  box-shadow: 0 24px 56px -20px rgba(0, 0, 0, 0.85);
+}
+
+.dash-flat.stitch-dashboard-container .liquid-glass-inset {
+  background: var(--dash-inset);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border: 1px solid var(--dash-line);
+  border-radius: 6px;
+  box-shadow: none;
+}
+
+.dash-flat.stitch-dashboard-container .liquid-glass-pill,
+.dash-flat.stitch-dashboard-container .stitch-badge-crystal,
+.dash-flat.stitch-dashboard-container .stitch-skill-tag,
+.dash-flat.stitch-dashboard-container .stitch-marquee-pill {
+  background: var(--dash-surface-2);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border: 1px solid var(--dash-line);
+  border-radius: 9999px;
+  box-shadow: none;
+}
+
+.dash-flat.stitch-dashboard-container .liquid-glass-hover:hover {
+  background: var(--dash-surface-2);
+  border-color: rgba(217, 119, 87, 0.45);
+  box-shadow: 0 14px 28px -14px rgba(0, 0, 0, 0.7);
+  transform: translate3d(0, -2px, 0);
+}
+
+/* Auto Gateway Banner */
+.dash-flat .auto-gateway-router-banner {
+  background: #141210;
+  border: 1px solid rgba(217, 119, 87, 0.32);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Buttons */
+.dash-flat.stitch-dashboard-container .stitch-btn-primary,
+.dash-flat.stitch-dashboard-container button[type="submit"] {
+  background: var(--dash-accent);
+  color: var(--dash-accent-ink);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border: 1px solid transparent;
+  border-radius: 9999px;
+  box-shadow: none;
+  font-weight: 700;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.dash-flat.stitch-dashboard-container .stitch-btn-primary:hover:not(:disabled),
+.dash-flat.stitch-dashboard-container button[type="submit"]:hover:not(:disabled) {
+  background: var(--dash-accent-hover);
+  color: var(--dash-accent-ink);
+}
+
+.dash-flat.stitch-dashboard-container .stitch-btn-primary:active:not(:disabled),
+.dash-flat.stitch-dashboard-container button[type="submit"]:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.dash-flat.stitch-dashboard-container .stitch-btn-glass {
+  background: var(--dash-surface);
+  color: var(--dash-ink);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border: 1px solid var(--dash-line);
+  border-radius: 9999px;
+  box-shadow: none;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.dash-flat.stitch-dashboard-container .stitch-btn-glass:hover:not(:disabled) {
+  background: var(--dash-surface-2);
+  border-color: rgba(217, 119, 87, 0.55);
+  color: #ffffff;
+}
+
+.dash-flat.stitch-dashboard-container .stitch-btn-danger {
+  background: var(--dash-surface);
+  color: #fda4af;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border: 1px solid rgba(244, 63, 94, 0.4);
+  border-radius: 9999px;
+  box-shadow: none;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.dash-flat.stitch-dashboard-container .stitch-btn-danger:hover:not(:disabled) {
+  background: rgba(244, 63, 94, 0.16);
+  border-color: rgba(244, 63, 94, 0.65);
+  color: #ffe4e6;
+}
+
+/* Inputs & Tables */
+.dash-flat input,
+.dash-flat textarea,
+.dash-flat select {
+  background: var(--dash-inset);
+  border-color: var(--dash-line);
+  color: var(--dash-ink);
+}
+
+.dash-flat input::placeholder,
+.dash-flat textarea::placeholder {
+  color: #8c857b;
+}
+
+.dash-flat input:focus,
+.dash-flat textarea:focus,
+.dash-flat select:focus {
+  border-color: var(--dash-accent);
+}
+
+.dash-flat table thead {
+  background: rgba(236, 231, 221, 0.045);
+}
+
+/* Scrollbar */
+.dash-flat ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.dash-flat ::-webkit-scrollbar-thumb {
+  background: rgba(217, 119, 87, 0.35);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+.dash-flat ::-webkit-scrollbar-thumb:hover {
+  background: rgba(217, 119, 87, 0.6);
+  background-clip: padding-box;
+}
+
+/* Navigation bar */
+.dash-flat .stitch-glass-nav {
+  background: rgba(16, 15, 13, 0.96);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border: 1px solid var(--dash-line-strong);
+  box-shadow: 0 12px 28px -16px rgba(0, 0, 0, 0.8);
+}
+
+.dash-flat .stitch-glass-nav nav a.stitch-nav-link-active {
+  background: var(--dash-accent);
+  color: var(--dash-accent-ink);
+  border-color: transparent;
+}
+
+/* Range capsules */
+.dash-flat .stitch-capsule-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+  max-width: 100%;
+  padding: 0.25rem;
+  border-radius: 9999px;
+  background: var(--dash-inset);
+  border: 1px solid var(--dash-line);
+}
+
+.dash-flat .stitch-capsule-group .stitch-tab-flat {
+  background: transparent;
+  color: var(--dash-ink-soft);
+  transition: color 160ms ease, background-color 160ms ease;
+}
+
+.dash-flat .stitch-capsule-group .stitch-tab-flat:hover {
+  color: #ffffff;
+  background: rgba(236, 231, 221, 0.08);
+}
+
+.dash-flat .stitch-capsule-group .stitch-tab-active {
+  background: var(--dash-accent);
+  color: var(--dash-accent-ink);
+  font-weight: 700;
+  border-color: transparent;
+}
+
+/* Portaled CustomSelect listbox (rendered on document.body outside .dash-flat) */
+[data-dash-flat-listbox="true"] {
+  background: #171512 !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  border: 1px solid rgba(236, 231, 221, 0.16) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 20px 44px -16px rgba(0, 0, 0, 0.85) !important;
+  color: #ece7dd;
+}
+
+[data-dash-flat-listbox="true"] [role="option"] {
+  color: #ece7dd;
+}
+
+[data-dash-flat-listbox="true"] [role="option"]:hover {
+  background: rgba(236, 231, 221, 0.08);
+  color: #ffffff;
+}
+
+[data-dash-flat-listbox="true"] [role="option"][aria-selected="true"] {
+  background: #d97757 !important;
+  color: #1a0c06 !important;
+  font-weight: 700;
+}
+
+/* Dashboard back-to-top FAB */
+.dash-flat .stitch-floating-fab-backtotop {
+  background: var(--dash-surface);
+  border: 1px solid var(--dash-line-strong);
+  color: var(--dash-ink);
+  box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.8);
+}
+
+.dash-flat .stitch-floating-fab-backtotop:hover {
+  background: var(--dash-surface-2);
+  border-color: rgba(217, 119, 87, 0.65);
+  color: var(--dash-accent-hover);
+}

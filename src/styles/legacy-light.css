@@ -1,6 +1,6 @@
 /* ==========================================================================
    LEGACY ARCHIVE-V1 LIGHT-MODE OVERRIDES
-   Loaded lazily only by /archive-v1 (Home.jsx & LegacyFloatingNavbar.jsx).
+   Loaded lazily only by /archive-v1 (Home.tsx & LegacyFloatingNavbar.tsx).
    Main Stitch portfolio (/) and /dashboard stay permanently obsidian dark.
    ========================================================================== */
 
@@ -132,6 +132,7 @@
   background-color: rgba(15, 23, 42, 0.1);
 }
 
+:root:not(.dark),
 :root:not(.dark) body {
   background-color: #eef2f8;
   color: rgb(24 24 27);

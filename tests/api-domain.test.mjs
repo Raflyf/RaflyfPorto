@@ -3,7 +3,9 @@ import crypto from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
-import { runInNewContext } from 'node:vm';
+import { runInNewContext as _vmRunInNewContext } from 'node:vm';
+import { stripTypes } from './_ts-loader.mjs';
+const runInNewContext = (code, context, options) => _vmRunInNewContext(stripTypes(code), context, options);
 import { isIP } from 'node:net';
 import { promisify } from 'node:util';
 
@@ -11,7 +13,7 @@ const canonical = 'https://raflyf.vercel.app';
 const legacy = 'https://raflyfirmansyah-portofolio.vercel.app';
 const read = file => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
 const files = ['chat', 'save-memory', 'dashboard-data', 'admin-otp'];
-const chatSource = read('api/chat.js');
+const chatSource = read('api/chat.ts');
 
 function loadHandler(file, env = {}) {
   let effects = 0;
@@ -32,12 +34,12 @@ function loadHandler(file, env = {}) {
     ${read(file).replace(/^import[\s\S]*?;\n/gm, '').replace(/^export (?:default )?/gm, '')}
     return { ${exports.join(', ')} };
   })()`, context, { filename: file });
-  Object.assign(context, load('api/_security.js', ['databaseRequest', 'databaseConfig', 'httpError', 'applyCors', 'readJsonBody', 'getClientIp', 'enforceRateLimit', 'safeEqual', 'signValue', 'chatSession', 'readResponseText']));
-  Object.assign(context, load('api/_admin-auth.js', ['readAdminRow', 'patchAdminRow', 'hashPin', 'verifyPin', 'hashToken', 'activeSessions', 'requireAdmin']));
+  Object.assign(context, load('api/_security.ts', ['databaseRequest', 'databaseConfig', 'httpError', 'applyCors', 'readJsonBody', 'getClientIp', 'enforceRateLimit', 'safeEqual', 'signValue', 'chatSession', 'readResponseText']));
+  Object.assign(context, load('api/_admin-auth.ts', ['readAdminRow', 'patchAdminRow', 'hashPin', 'verifyPin', 'hashToken', 'activeSessions', 'requireAdmin']));
   if (file === 'chat') {
-    Object.assign(context, load('api/_providers.js', ['aiChat', 'providerStatus', 'AI_CONFIG', 'AI_MODELS']));
-    Object.assign(context, load('src/data.js', ['PROJECTS_DATA_I18N']));
-    const memory = load('api/_memory.js', ['saveMessage', 'getContext', 'saveSummary', 'fetchMemories', 'countMessages', 'isResetCommand']);
+    Object.assign(context, load('api/_providers.ts', ['aiChat', 'providerStatus', 'AI_CONFIG', 'AI_MODELS']));
+    Object.assign(context, load('src/data.ts', ['PROJECTS_DATA_I18N']));
+    const memory = load('api/_memory.ts', ['saveMessage', 'getContext', 'saveSummary', 'fetchMemories', 'countMessages', 'isResetCommand']);
     Object.assign(context, {
       memSaveMessage: memory.saveMessage, memGetContext: memory.getContext,
       memSaveSummary: memory.saveSummary, fetchServerMemories: memory.fetchMemories,
@@ -45,7 +47,7 @@ function loadHandler(file, env = {}) {
     });
   }
   return {
-    ...load(`api/${file}.js`, file === 'chat' ? ['handler', 'getSurgicalPortfolioContext'] : ['handler']),
+    ...load(`api/${file}.ts`, file === 'chat' ? ['handler', 'getSurgicalPortfolioContext'] : ['handler']),
     effects: () => effects,
   };
 }

@@ -10,5 +10,5 @@
       window.__initialTargetHash = window.location.hash.replace('#', '');
       window.history.replaceState(null, '', window.location.href.split('#')[0]);
     }
-  } catch {}
+  } catch (e) {}
 })();

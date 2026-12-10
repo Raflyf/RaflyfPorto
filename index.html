@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id" class="dark stitch-active" style="color-scheme: dark; background-color: #080b11;">
+<html lang="id" class="dark stitch-active" style="color-scheme: dark;">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -7,11 +7,6 @@
 
     <!-- Theme & Clean URL pre-paint: strip '#' from URL while deferring off critical render path -->
     <script src="/theme-init.js" defer></script>
-
-    <!-- Responsive hero wallpaper preload matching CSS breakpoints -->
-    <link rel="preload" as="image" href="/assets/bg-mob.webp" type="image/webp" media="(max-width: 768px)" fetchpriority="high" />
-    <link rel="preload" as="image" href="/assets/bg-std.webp" type="image/webp" media="(min-width: 769px) and (max-width: 1280px)" fetchpriority="high" />
-    <link rel="preload" as="image" href="/assets/bg-hd.webp" type="image/webp" media="(min-width: 1281px)" fetchpriority="high" />
 
     <!-- SEO & OpenGraph Meta Tags -->
     <title>Rafly Firmansyah | Portofolio Web Developer & AI</title>
@@ -28,9 +23,9 @@
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta name="theme-color" content="#080b11" />
-    <meta name="theme-color" content="#080b11" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#080b11" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b0a09" />
+    <meta name="theme-color" content="#0b0a09" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#0b0a09" media="(prefers-color-scheme: light)" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
     <!-- Open Graph / Facebook / WhatsApp -->
@@ -38,7 +33,7 @@
     <meta property="og:site_name" content="Rafly Firmansyah" />
     <meta property="og:url" content="https://raflyf.vercel.app/" />
     <meta property="og:title" content="Rafly Firmansyah | Portofolio Web Developer & AI" />
-    <meta property="og:description" content="Portofolio Rafly Firmansyah: proyek web React, riset NLP dan machine learning, sertifikasi, serta studi kasus landing page React dan Tailwind CSS." />
+    <meta property="og:description" content="Portofolio Rafly Firmansyah: AI Application & Software Engineer. Proyek AI-powered, Prompt Engineering, ekosistem LivelyDesk & Ferric Rust, FreeAiBot, OpenPlagiarismChecker, serta sistem web React 19." />
     <meta property="og:image" content="https://raflyf.vercel.app/og-cover.jpg" />
     <meta property="og:locale" content="id_ID" />
 
@@ -46,10 +41,13 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@Raflyf" />
     <meta name="twitter:title" content="Rafly Firmansyah | Portofolio Web Developer & AI" />
-    <meta name="twitter:description" content="Portofolio Rafly Firmansyah: proyek web React, riset NLP dan machine learning, sertifikasi, serta studi kasus landing page React dan Tailwind CSS." />
+    <meta name="twitter:description" content="Portofolio Rafly Firmansyah: AI Application & Software Engineer. Proyek AI-powered, Prompt Engineering, ekosistem LivelyDesk & Ferric Rust, FreeAiBot, OpenPlagiarismChecker, serta sistem web React 19." />
     <meta name="twitter:image" content="https://raflyf.vercel.app/og-cover.jpg" />
 
-    <!-- System UI & Monospace fonts load zero-latency without blocking first paint; Plus Jakarta Sans loads lazily with TerminalAI -->
+    <!-- Display face (Bricolage Grotesque) + body face (Schibsted Grotesk); swap keeps first paint unblocked -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
     <!-- JSON-LD Structured Data Schema (Person & WebSite) -->
     <script type="application/ld+json">
@@ -89,8 +87,8 @@
     ]
     </script>
   </head>
-  <body style="background-color: #080b11;">
+  <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

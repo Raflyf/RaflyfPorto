@@ -21,7 +21,7 @@
   <meta name="twitter:description" content="Studi kasus landing page portfolio: susunan konten, layout responsif, demo, dan kode sumber." />
   <meta name="twitter:image" content="https://raflyf.vercel.app/assets/portfolio-desktop.webp" />
   <style>
-    :root { color-scheme:dark; --ground:#06080d; --surface:#101722; --ink:#f1f5f9; --muted:#cbd5e1; --accent:#67e8f9; }
+    :root { color-scheme:dark; --ground:#0b0a09; --surface:#171512; --ink:#ece7dd; --muted:#c2bbb0; --accent:#d97757; }
     * { box-sizing:border-box; }
     html { scroll-behavior:smooth; scroll-padding-top:2rem; }
     body { margin:0; background:var(--ground); color:var(--ink); font:1rem/1.7 system-ui,sans-serif; }
@@ -121,7 +121,7 @@
           <div>
             <p>Desktop menggunakan ruang horizontal untuk memisahkan identitas dari panel karya terpilih. Di layar kecil, konten bertumpuk agar teks dan tautan tetap terbaca.</p>
             <p>Navigasi menuju bagian halaman memakai tautan anchor. Pergantian bahasa Indonesia dan Inggris mengubah isi halaman, bukan membuat salinan URL bahasa yang tidak tersedia.</p>
-            <p>Animasi Framer Motion dan scroll Lenis merupakan lapisan interaksi. Konten inti tetap tersedia sebagai HTML yang dibuat saat build.</p>
+            <p>Navigasi anchor menggunakan scroll halus berbasis compositor native yang menghormati preferensi reduced-motion. Konten inti tetap tersedia sebagai HTML yang dibuat saat build.</p>
           </div>
           <figure class="phone">
             <img src="/assets/portfolio-mobile.webp" width="390" height="844" loading="lazy" alt="Tampilan mobile portfolio: nama Rafly Firmansyah, deskripsi, dan tombol menuju karya serta terminal AI." />
@@ -145,7 +145,7 @@
         <h2 id="kode">Jalankan source code</h2>
         <p>Repositori ini adalah proyek portfolio yang sedang dipakai, bukan template satu klik. Pelajari petunjuk README dan environment contoh sebelum mengaktifkan API, telemetri, atau dashboard.</p>
         <pre><code>git clone https://github.com/Raflyf/RaflyfPorto.git
-cd web-portofolio
+cd RaflyfPorto
 npm install
 npm run dev</code></pre>
         <p>Gunakan Node.js yang didukung versi Vite pada proyek. Tanpa kredensial sendiri, jangan menganggap integrasi AI dan database akan berfungsi penuh. Jangan mempublikasikan kunci privat dalam kode client.</p>

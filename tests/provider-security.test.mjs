@@ -2,12 +2,14 @@ import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { runInNewContext } from 'node:vm';
+import { runInNewContext as _vmRunInNewContext } from 'node:vm';
+import { stripTypes } from './_ts-loader.mjs';
+const runInNewContext = (code, context, options) => _vmRunInNewContext(stripTypes(code), context, options);
 
 const read = file => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
-const security = read('api/_security.js');
+const security = read('api/_security.ts');
 const helper = security.slice(security.indexOf('export async function readResponseText('), security.indexOf('export function chatSession(')).replace(/^export /gm, '');
-const source = read('api/_providers.js').replace(/^import[^\n]*\n/gm, '').replace(/^export /gm, '');
+const source = read('api/_providers.ts').replace(/^import[^\n]*\n/gm, '').replace(/^export /gm, '');
 
 test('provider streams/errors are capped, redirects blocked, and lifetimes cleaned', async () => {
   for (const adapter of ['streamSse', 'opencodeChat']) {

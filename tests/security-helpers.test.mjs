@@ -2,10 +2,12 @@ import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import { isIP } from 'node:net';
 import { readFileSync } from 'node:fs';
-import { runInNewContext } from 'node:vm';
+import { runInNewContext as _vmRunInNewContext } from 'node:vm';
+import { stripTypes } from './_ts-loader.mjs';
+const runInNewContext = (code, context, options) => _vmRunInNewContext(stripTypes(code), context, options);
 import test from 'node:test';
 
-const src = readFileSync(new URL('../api/_security.js', import.meta.url), 'utf8');
+const src = readFileSync(new URL('../api/_security.ts', import.meta.url), 'utf8');
 const response = () => ({
   headers: {}, statusCode: 0,
   setHeader(k, v) { this.headers[k] = v; },

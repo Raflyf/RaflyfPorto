@@ -38,6 +38,10 @@ Aplikasi ini dibangun dengan **React 19**, **Vite**, **Tailwind CSS v4**, dan **
 ├── api/              # Fungsi serverless (gateway AI, autentikasi, data privat)
 ├── database/         # Skema dan migrasi Supabase
 ├── public/           # Aset statis (favicon, gambar, dokumen)
+├── rust/ports/       # Port Rust (napi-rs) fungsi panas: lensa Ferric + RAG engine
+├── native/lib/       # Artefak .node hasil build Rust (fallback TS murni otomatis)
+├── scripts/          # Build lensa, build Rust, dan prerender (TypeScript)
+├── tests/            # Suite node:test (loader vm men-strip tipe via rolldown)
 └── vercel.json       # Routing SPA, header keamanan, dan batas runtime
 ```
 
@@ -45,7 +49,7 @@ Aplikasi ini dibangun dengan **React 19**, **Vite**, **Tailwind CSS v4**, dan **
 
 ## Menjalankan Secara Lokal
 
-**Prasyarat:** Node.js 18+ dan npm.
+**Prasyarat:** Node.js >=22.18 (type stripping bawaan untuk script `.ts`) dan npm. Rust toolchain (cargo) hanya diperlukan untuk `npm run build:rust`; tanpa itu, fallback TypeScript murni berjalan otomatis.
 
 ```bash
 # 1. Kloning repositori
@@ -70,6 +74,9 @@ Aplikasi berjalan di `http://localhost:5173`.
 ```bash
 npm run build
 npm run preview
+npm run typecheck   # tsc --noEmit (strict)
+npm run build:rust  # bangun ulang port Rust ke native/lib/*.node (opsional)
+npm test
 ```
 
 ---

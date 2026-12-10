@@ -1,11 +1,11 @@
 {
   "name": "Rafly Firmansyah - Portofolio Resmi",
   "short_name": "Rafly Firmansyah",
-  "description": "Portofolio resmi Rafly Firmansyah (@Raflyf) - Mahasiswa S1 Informatika UBSI & AI/ML Software Developer.",
+  "description": "Portofolio resmi Rafly Firmansyah (@Raflyf) - Lulusan S1 Informatika UBSI & AI/ML Software Engineer.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#080b11",
-  "theme_color": "#080b11",
+  "background_color": "#0b0a09",
+  "theme_color": "#0b0a09",
   "icons": [
     {
       "src": "/favicon-192x192.png",
