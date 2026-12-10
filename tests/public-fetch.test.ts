@@ -4,7 +4,7 @@ import { EventEmitter } from 'node:events';
 import { PassThrough } from 'node:stream';
 import { BlockList, isIP } from 'node:net';
 import { runInNewContext as _vmRunInNewContext } from 'node:vm';
-import { stripTypes } from './_ts-loader.mjs';
+import { stripTypes } from './_ts-loader.ts';
 const runInNewContext = (code, context, options) => _vmRunInNewContext(stripTypes(code), context, options);
 import test from 'node:test';
 

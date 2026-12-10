@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import vm from 'node:vm';
-import { stripTypes } from './_ts-loader.mjs';
+import { stripTypes } from './_ts-loader.ts';
 import { test } from 'node:test';
 
 const file = new URL('../src/lib/scroll-spy.ts', import.meta.url);

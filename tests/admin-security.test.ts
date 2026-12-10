@@ -6,7 +6,7 @@ import path from 'node:path';
 import { promisify } from 'node:util';
 import test from 'node:test';
 import { runInNewContext as _vmRunInNewContext } from 'node:vm';
-import { stripTypes } from './_ts-loader.mjs';
+import { stripTypes } from './_ts-loader.ts';
 const runInNewContext = (code, context, options) => _vmRunInNewContext(stripTypes(code), context, options);
 
 const read = file => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8').replace(/\r\n/g, '\n');

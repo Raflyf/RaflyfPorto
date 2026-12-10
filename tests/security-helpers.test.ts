@@ -3,7 +3,7 @@ import crypto from 'node:crypto';
 import { isIP } from 'node:net';
 import { readFileSync } from 'node:fs';
 import { runInNewContext as _vmRunInNewContext } from 'node:vm';
-import { stripTypes } from './_ts-loader.mjs';
+import { stripTypes } from './_ts-loader.ts';
 const runInNewContext = (code, context, options) => _vmRunInNewContext(stripTypes(code), context, options);
 import test from 'node:test';
 
@@ -84,7 +84,7 @@ test('JSON trust boundary enforces type, UTF8 size, and content-type before work
     assert.throws(() => api.readJsonBody({...request('127.0.0.1'),body}), {statusCode:400});
   }
   assert.throws(() => api.readJsonBody({headers:{'content-type':'text/plain'},body:'{}'}), {statusCode:415});
-  assert.throws(() => api.readJsonBody({...request('127.0.0.1'),body:{value:'é'.repeat(40)}},50), {statusCode:413});
+  assert.throws(() => api.readJsonBody({...request('127.0.0.1'),body:{value:'Ã©'.repeat(40)}},50), {statusCode:413});
   assert.equal(api.readJsonBody({...request('127.0.0.1'),body:'{"ok":true}'}).ok, true);
 });
 
