@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { Routes, Route, Link, useLocation } from './lib/router.tsx';
 import { Terminal } from 'lucide-react';
+import { Analytics } from '@vercel/analytics/react';
 import FlatLanding from './flat-landing/FlatLanding.tsx';
 // Dashboard is heavy (Chart.js) - code-split so the landing bundle stays light.
 const StitchDashboard = React.lazy(() => import('./stitch-ui/StitchDashboard'));
@@ -176,6 +177,8 @@ export default function App() {
     <>
         {/* Root-Level Unobstructed Scroll Progress Bar (z-[100] always floats above navbar) */}
         <GlobalScrollProgressBar />
+
+        <Analytics />
 
         <div className="min-h-screen relative font-sans bg-[#0b0a09] text-[#ece7dd] selection:bg-[#d97757] selection:text-[#1a0c06]">
           <div key={location.pathname} className="route-stage-enter">
