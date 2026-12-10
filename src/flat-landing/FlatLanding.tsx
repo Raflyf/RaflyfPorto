@@ -2262,7 +2262,7 @@ export default function FlatLanding() {
                 <div className="mt-8 space-y-4">
                   {[
                     { icon: GraduationCap, label: profile.degree, value: profile.institution },
-                    { icon: MapPin, label: profile.location, value: profile.handle },
+                    { icon: MapPin, label: profile.location, value: profile.name },
                   ].map((row) => (
                     <div key={row.label} className="flat-card flex items-start gap-4 p-4">
                       <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-[#d97757]/35 bg-[#d97757]/12 text-[#e6957a]">
