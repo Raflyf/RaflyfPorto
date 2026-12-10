@@ -29,6 +29,10 @@
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
     },
     {
+      "source": "/(archive-v1|preview-stitch)(/?)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow" }]
+    },
+    {
       "source": "/(.*)",
       "headers": [
         {

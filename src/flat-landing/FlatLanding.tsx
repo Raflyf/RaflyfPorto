@@ -1015,7 +1015,7 @@ function ProjectsSection({
           )}
 
           {/* Static SSR / crawler index so all project titles & canonical GitHub links exist without JS */}
-          <ul className="sr-only" aria-hidden="true">
+          <ul className="sr-only">
             {projects.map((project) => (
               <li key={`ssr-${project.id}`}>
                 <a href={project.githubUrl} tabIndex={-1}>
