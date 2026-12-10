@@ -1,166 +1,238 @@
-# Portofolio Profesional & AI Developer Lab - Rafly Firmansyah
+<p align="center">
+  <img src="public/favicon.svg" alt="Rafly Firmansyah Portfolio" width="88" height="88">
+</p>
 
-Landing page portofolio profesional dan *Developer Lab* interaktif untuk **Rafly Firmansyah** - Sarjana Komputer (S1 Informatika, Universitas Bina Sarana Informatika), Analis Program Terstandar BNSP, dan Software Engineer yang berfokus pada riset *Natural Language Processing* (NLP), *Machine Learning*, arsitektur backend, dan rekayasa web modern.
+<h1 align="center">Rafly Firmansyah - Portfolio &amp; AI Developer Lab</h1>
 
-Aplikasi ini dibangun dengan **React 19**, **Vite**, **Tailwind CSS v4**, dan **Lenis Scroll** (*on-demand*), didukung **Vercel Serverless Functions** serta **Supabase PostgreSQL**. Desainnya menekankan aksesibilitas WCAG 2.2 AA, efisiensi bundle melalui *lazy-loading* dan *code-splitting*, serta arsitektur keamanan *fail-closed* dengan *Row Level Security* (RLS).
+<p align="center">
+  <strong>Editorial dark-mode software engineering portfolio, interactive multi-provider AI Lab terminal, and private observability dashboard.</strong><br>
+  Live at <a href="https://raflyf.vercel.app/">raflyf.vercel.app</a> · Case Study at <a href="https://raflyf.vercel.app/contoh-portfolio-react-tailwind">/contoh-portfolio-react-tailwind</a>
+</p>
+
+<p align="center">
+  <a href="https://raflyf.vercel.app/"><img src="https://img.shields.io/badge/Vercel-Production%20Ready-0B0A09?style=flat&logo=vercel&logoColor=ECE7DD" alt="Vercel Production"></a>
+  <a href="https://react.dev/"><img src="https://img.shields.io/badge/React-19-D97757?style=flat&logo=react&logoColor=1A0C06" alt="React 19"></a>
+  <a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/TypeScript-Strict-3178C6?style=flat&logo=typescript&logoColor=white" alt="TypeScript"></a>
+  <a href="https://tailwindcss.com/"><img src="https://img.shields.io/badge/Tailwind%20CSS-v4-0B0A09?style=flat&logo=tailwindcss&logoColor=38BDF8" alt="Tailwind CSS v4"></a>
+  <a href="https://www.rust-lang.org/"><img src="https://img.shields.io/badge/Rust-napi--rs-A3B18A?style=flat&logo=rust&logoColor=0B0A09" alt="Rust napi-rs"></a>
+  <a href="tests/"><img src="https://img.shields.io/badge/Tests-120%20Passing-A3B18A?style=flat" alt="120 Tests Passing"></a>
+  <a href="#license"><img src="https://img.shields.io/badge/License-MIT-586575?style=flat" alt="MIT License"></a>
+</p>
+
+<p align="center">
+  <a href="#overview">Overview</a> ·
+  <a href="#preview">Preview</a> ·
+  <a href="#features">Features</a> ·
+  <a href="#design-identity">Design Identity</a> ·
+  <a href="#serverless-apis">Serverless APIs</a> ·
+  <a href="#tech-stack">Tech Stack</a> ·
+  <a href="#project-structure">Project Structure</a> ·
+  <a href="#quick-start">Quick Start</a> ·
+  <a href="#environment-variables">Environment</a> ·
+  <a href="#security--seo">Security &amp; SEO</a> ·
+  <a href="#deploy-to-vercel">Vercel Deploy</a> ·
+  <a href="#license">License</a>
+</p>
 
 ---
 
-## Fitur Utama
+## Overview
 
-### Terminal AI
-- **Routing Multi-Provider:** Failover otomatis antar penyedia model AI dengan rotasi kunci, pemantauan latensi, dan *fallback* berjenjang saat terjadi antrean atau limitasi.
-- **Ground-Truth Portfolio:** Pertanyaan seputar proyek, riset, pendidikan, dan sertifikasi dijawab dari basis data lokal terverifikasi - cepat dan bebas halusinasi.
-- **Pencarian Web Real-Time:** Kueri wawasan umum dan berita terkini didukung penelusuran langsung dengan penyaringan dan peringkat relevansi.
-- **Memori Berkelanjutan:** Menyimpan wawasan baru dan koreksi pengguna secara terstruktur, dengan konteks terpisah per sesi pengunjung.
-- **Keamanan Gateway:** Isolasi kunci API di sisi server, proteksi SSRF, pembatasan laju kueri, sanitasi masukan, dan CORS *allowlist*.
+**RaflyfPorto** is the production portfolio and interactive engineering lab for **Rafly Firmansyah** ([@Raflyf](https://github.com/Raflyf)) - Bachelor of Informatics graduate (UBSI, GPA 3.93/4.00), BNSP-certified Program Analyst, and AI Application & Software Engineer.
 
-### Dashboard Admin
-- **Autentikasi Berlapis:** Proteksi Master PIN dengan hashing kriptografis, penguncian *brute-force*, dan token sesi yang kedaluwarsa otomatis.
-- **Data Privat:** Telemetri dan memori hanya dapat dibaca melalui fungsi serverless terverifikasi akses publik ke tabel dinonaktifkan sepenuhnya via RLS.
-- **Visualisasi Analitik:** Statistik kunjungan, tipe perangkat, interaksi kueri, dan riwayat perintah dalam grafik interaktif.
-- **Ekspor Log Terproteksi:** Unduh log aktivitas dalam format JSON/CSV dengan sanitasi karakter untuk mencegah *formula injection*.
+Beyond presenting 11 active software builds (including [LivelyDesk](https://github.com/Raflyf/LivelyDesk), [Ferric](https://github.com/Raflyf/Ferric), [WallpaperLive](https://github.com/Raflyf/WallpaperLive), [TransparentBar](https://github.com/Raflyf/TransparentBar), [FreeAiBot](https://github.com/Raflyf/FreeAiBot), and [OpenPlagiarismChecker](https://github.com/Raflyf/OpenPlagiarismChecker)) and 10 verified technical credentials, the repository ships a full-stack serverless architecture on Vercel and Supabase:
 
-### Desain & Performa
-- **Liquid Glass Design System** yang konsisten di tema gelap dan terang.
-- **Aksesibilitas WCAG 2.2 AA:** kontras memadai, navigasi keyboard penuh, dan atribut ARIA pada elemen interaktif.
-- **Animasi & Scroll Mulus:** reveal berbasis kompositor dan *smooth scrolling* tanpa mengorbankan performa.
-- **Semantik SEO:** Schema.org JSON-LD, OpenGraph, dan favicon multi-resolusi.
+1. **Editorial Portfolio & Scroll-Craft (`/`):** High-contrast warm obsidian layout with demand-driven `HeroMagneticGrid` canvas, synchronized `HeroDeck` spotlight, sticky scroll-scrubbed project showcase across desktop and mobile, bilingual ID/EN support, and build-time SSR prerendering.
+2. **Interactive AI Lab Terminal (`/api/chat`):** Multi-provider LLM gateway synchronized with FreeAiBot's 6-tier cloud failover matrix plus optional self-hosted Local AI VPS, ground-truth portfolio retrieval, DNS-pinned web RAG, and persistent per-session memory.
+3. **Observability & RAG Dashboard (`/dashboard`):** Fail-closed administrative console protected by `scrypt` Master PIN verification, atomic session rotation, 6-digit Email OTP PIN recovery via Resend, live telemetry charts, and Long-Term RAG Memory inspection.
+4. **First-Party Direct Contact (`/api/contact`):** Same-origin email delivery powered by Resend (`reply_to` enabled, HTML-escaped body, honeypot trap, and distributed per-IP rate limiting) with instant WhatsApp fallback.
+5. **Technical Case Study (`/contoh-portfolio-react-tailwind`):** Standalone SEO-indexed breakdown covering architecture, desktop/mobile captures, bundle strategy, and live source references.
 
 ---
 
-## Struktur Proyek
+## Preview
+
+| Desktop (`1440px`) | Mobile (`390px`) |
+| :---: | :---: |
+| <img src="public/assets/portfolio-desktop.webp" alt="Rafly Firmansyah Portfolio Desktop View" width="560"> | <img src="public/assets/portfolio-mobile.webp" alt="Rafly Firmansyah Portfolio Mobile View" width="210"> |
+
+---
+
+## Features
+
+### Editorial UI & Motion
+- **Demand-Driven Interactive Canvas:** `HeroMagneticGrid` runs strictly on pointer interaction and rests at 0% idle CPU when inactive or backgrounded.
+- **Scroll-Craft Project Showcase:** Sticky viewport project scrubbing synchronized with `Lenis` smooth scrolling on both desktop and mobile viewports, plus zero-glitch category filter re-anchoring (`All`, `Web Systems`, `Rust & Tools`, `AI & Machine Learning`).
+- **Synchronized Hero Deck:** Progress bar and slide transitions run from a single CSS `animationend` clock with clean mouse-hover, keyboard `:focus-visible`, and `document.hidden` pause/resume.
+- **GPU Compositor Reveals:** Bidirectional transform-only scroll reveals, route transition staging, and interactive modal/dropdown portals with zero layout shift.
+- **Bilingual Content (ID / EN):** Instant Indonesian and English switching across sections, showcase copy, terminal prompts, and dashboard labels.
+
+### AI Lab Terminal
+- **6-Tier Cloud Failover + Optional Local AI VPS:** Automatic model racing and failover across OpenCode, Cloudflare Workers AI, Groq, DreamPrompting, OpenRouter, and Google Gemini, with key rotation and quota awareness.
+- **Ground-Truth Portfolio Context:** Queries about projects, research, education, and certifications resolve directly from verified structured data (`src/data.ts`).
+- **Real-Time Web RAG:** Live URL fetching protected by DNS-pinned SSRF validation (`api/_public-fetch.ts`) and Fit-Markdown extraction (`api/_rag-engine.ts`), optionally accelerated by Rust `napi-rs` modules (`rust/ports/`) with transparent TypeScript fallback.
+- **Session-Isolated Memory:** Visitor conversation history is bound to server-signed `HttpOnly` cookies; shared knowledge writes require verified admin sessions.
+
+### Admin Observability Dashboard
+- **Layered PIN & OTP Security:** Master PINs are derived with `scrypt` (`N=32768, r=8, p=3`) and random salts; active sessions are stored strictly as SHA-256 hashes with atomic Compare-And-Swap (CAS) updates in Supabase.
+- **Email OTP Recovery:** 6-digit CSPRNG recovery codes dispatched via Resend (`/api/admin-otp`) with 10-minute TTL, 5-attempt lockout, 5-minute delivery cooldown, and global daily cap.
+- **Private Telemetry & Export:** Public reads on telemetry and memories are blocked at the PostgreSQL RLS layer; authenticated admins can inspect live traffic charts, RAG knowledge records, and export sanitized JSON/CSV logs protected against spreadsheet formula injection.
+
+---
+
+## Design Identity
+
+The interface follows a matte editorial palette built for WCAG 2.2 AA legibility (`4.5:1+` contrast) with restrained terracotta focal points and sage secondary indicators:
+
+| Role | Name | Hex Code | Usage |
+| :--- | :--- | :--- | :--- |
+| **Background** | Matte Obsidian | `#0B0A09` | Primary page canvas and hero backdrop |
+| **Surface** | Warm Charcoal | `#141210` / `#1B1916` | Elevated cards, terminal frame, and modal panels |
+| **Foreground** | Warm Parchment | `#ECE7DD` | Primary headings, display type, and high-contrast ink |
+| **Muted Ink** | Warm Stone | `#C2BBB0` / `#9E978C` | Secondary body copy, metadata labels, and subtle captions |
+| **Primary Accent** | Terracotta | `#D97757` / `#E6957A` | Primary CTAs, active nav pills, deck progress, and focal highlights |
+| **Secondary Accent** | Muted Sage | `#A3B18A` | Experience timeline markers, live telemetry states, and WhatsApp accents |
+
+**Typography:** `Bricolage Grotesque` (display headings), `Plus Jakarta Sans` (body and interface copy), and `JetBrains Mono` (metrics, timestamps, and terminal output).
+
+---
+
+## Serverless APIs
+
+All backend endpoints run under `api/` on Vercel Node.js `24.x` (and locally via the Vite dev/preview API middleware in `vite.config.ts`):
+
+| Endpoint | Method | Purpose | Protection |
+| :--- | :--- | :--- | :--- |
+| `/api/chat` | `GET`, `POST` | AI Lab gateway, 6-tier LLM failover, live web RAG, session memory | CORS allowlist, signed `HttpOnly` session cookie, SSRF gate, rate limits |
+| `/api/contact` | `POST` | First-party direct message delivery to inbox via Resend | CORS allowlist, 8 KB JSON cap, honeypot, HTML escaping, 3 req / 10 min IP limit |
+| `/api/admin-otp` | `POST` | Master PIN verification, PIN rotation, Email OTP send & reset, logout | `scrypt`, CAS updates, per-IP + global rate limits, 5-attempt OTP cap |
+| `/api/dashboard-data` | `GET` | Private telemetry events, AI status metrics, and RAG memory entries | `X-Admin-Token` / `Bearer` hashed session validation, `no-store` headers |
+| `/api/save-memory` | `POST` | Curated shared RAG knowledge ingestion | Admin session required (`requireAdmin`), JSON schema validation |
+| `/api/github-stars` | `GET` | Synchronized public GitHub repository star counts | Read-only public GitHub proxy with safe fallback |
+
+---
+
+## Tech Stack
+
+- **Frontend:** [React 19](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/) (strict mode)
+- **Bundler:** [Vite 8](https://vite.dev/) + Rolldown + build-time static prerendering (`scripts/prerender.ts`)
+- **Styling:** [Tailwind CSS v4](https://tailwindcss.com/) + custom design tokens (`src/flat-landing/flat.css`)
+- **Motion & Scrolling:** [Lenis](https://lenis.darkroom.engineering/) (lazy-loaded on desktop) + GPU compositor CSS keyframes + [Framer Motion](https://motion.dev/)
+- **Data Visualization:** [Chart.js](https://www.chartjs.org/) (`react-chartjs-2`)
+- **Native Acceleration:** [Rust](https://www.rust-lang.org/) (`napi-rs` ports for Ferric lens kernel and RAG engine, with automatic TypeScript fallback)
+- **Backend & Storage:** [Vercel Serverless Functions](https://vercel.com/docs/functions) (Node.js `24.x`) + [Supabase PostgreSQL](https://supabase.com/) (RLS) + [Resend](https://resend.com/)
+- **Testing:** Built-in `node:test` runner (`120` unit, security, SSRF, SEO, and performance regression tests)
+
+---
+
+## Project Structure
 
 ```text
 .
-├── index.html        # Titik masuk aplikasi (meta SEO, OpenGraph, JSON-LD)
-├── src/              # Sumber aplikasi React (halaman, komponen, konteks, utilitas)
-├── api/              # Fungsi serverless (gateway AI, autentikasi, data privat)
-├── database/         # Skema dan migrasi Supabase
-├── public/           # Aset statis (favicon, gambar, dokumen)
-├── rust/ports/       # Port Rust (napi-rs) fungsi panas: lensa Ferric + RAG engine
-├── native/lib/       # Artefak .node hasil build Rust (fallback TS murni otomatis)
-├── scripts/          # Build lensa, build Rust, dan prerender (TypeScript)
-├── tests/            # Suite node:test (loader vm men-strip tipe via rolldown)
-└── vercel.json       # Routing SPA, header keamanan, dan batas runtime
+├── api/                    # Vercel Serverless Functions (chat, contact, admin-otp, dashboard-data, etc.)
+├── database/               # Supabase PostgreSQL schema, RLS policies, and memory migrations
+├── native/lib/             # Optional compiled Rust napi-rs .node binaries (TS fallback automatic)
+├── public/                 # Static assets (favicon, og-cover.jpg, portfolio WebP captures, sitemap, case study)
+├── rust/ports/             # Rust crates for compute-heavy RAG extraction and lens displacement kernels
+├── scripts/                # Build scripts (build-ferric-lenses.ts, build-rust.ts, prerender.ts)
+├── src/
+│   ├── flat-landing/       # Main editorial landing page, HeroMagneticGrid, and flat.css design system
+│   ├── components/         # Interactive TerminalAI, Reveal, and shared UI primitives
+│   ├── pages/              # Admin observability Dashboard and route views
+│   ├── context/            # Bilingual LanguageContext (ID/EN)
+│   ├── lib/                # Telemetry client, shared scroll-spy, Lenis wrapper, router helpers
+│   └── data.ts             # Ground-truth profile, 11 projects, 10 certificates, and timeline registry
+├── tests/                  # 120 automated node:test specs (security, auth, SSRF, contact, SEO, performance)
+├── package.json            # Scripts, dependencies, and Node.js 24.x runtime alignment
+├── vercel.json             # Production rewrites, CSP/security headers, legacy domain 301 redirect
+└── vite.config.ts          # Vite 8 config + local Vercel API dev/preview middleware
 ```
 
 ---
 
-## Menjalankan Secara Lokal
+## Quick Start
 
-**Prasyarat:** Node.js >=22.18 (type stripping bawaan untuk script `.ts`) dan npm. Rust toolchain (cargo) hanya diperlukan untuk `npm run build:rust`; tanpa itu, fallback TypeScript murni berjalan otomatis.
+**Prerequisites:** [Node.js 24.x LTS](https://nodejs.org/) (native TypeScript type stripping for scripts and `node:test`) and npm. A Rust toolchain (`cargo`) is optional and only required if rebuilding native `.node` artifacts via `npm run build:rust`.
 
 ```bash
-# 1. Kloning repositori
-git clone https://github.com/Raflyf/web-portofolio.git
-cd web-portofolio
+# 1. Clone the repository
+git clone https://github.com/Raflyf/RaflyfPorto.git
+cd RaflyfPorto
 
-# 2. Instal dependensi
+# 2. Install dependencies
 npm install
 
-# 3. Konfigurasi environment
+# 3. Configure local environment variables
 cp .env.example .env.local
-# Sesuaikan nilai variabel sesuai kebutuhan
+# Populate Supabase, Resend, and AI provider keys in .env.local
 
-# 4. Jalankan server pengembangan
+# 4. Start the local development server (frontend + local /api/* middleware)
 npm run dev
 ```
 
-Aplikasi berjalan di `http://localhost:5173`.
+The development server runs at `http://localhost:5173`.
 
-**Build produksi:**
+### Verification & Production Commands
 
 ```bash
-npm run build
-npm run preview
-npm run typecheck   # tsc --noEmit (strict)
-npm run build:rust  # bangun ulang port Rust ke native/lib/*.node (opsional)
-npm test
+npm run typecheck   # Strict TypeScript check (tsc --noEmit)
+npm run build       # Build Ferric lenses, Vite production bundle, and SSR prerender into dist/
+npm run preview     # Preview dist/ locally with live /api/* middleware
+npm test            # Execute full 120-test suite (auth, SSRF, contact, SEO, punctuation, render)
+npm run build:rust  # Optional: recompile Rust napi-rs modules into native/lib/
 ```
 
 ---
 
-## Konfigurasi Environment
+## Environment Variables
 
-### Variabel Client (Prefix `VITE_`)
+Configure these keys in `.env.local` for local development and in **Vercel Project Settings > Environment Variables** for production. See [.env.example](.env.example) for the complete AI failover matrix template.
 
-| Nama | Deskripsi |
+### Client Variables (`VITE_` prefix)
+
+| Variable | Description |
 | :--- | :--- |
-| `VITE_SUPABASE_URL` | URL endpoint Supabase untuk telemetri. |
-| `VITE_SUPABASE_ANON_KEY` | Kunci publik Supabase dengan izin RLS terbatas (INSERT saja). |
+| `VITE_SUPABASE_URL` | Supabase project URL used for public client telemetry logging. |
+| `VITE_SUPABASE_ANON_KEY` | Public anon key restricted by PostgreSQL RLS to `INSERT`-only on `portfolio_telemetry`. |
 
-### Variabel Server
+### Server Variables (Private - Never Exposed to Client)
 
-| Nama | Deskripsi |
+| Variable | Description |
 | :--- | :--- |
-| `SUPABASE_URL` | URL endpoint Supabase untuk fungsi serverless. |
-| `SUPABASE_SERVICE_ROLE_KEY` | **Kunci privat utama** hanya digunakan fungsi serverless. Dilarang diekspos ke client. |
-| `ALLOWED_ORIGIN` | Domain resmi yang diizinkan dalam kebijakan CORS. |
-
-> Variabel tambahan untuk integrasi AI dan konfigurasi internal didokumentasikan di `.env.example`.
+| `SUPABASE_URL` | Supabase project URL for serverless API functions. |
+| `SUPABASE_SERVICE_ROLE_KEY` | Private service role key used strictly inside `api/` for admin auth, rate limits, and private reads. |
+| `RESEND_API_KEY` | Resend sending API key powering both `/api/contact` direct messages and `/api/admin-otp` PIN recovery. |
+| `RESEND_FROM` | Sender address for transactional emails (defaults to `onboarding@resend.dev`). |
+| `ALLOWED_ORIGIN` | Canonical production origin (`https://raflyf.vercel.app`) enforced by CORS checks. |
+| `OPENCODE_KEYS`, `CLOUDFLARE_KEYS`, `GROQ_KEYS`, `DREAMPROMPTING_KEYS`, `OPENROUTER_KEYS`, `GEMINI_KEYS` | Multi-provider LLM failover keys for `/api/chat`. |
 
 ---
 
-## SEO dan domain utama
+## Security & SEO
 
-Situs utama: https://raflyf.vercel.app/. Domain sebelumnya dipertahankan sebagai redirect permanen ke path yang sama, bukan diputus atau diarahkan semua ke homepage. File verifikasi Google dikecualikan dari redirect agar kedua property tetap bisa diverifikasi.
+### Application Security
+- **Fail-Closed Access Control:** Missing credentials, invalid origins, malformed JSON, or upstream database failures return explicit `400`/`401`/`403`/`502`/`503` responses without silently degrading to unauthenticated success.
+- **Zero-Trust Auth & Rate Limiting:** Admin PIN verification, OTP consumption, and logout execute atomic CAS writes on `admin_auth_config`, while distributed per-IP and global quotas persist in Supabase `rate_limits`.
+- **SSRF & Content Protection:** Outbound RAG fetches validate DNS records before opening sockets, pin resolved IPs without weakening TLS/SNI verification, and enforce strict byte/time caps. Production CSP blocks inline scripts (`script-src 'self'`), wildcard Supabase origins, and untrusted frame embedding (`frame-ancestors 'self'`).
 
-- `npm run build` membangun Vite ke `dist/`, lalu merender aplikasi portofolio ke HTML statis (`renderToString`). Pengunjung dan crawler memperoleh profil, H1, proyek, dan tautan sebelum JavaScript berjalan; kontrol input/tombol ditandai `data-ssr-disabled` dan `disabled` pada snapshot statis, lalu atribut sementara tersebut dihapus sebelum React menjalankan `hydrateRoot` di `/`. Status bahasa tersimpan (`localStorage`), `TerminalAI`, `Lenis`, `/api/github-stars`, serta telemetri awal ditunda secara *lazy*/*deferred* agar *first paint*, LCP, aksesibilitas, dan interaksi awal tetap optimal tanpa *hydration mismatch* maupun *forced reflow*.
-- `public/robots.txt`, `public/sitemap.xml`, dan file verifikasi Google merupakan berkas yang diterbitkan. Salinan root robots/sitemap dipertahankan dan diuji agar tidak menyimpang.
-- Sitemap memuat homepage dan `/contoh-portfolio-react-tailwind`, bukan dashboard atau alias duplikat. Tanggal `lastmod` yang tidak dapat dipastikan dihapus, bukan diganti pada setiap deploy.
-- Halaman studi kasus berisi struktur, screenshot desktop/mobile, keputusan teknis, demo, dan repo. Source code ini merupakan portfolio aktif, bukan janji template satu klik.
-- Rewrite SPA hanya berlaku pada route terdaftar. URL yang tidak ada tetap HTTP 404.
-- `/dashboard`, `/archive-v1/dashboard`, dan `/preview-stitch/dashboard` memperoleh `X-Robots-Tag: noindex`; robots mengizinkan crawl agar aturan tersebut bisa dibaca. `noindex` bukan pengganti autentikasi.
-- Canonical, OpenGraph, JSON-LD, tautan demo, serta origin API menggunakan domain utama baru. Domain lama hanya dipertahankan untuk migrasi.
+### Search Visibility & Prerendering
+- **Build-Time Static HTML (`scripts/prerender.ts`):** `npm run build` prerenders the portfolio snapshot directly into `dist/index.html` so crawlers and initial paint receive full headings, bio, project links, and structured metadata before JavaScript hydrates.
+- **Canonical & Structured Metadata:** Configured with canonical links, `og-cover.jpg` (`1200x630`), JSON-LD (`WebSite`, `ProfilePage`, `ItemList`), `public/robots.txt`, and `public/sitemap.xml` covering `/` and `/contoh-portfolio-react-tailwind`.
+- **Legacy Domain Continuity:** Requests to the previous domain (`raflyfirmansyah-portofolio.vercel.app`) issue path-preserving `301` redirects to `https://raflyf.vercel.app/`, while `/dashboard` serves `X-Robots-Tag: noindex` and unknown paths return real `404` status codes.
 
-Pemeriksaan:
+---
 
-```bash
-npm run build
-npm test
-```
+## Deploy to Vercel
 
-Setelah deploy, verifikasi property baru `https://raflyf.vercel.app/` di Search Console, kirim `https://raflyf.vercel.app/sitemap.xml`, lalu inspeksi URL homepage dan studi kasus. Pertahankan verifikasi property lama dan gunakan Change of Address jika tersedia untuk kedua property. Jangan hapus redirect lama; Google menyarankan minimal satu tahun. Status alternate canonical dan page with redirect normal untuk alias, bukan target agar semua URL terindeks. Ranking/indexing tidak dijamin, dan laporan Google tidak berubah seketika.
+1. Connect `Raflyf/RaflyfPorto` to Vercel with Production Branch set to `main`.
+2. Use the **Vite** framework preset, build command `npm run build`, output directory `dist`, and Node.js version `24.x`.
+3. Add required server and client environment variables in **Project Settings > Environment Variables**.
+4. Push to `main` and verify deployment readiness along with `/api/chat`, `/api/contact`, and `/api/admin-otp` health checks.
 
-Panduan Google: https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes
+---
 
-## Tanda baca
+## License
 
-Teks UI, metadata, dan dokumentasi menggunakan tanda hubung biasa atau titik dua, bukan em dash. Terminal menormalkan em dash pada node teks Markdown setelah parsing, termasuk entitas HTML dan pesan lama yang ditampilkan kembali. URL, contoh kode, dan data riwayat tersimpan tidak ditulis ulang. Jalankan `node --test tests/punctuation.test.mjs` untuk memeriksa regresi.
+This project is licensed under the [MIT License](https://opensource.org/licenses/MIT).
 
-## Optimasi render internal
-
-Baseline `d8850a4` dibandingkan dengan memo transcript terminal dan satu pemilik scroll-spy bersama. DOM/class, CSS, motion, durasi reveal, typewriter 16 ms, Lenis, serta cadence penyimpanan tetap. Baris terminal digunakan ulang saat input atau kontrol berubah; pesan yang sedang diketik tetap diperbarui. Handler rollback memakai render terakhir yang sudah commit agar pesan dan lampiran tidak kedaluwarsa.
-
-Benchmark lokal: Chrome 156.0.8078.81, viewport 1440x900, CPU 4x, tiga pasangan bergantian, konfigurasi `VITE_*` setara, tanpa trace. Riwayat berisi 41 pesan, 64 karakter input, scroll 9500 px turun/naik pada 1800 px/detik. Respons AI memakai fixture lokal, bukan latensi provider. Nilai tabel adalah median tiga run.
-
-| Skenario | Baseline | Kandidat |
-| --- | ---: | ---: |
-| JavaScript saat mengetik | 1168.3 ms | 490.2 ms |
-| Pembangunan ulang array transcript saat mengetik | 65 | 0 |
-| Durasi skenario mengetik | 2979.0 ms | 2257.5 ms |
-| Scroll biasa: JavaScript / p95 frame | 1854.2 / 62.5 ms | 1850.7 / 62.4 ms |
-| Scroll + typewriter: JavaScript / p95 frame | 6398.1 / 180.7 ms | 6266.6 / 187.4 ms |
-
-Pengurangan kerja saat mengetik sekitar 58%. Durasi skenario bukan INP. Scroll biasa dan scroll saat AI mengetik belum menunjukkan peningkatan kelancaran yang konsisten. Shared scroll menghapus duplikasi listener/RAF serta pembacaan posisi; observasi ukuran delapan section menjaga cache setelah filter, resize, atau pergantian bahasa. Section masih dipasang sinkron, bukan lazy-mounted.
-
-Verifikasi: 53 tes lulus; CSS build identik byte; DOM transcript fixture identik. Pemeriksaan browser desktop/tablet/mobile membandingkan geometri section, material kaca, navigasi, filter, bahasa, history restore, input, popup/Escape, rollback, typewriter, checkpoint, chat baru, dan remount route. Screenshot diperiksa dengan animasi tetap aktif; fase marquee dapat berbeda, sehingga bukan klaim piksel identik.
-
-Sampel aktivasi tanpa throttle: terminal siap 466-554 ms pada baseline dan 483-501 ms pada kandidat; popup terdeteksi 17-33 ms dan 28-52 ms. Satu sampel per viewport tidak membuktikan perubahan latensi. Tidak ada lazy load, penundaan aktivasi, atau perubahan timer. Backend/latensi provider tidak diukur.
-
-Jalankan `npm run build` dan `npm test`. Runner serta bukti lokal: [benchmark berpasangan](<scratch/perf-followup/paired.mjs>), [hasil final](<scratch/perf-followup/paired-matched-metrics.json>), [pemeriksaan UI](<scratch/perf-followup/ui-check.mjs>), dan [sampel aktivasi](<scratch/perf-followup/visual-activation.json>). Benchmark lama `paired-v1` tidak dipakai karena konfigurasi build belum setara.
-
-## Keamanan aplikasi
-
-- Pengetahuan bersama hanya menerima penulisan sesi admin yang tervalidasi dan bertanda tangan server. Catatan pengunjung lama tetap tersimpan, tetapi tidak digunakan sebagai fakta bersama. Riwayat percakapan terikat cookie HttpOnly bertanda tangan; ID telemetri bukan kredensial.
-- Autentikasi memakai JSON POST, PIN di-hash dengan scrypt dan salt acak, sesi disimpan sebagai hash, serta perubahan PIN/OTP/logout memakai pembaruan bersyarat atomik. Operand filter PostgREST di-encode sebagai nilai kolom, bukan string JSON, agar integer dan timestamp tetap valid. Format PIN lama dimigrasikan tanpa mengganti PIN. Percobaan login dibatasi per-IP, pengiriman OTP juga dibatasi global; kegagalan database menolak operasi.
-- Health publik hanya menampilkan status. Data dashboard tidak disimpan dalam cache persisten browser. Pengambilan URL publik memvalidasi DNS dan setiap redirect, mengikat IP koneksi, serta membatasi waktu dan ukuran respons.
-- CSP produksi menolak skrip inline dan membatasi koneksi browser ke origin yang digunakan. Gaya inline tetap diperlukan untuk animasi. Tema sebelum paint memakai skrip same-origin.
-- `npm test` menguji regresi memakai fixture terisolasi, bukan menulis data pengujian ke produksi. Hasil tes bukan jaminan tanpa celah atau bukti ketahanan DDoS.
-
-## Lisensi
-
-Proyek ini didistribusikan di bawah lisensi [MIT License](https://opensource.org/licenses/MIT).
-
-Hak cipta © 2026 **Rafly Firmansyah**. Seluruh hak dilindungi undang-undang.
+Copyright (c) 2026 **Rafly Firmansyah**. All rights reserved.
