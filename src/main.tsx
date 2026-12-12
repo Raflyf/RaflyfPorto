@@ -4,6 +4,7 @@ import { BrowserRouter } from './lib/router.tsx'
 import App from './App.tsx'
 import { TerminalProvider } from './context/TerminalContext.tsx'
 import { LanguageProvider } from './context/LanguageContext.tsx'
+import { ThemeProvider } from './context/ThemeContext.tsx'
 import './index.css'
 
 class ErrorBoundary extends Component<{ children: ReactNode }, { hasError: boolean; error: unknown }> {
@@ -65,11 +66,13 @@ const appTree = (
   <React.StrictMode>
     <ErrorBoundary>
       <BrowserRouter>
-        <LanguageProvider>
-          <TerminalProvider>
-            <App />
-          </TerminalProvider>
-        </LanguageProvider>
+        <ThemeProvider>
+          <LanguageProvider>
+            <TerminalProvider>
+              <App />
+            </TerminalProvider>
+          </LanguageProvider>
+        </ThemeProvider>
       </BrowserRouter>
     </ErrorBoundary>
   </React.StrictMode>

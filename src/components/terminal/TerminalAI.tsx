@@ -79,6 +79,115 @@ interface CustomSelectEffortProps {
   onChange: (value: string) => void;
 }
 
+interface TerminalHoldButtonProps {
+  onConfirm: () => void;
+  durationMs?: number;
+  className?: string;
+  title?: string;
+  ariaLabel?: string;
+  holdHint?: string;
+  children: React.ReactNode;
+}
+
+function TerminalHoldButton({
+  onConfirm,
+  durationMs = 620,
+  className = '',
+  title,
+  ariaLabel,
+  holdHint = 'Tahan...',
+  children,
+}: TerminalHoldButtonProps) {
+  const [holding, setHolding] = useState(false);
+  const [nudge, setNudge] = useState(false);
+  const timerRef = useRef<number>(0);
+  const nudgeTimerRef = useRef<number>(0);
+  const startedAtRef = useRef(0);
+  const confirmedRef = useRef(false);
+
+  const stopHold = (quickTapCheck: boolean) => {
+    if (timerRef.current) {
+      window.clearTimeout(timerRef.current);
+      timerRef.current = 0;
+    }
+    const elapsed = performance.now() - startedAtRef.current;
+    const isShort = quickTapCheck && !confirmedRef.current && startedAtRef.current > 0 && elapsed < durationMs;
+    startedAtRef.current = 0;
+    setHolding(false);
+    if (isShort) {
+      setNudge(true);
+      if (nudgeTimerRef.current) window.clearTimeout(nudgeTimerRef.current);
+      nudgeTimerRef.current = window.setTimeout(() => {
+        setNudge(false);
+        nudgeTimerRef.current = 0;
+      }, 900);
+    }
+  };
+
+  const beginHold = () => {
+    if (timerRef.current) return;
+    confirmedRef.current = false;
+    startedAtRef.current = performance.now();
+    setNudge(false);
+    setHolding(true);
+    timerRef.current = window.setTimeout(() => {
+      timerRef.current = 0;
+      confirmedRef.current = true;
+      startedAtRef.current = 0;
+      setHolding(false);
+      onConfirm();
+    }, durationMs);
+  };
+
+  useEffect(
+    () => () => {
+      if (timerRef.current) window.clearTimeout(timerRef.current);
+      if (nudgeTimerRef.current) window.clearTimeout(nudgeTimerRef.current);
+    },
+    [],
+  );
+
+  return (
+    <button
+      type="button"
+      title={title}
+      aria-label={ariaLabel || title}
+      onPointerDown={(e) => {
+        if (e.button !== 0 && e.pointerType === 'mouse') return;
+        beginHold();
+      }}
+      onPointerUp={() => stopHold(true)}
+      onPointerLeave={() => stopHold(false)}
+      onPointerCancel={() => stopHold(false)}
+      onKeyDown={(e) => {
+        if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) {
+          e.preventDefault();
+          beginHold();
+        }
+      }}
+      onKeyUp={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          stopHold(true);
+        }
+      }}
+      className={`relative overflow-hidden select-none ${nudge ? 't-hold-nudge' : ''} ${className}`}
+    >
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 origin-left bg-rose-500/35"
+        style={{
+          transform: holding ? 'scaleX(1)' : 'scaleX(0)',
+          transition: holding ? `transform ${durationMs}ms linear` : 'transform 140ms ease-out',
+        }}
+      />
+      <span className="relative z-10 inline-flex items-center gap-1.5">
+        {nudge ? <span>{holdHint}</span> : children}
+      </span>
+    </button>
+  );
+}
+
 const COMMAND_REGISTRY: Record<string, () => string[]> = {
   about: () => [
     "--- ABOUT ME ---",
@@ -1507,16 +1616,17 @@ export default function TerminalAI({ onClose }: { onClose?: () => void } = {}) {
             {cmd}
           </button>
         ))}
-        <button 
-          type="button"
-          onClick={() => {
+        <TerminalHoldButton
+          onConfirm={() => {
             abortInFlight();
             setMessages([{ role: 'system', content: 'Console cleared.', time: getCurrentTime() }]);
           }}
+          holdHint={language === 'en' ? 'Hold 0.6s' : 'Tahan...'}
+          title={language === 'en' ? 'Hold 0.6s to clear console' : 'Tahan 0.6 detik untuk bersihkan konsol'}
           className="stitch-raw-btn text-[11px] font-mono px-2.5 py-1.5 rounded-full bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 hover:text-rose-200 border border-rose-500/25 hover:border-rose-500/45 transition-colors ml-auto shrink-0 cursor-pointer"
         >
-          clear
-        </button>
+          <span>clear</span>
+        </TerminalHoldButton>
       </div>
 
       {/* Terminal Body (Messages) */}
@@ -1749,13 +1859,15 @@ export default function TerminalAI({ onClose }: { onClose?: () => void } = {}) {
               <h3 className="text-lg font-semibold text-white flex items-center gap-2"><Clock className="w-5 h-5 text-orange-400" /> Riwayat Percakapan</h3>
               <div className="flex items-center gap-2">
                 {historyList.length > 0 && (
-                  <button 
-                    onClick={handleClearAllHistory}
+                  <TerminalHoldButton
+                    onConfirm={handleClearAllHistory}
+                    holdHint={language === 'en' ? 'Hold 0.6s' : 'Tahan 0.6s'}
+                    title={language === 'en' ? 'Hold to clear all history' : 'Tahan untuk hapus semua riwayat'}
                     className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-400 hover:text-red-300 border border-red-500/20 text-xs transition cursor-pointer"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                     <span>Hapus Semua</span>
-                  </button>
+                  </TerminalHoldButton>
                 )}
                 <button type="button" onClick={() => setShowHistoryModal(false)} aria-label="Tutup Riwayat Percakapan" className="p-2 bg-white/5 hover:bg-white/10 rounded-full transition cursor-pointer">
                   <X className="w-4 h-4 text-zinc-400 hover:text-white" />
@@ -1832,8 +1944,11 @@ export default function TerminalAI({ onClose }: { onClose?: () => void } = {}) {
                ))}
 
                {historyList.length === 0 && (
-                 <div className="text-center py-10 mt-6 border border-dashed border-white/10 rounded-xl bg-white/2 backdrop-blur-md">
-                    <p className="text-sm text-zinc-300 font-medium">Belum ada riwayat sesi terdahulu tersimpan.</p>
+                 <div className="t-empty-enter flex flex-col items-center justify-center gap-2 text-center py-10 mt-6 border border-dashed border-white/10 rounded-xl bg-white/2">
+                    <History className="w-7 h-7 text-[#9e978c]" aria-hidden="true" />
+                    <p className="text-sm text-zinc-300 font-medium">
+                      {language === 'en' ? 'No saved conversation sessions yet.' : 'Belum ada riwayat sesi terdahulu tersimpan.'}
+                    </p>
                  </div>
                )}
             </div>
@@ -1870,16 +1985,18 @@ export default function TerminalAI({ onClose }: { onClose?: () => void } = {}) {
               </h3>
               <div className="flex items-center gap-2">
                 {checkpoints.length > 0 && (
-                  <button 
-                    onClick={() => {
+                  <TerminalHoldButton
+                    onConfirm={() => {
                       setCheckpoints([]);
                       localStorage.removeItem('terminal_checkpoints');
                     }}
+                    holdHint={language === 'en' ? 'Hold 0.6s' : 'Tahan 0.6s'}
+                    title={language === 'en' ? 'Hold to clear all checkpoints' : 'Tahan untuk hapus semua checkpoint'}
                     className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-400 hover:text-red-300 border border-red-500/20 text-xs transition cursor-pointer"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                     <span>Hapus Semua</span>
-                  </button>
+                  </TerminalHoldButton>
                 )}
                 <button type="button" onClick={() => setShowCheckpointModal(false)} aria-label="Tutup Checkpoint" className="p-2 bg-white/5 hover:bg-white/10 rounded-full transition cursor-pointer">
                   <X className="w-4 h-4 text-zinc-400 hover:text-white" />
@@ -1947,8 +2064,11 @@ export default function TerminalAI({ onClose }: { onClose?: () => void } = {}) {
               ))}
 
               {checkpoints.length === 0 && (
-                <div className="text-center py-10 border border-dashed border-white/10 rounded-xl bg-white/2 backdrop-blur-md">
-                  <p className="text-sm text-zinc-300 font-medium">Belum ada checkpoint percakapan tersimpan.</p>
+                <div className="t-empty-enter flex flex-col items-center justify-center gap-2 text-center py-10 border border-dashed border-white/10 rounded-xl bg-white/2">
+                  <RotateCcw className="w-7 h-7 text-[#9e978c]" aria-hidden="true" />
+                  <p className="text-sm text-zinc-300 font-medium">
+                    {language === 'en' ? 'No conversation checkpoints saved yet.' : 'Belum ada checkpoint percakapan tersimpan.'}
+                  </p>
                 </div>
               )}
             </div>

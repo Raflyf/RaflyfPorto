@@ -35,6 +35,7 @@ export default function HeroMagneticGrid() {
     let width = 0;
     let height = 0;
     let dpr = 1;
+    let isDarkTheme = document.documentElement.classList.contains('dark');
     let nodes: GridNode[] = [];
     const pulses: PulseWave[] = [];
     let rafId = 0;
@@ -67,7 +68,8 @@ export default function HeroMagneticGrid() {
         }
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(217, 119, 87, ${(p.alpha * 0.42).toFixed(3)})`;
+        const pulseRgb = isDarkTheme ? '217, 119, 87' : '184, 77, 43';
+        ctx.strokeStyle = `rgba(${pulseRgb}, ${(p.alpha * (isDarkTheme ? 0.42 : 0.52)).toFixed(3)})`;
         ctx.lineWidth = 1;
         ctx.stroke();
       }
@@ -139,18 +141,19 @@ export default function HeroMagneticGrid() {
         if (vignette <= 0.04) continue;
 
         if (energy > 0.14) {
+          const accentRgb = isDarkTheme ? '217, 119, 87' : '184, 77, 43';
           const alpha = Math.min(0.75, (0.14 + energy * 0.55) * vignette);
           if (activePointer && energy > 0.38) {
             ctx.beginPath();
             ctx.moveTo(n.x, n.y);
             ctx.lineTo(fx, fy);
-            ctx.strokeStyle = `rgba(217, 119, 87, ${(energy * 0.18 * vignette).toFixed(3)})`;
+            ctx.strokeStyle = `rgba(${accentRgb}, ${(energy * 0.18 * vignette).toFixed(3)})`;
             ctx.lineWidth = 0.85;
             ctx.stroke();
           }
 
           const arm = 1.4 + energy * 2.4;
-          ctx.strokeStyle = `rgba(217, 119, 87, ${alpha.toFixed(3)})`;
+          ctx.strokeStyle = `rgba(${accentRgb}, ${alpha.toFixed(3)})`;
           ctx.lineWidth = 1;
           ctx.beginPath();
           ctx.moveTo(n.x - arm, n.y);
@@ -159,7 +162,9 @@ export default function HeroMagneticGrid() {
           ctx.lineTo(n.x, n.y + arm);
           ctx.stroke();
         } else {
-          ctx.fillStyle = `rgba(236, 231, 221, ${(0.095 * vignette).toFixed(3)})`;
+          ctx.fillStyle = isDarkTheme
+            ? `rgba(236, 231, 221, ${(0.095 * vignette).toFixed(3)})`
+            : `rgba(22, 20, 18, ${(0.14 * vignette).toFixed(3)})`;
           ctx.fillRect(n.x - 0.85, n.y - 0.85, 1.7, 1.7);
         }
       }
@@ -280,6 +285,18 @@ export default function HeroMagneticGrid() {
         : null;
     if (section && io) io.observe(section);
 
+    const themeObs =
+      typeof MutationObserver !== 'undefined'
+        ? new MutationObserver(() => {
+            const nextDark = document.documentElement.classList.contains('dark');
+            if (nextDark !== isDarkTheme) {
+              isDarkTheme = nextDark;
+              drawFrame(performance.now());
+            }
+          })
+        : null;
+    themeObs?.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+
     section?.addEventListener('pointermove', onPointerMove, { passive: true });
     section?.addEventListener('pointerdown', onPointerDown, { passive: true });
     section?.addEventListener('pointerleave', onPointerLeave, { passive: true });
@@ -289,6 +306,7 @@ export default function HeroMagneticGrid() {
       stopLoop();
       resizeObs?.disconnect();
       io?.disconnect();
+      themeObs?.disconnect();
       section?.removeEventListener('pointermove', onPointerMove);
       section?.removeEventListener('pointerdown', onPointerDown);
       section?.removeEventListener('pointerleave', onPointerLeave);

@@ -79,6 +79,17 @@ html.stitch-active::-webkit-scrollbar-thumb:hover {
 
 .flat-display {
   font-family: var(--flat-display);
+  text-wrap: balance;
+}
+
+.flat-card h3,
+.flat-card h4 {
+  text-wrap: balance;
+}
+
+.flat-card p,
+.flat-timeline-item p {
+  text-wrap: pretty;
 }
 
 .flat-hero-title {
@@ -979,3 +990,315 @@ html.js-reveal-ready .flat-landing .reveal-init.reveal-from-top:not(.revealed) {
   overflow: hidden;
   min-height: 0;
 }
+
+/* ==========================================================================
+   Warm Cream Editorial Light Mode (html:not(.dark))
+   Dark Mode tokens and appearance above remain 100% untouched.
+   ========================================================================== */
+
+html:not(.dark) {
+  scrollbar-color: rgba(184, 77, 43, 0.45) #f7f3eb;
+}
+
+html:not(.dark)::-webkit-scrollbar-track {
+  background: #f7f3eb;
+}
+
+html:not(.dark)::-webkit-scrollbar-thumb {
+  background: rgba(184, 77, 43, 0.38);
+  border-color: #f7f3eb;
+}
+
+html:not(.dark)::-webkit-scrollbar-thumb:hover {
+  background: rgba(184, 77, 43, 0.65);
+}
+
+html:not(.dark) .flat-landing {
+  --flat-bg: #f7f3eb;
+  --flat-field-warm: #efe9dc;
+  --flat-field-cool: #f3eee3;
+  --flat-surface: #ffffff;
+  --flat-surface-2: #faf7f0;
+  --flat-line: rgba(22, 20, 18, 0.13);
+  --flat-line-strong: rgba(22, 20, 18, 0.22);
+  --flat-ink: #161412;
+  --flat-ink-soft: #44403a;
+  --flat-muted: #5e5850;
+  --flat-accent: #b84d2b;
+  --flat-accent-hover: #9f3f21;
+  --flat-accent-ink: #ffffff;
+  --flat-sage: #4a5d3b;
+}
+
+html:not(.dark) .flat-landing .flat-hero-title,
+html:not(.dark) .flat-landing .flat-section-title,
+html:not(.dark) .flat-landing .text-white {
+  color: #161412;
+}
+
+html:not(.dark) .flat-landing .flat-nav-link.active,
+html:not(.dark) .flat-landing .flat-btn-primary,
+html:not(.dark) .flat-landing [data-theme-inverted="true"] {
+  color: #ffffff;
+}
+
+html:not(.dark) .flat-landing .text-\[\#c2bbb0\] {
+  color: #44403a;
+}
+
+html:not(.dark) .flat-landing .text-\[\#ece7dd\] {
+  color: #161412;
+}
+
+html:not(.dark) .flat-landing .text-\[\#9e978c\] {
+  color: #5e5850;
+}
+
+html:not(.dark) .flat-landing .text-\[\#e6957a\] {
+  color: #b84d2b;
+}
+
+html:not(.dark) .flat-landing .text-\[\#d97757\] {
+  color: #b84d2b;
+}
+
+html:not(.dark) .flat-landing .text-\[\#a3b18a\],
+html:not(.dark) .flat-landing .text-\[\#c5d1ae\] {
+  color: #3f5231;
+}
+
+html:not(.dark) .flat-landing .bg-\[\#0b0a09\] {
+  background-color: #f7f3eb;
+}
+
+html:not(.dark) .flat-landing .bg-\[\#100f0d\] {
+  background-color: #efe9dc;
+}
+
+html:not(.dark) .flat-landing .bg-\[\#121110\] {
+  background-color: #f4efe6;
+}
+
+html:not(.dark) .flat-landing .bg-\[\#171512\] {
+  background-color: #ffffff;
+}
+
+html:not(.dark) .flat-landing .bg-white\/25 {
+  background-color: rgba(22, 20, 18, 0.22);
+}
+
+html:not(.dark) .flat-landing .bg-white\/8,
+html:not(.dark) .flat-landing .bg-white\/6,
+html:not(.dark) .flat-landing .bg-white\/5 {
+  background-color: rgba(22, 20, 18, 0.06);
+}
+
+html:not(.dark) .flat-landing .border-white\/10,
+html:not(.dark) .flat-landing .border-white\/12 {
+  border-color: rgba(22, 20, 18, 0.13);
+}
+
+html:not(.dark) .flat-landing .hover\:text-white:hover {
+  color: #161412;
+}
+
+html:not(.dark) .flat-landing .flat-btn-primary:hover {
+  color: #ffffff;
+}
+
+html:not(.dark) .flat-landing .flat-nav {
+  background: rgba(247, 243, 235, 0.94);
+  border-bottom-color: rgba(22, 20, 18, 0.12);
+}
+
+html:not(.dark) .flat-landing .flat-nav-link:hover {
+  background: rgba(22, 20, 18, 0.065);
+  color: #161412;
+}
+
+html:not(.dark) .flat-landing .flat-nav-link.active:hover {
+  background: var(--flat-accent-hover);
+  color: #ffffff;
+}
+
+html:not(.dark) .flat-landing .flat-card {
+  background: linear-gradient(180deg, #ffffff 0%, #fbf8f1 100%);
+  border-color: rgba(22, 20, 18, 0.12);
+}
+
+html:not(.dark) .flat-landing .flat-card:hover {
+  border-color: rgba(184, 77, 43, 0.5);
+  box-shadow: 0 20px 38px -22px rgba(22, 20, 18, 0.2), 0 0 0 1px rgba(184, 77, 43, 0.14);
+}
+
+html:not(.dark) .flat-landing .flat-tag {
+  background: rgba(22, 20, 18, 0.05);
+  border-color: rgba(22, 20, 18, 0.12);
+  color: #44403a;
+}
+
+html:not(.dark) .flat-landing .flat-tag-interactive:hover {
+  border-color: rgba(184, 77, 43, 0.55);
+  background: rgba(184, 77, 43, 0.11);
+  color: #161412;
+}
+
+html:not(.dark) .flat-landing .flat-chip {
+  background: #ffffff;
+  border-color: rgba(22, 20, 18, 0.14);
+  color: #44403a;
+}
+
+html:not(.dark) .flat-landing .flat-chip.\!bg-\[\#d97757\] {
+  background-color: #b84d2b !important;
+  color: #ffffff !important;
+}
+
+html:not(.dark) .flat-landing .bg-\[\#d97757\] {
+  background-color: #b84d2b;
+  color: #ffffff;
+}
+
+html:not(.dark) .flat-landing .flat-hero-glow {
+  background:
+    radial-gradient(620px 340px at 72% 38%, rgba(184, 77, 43, 0.11), transparent 68%),
+    radial-gradient(520px 300px at 22% 62%, rgba(74, 93, 59, 0.09), transparent 72%);
+}
+
+html:not(.dark) .flat-landing .flat-accent-block {
+  border-color: rgba(184, 77, 43, 0.24);
+  background: linear-gradient(135deg, rgba(184, 77, 43, 0.08), transparent 65%);
+}
+
+html:not(.dark) .flat-landing .flat-input {
+  background: #ffffff;
+  border-color: rgba(22, 20, 18, 0.18);
+  color: #161412;
+}
+
+html:not(.dark) .flat-landing .flat-input::placeholder {
+  color: #6b655c;
+}
+
+html:not(.dark) .flat-landing .flat-input:focus {
+  border-color: #b84d2b;
+  background: #fffdfb;
+}
+
+html:not(.dark) .flat-landing .flat-terminal-island {
+  background: #ffffff;
+  border-color: rgba(22, 20, 18, 0.14);
+}
+
+html:not(.dark) .flat-landing .flat-dialog {
+  background: #faf7f0;
+  border-color: rgba(22, 20, 18, 0.18);
+  color: #161412;
+}
+
+html:not(.dark) .flat-landing .flat-beam,
+html:not(.dark) .flat-landing .flat-deck-progress,
+html:not(.dark) .flat-landing .flat-showcase-rail {
+  background: rgba(22, 20, 18, 0.14);
+}
+
+html:not(.dark) .flat-landing .flat-showcase-watermark::before {
+  color: rgba(184, 77, 43, 0.095);
+}
+
+html:not(.dark) .flat-landing .flat-btn-primary:hover:not(:disabled) {
+  box-shadow: 0 12px 24px -12px rgba(22, 20, 18, 0.35);
+}
+
+html:not(.dark) .flat-landing .flat-btn-ghost:hover:not(:disabled) {
+  border-color: rgba(184, 77, 43, 0.55);
+  background: #efe9dc;
+  color: #161412;
+}
+
+html:not(.dark) .flat-landing footer {
+  background: #efe9dc;
+  border-top-color: rgba(22, 20, 18, 0.13);
+}
+
+html:not(.dark) .stitch-floating-fab-backtotop,
+html:not(.dark) .stitch-floating-fab-terminal {
+  background: #ffffff;
+  border-color: rgba(22, 20, 18, 0.18);
+  color: #161412;
+  box-shadow: 0 12px 28px -12px rgba(22, 20, 18, 0.24);
+}
+
+html:not(.dark) .stitch-floating-fab-backtotop:hover,
+html:not(.dark) .stitch-floating-fab-terminal:hover {
+  background: #faf7f0;
+  border-color: #b84d2b;
+  color: #b84d2b;
+}
+
+html:not(.dark) .stitch-floating-fab-backtotop svg {
+  color: #b84d2b;
+}
+
+html:not(.dark) .flat-landing .text-emerald-200,
+html:not(.dark) .flat-landing .text-emerald-300,
+html:not(.dark) .flat-landing .text-emerald-400 {
+  color: #166534;
+}
+
+html:not(.dark) .flat-landing .text-rose-200,
+html:not(.dark) .flat-landing .text-rose-300 {
+  color: #9f1239;
+}
+
+html:not(.dark) .flat-landing .bg-emerald-500\/10 {
+  background-color: rgba(22, 101, 52, 0.08);
+}
+
+html:not(.dark) .flat-landing .border-emerald-500\/40 {
+  border-color: rgba(22, 101, 52, 0.35);
+}
+
+html:not(.dark) .flat-landing .bg-rose-500\/10 {
+  background-color: rgba(159, 18, 57, 0.08);
+}
+
+html:not(.dark) .flat-landing .border-rose-500\/40 {
+  border-color: rgba(159, 18, 57, 0.35);
+}
+
+html:not(.dark) .flat-landing [data-floating-toolbar="true"] {
+  background: rgba(255, 255, 255, 0.96);
+  border-color: rgba(22, 20, 18, 0.18);
+  box-shadow: 0 20px 44px -16px rgba(22, 20, 18, 0.25);
+}
+
+html:not(.dark) .flat-landing [data-floating-toolbar="true"] .t-stack-item {
+  background: #faf7f0;
+  border-color: rgba(184, 77, 43, 0.5);
+  color: #b84d2b;
+}
+
+html:not(.dark) .flat-landing .\!border-\[\#d97757\]\/75 {
+  border-color: rgba(184, 77, 43, 0.72) !important;
+}
+
+html:not(.dark) .flat-landing [data-cert-pick="idle"] {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(22, 20, 18, 0.22);
+  color: #161412;
+  box-shadow: 0 4px 12px -4px rgba(22, 20, 18, 0.25);
+}
+
+html:not(.dark) .flat-landing [data-cert-pick="idle"]:hover {
+  border-color: #b84d2b;
+  color: #b84d2b;
+}
+
+html:not(.dark) .flat-landing .flat-chip.\!bg-\[\#d97757\],
+html:not(.dark) .flat-landing [data-cert-pick="picked"] {
+  background-color: #b84d2b !important;
+  color: #ffffff !important;
+}
+
+

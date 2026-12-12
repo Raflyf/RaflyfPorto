@@ -453,6 +453,168 @@ textarea:focus-visible,
 
 /* Terminal markdown typography moved to src/styles/terminal-markdown.css (lazy TerminalAI). */
 
+/* ==========================================================================
+   Theme Switch View-Transition (circular radial wipe from toggle coordinates)
+   ========================================================================== */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+  animation: theme-circle-reveal 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes theme-circle-reveal {
+  from {
+    clip-path: circle(0px at var(--theme-tx, 50%) var(--theme-ty, 50%));
+  }
+  to {
+    clip-path: circle(var(--theme-tr, 140vmax) at var(--theme-tx, 50%) var(--theme-ty, 50%));
+  }
+}
+
+html.theme-switching,
+html.theme-switching body,
+html.theme-switching .flat-landing,
+html.theme-switching .dash-flat,
+html.theme-switching .flat-card,
+html.theme-switching .flat-nav {
+  transition: background-color 280ms cubic-bezier(0.22, 1, 0.36, 1), color 240ms ease, border-color 240ms ease;
+}
+
+html:not(.dark),
+html:not(.dark) body {
+  background-color: #f7f3eb;
+  color: #161412;
+  color-scheme: light;
+}
+
+/* ==========================================================================
+   Portable UI Interaction Primitives (Skeleton, Shake, Check, Hold, Toolbar, Empty)
+   ========================================================================== */
+@keyframes t-skel-shimmer {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 0.85; }
+}
+
+.t-skel-bar {
+  background: rgba(236, 231, 221, 0.11);
+  border-radius: 6px;
+  animation: t-skel-shimmer 1.35s ease-in-out infinite;
+}
+
+html:not(.dark) .t-skel-bar {
+  background: rgba(22, 20, 18, 0.09);
+}
+
+@keyframes t-skel-content-in {
+  from {
+    opacity: 0.01;
+    filter: blur(2px);
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.t-skel-reveal {
+  animation: t-skel-content-in 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes t-error-shake {
+  0% { transform: translate3d(0, 0, 0); }
+  20% { transform: translate3d(-6px, 0, 0); }
+  45% { transform: translate3d(6px, 0, 0); }
+  70% { transform: translate3d(-3px, 0, 0); }
+  88% { transform: translate3d(2px, 0, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+.t-input-shake {
+  animation: t-error-shake 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  border-color: rgba(244, 63, 94, 0.78) !important;
+}
+
+@keyframes t-check-pop {
+  0% { opacity: 0; transform: scale(0.75); }
+  65% { opacity: 1; transform: scale(1.08); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.t-success-pop {
+  animation: t-check-pop 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes t-hold-nudge-anim {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  30% { transform: translate3d(-3px, 0, 0); }
+  70% { transform: translate3d(3px, 0, 0); }
+}
+
+.t-hold-nudge {
+  animation: t-hold-nudge-anim 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes t-empty-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.t-empty-enter {
+  animation: t-empty-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes t-toolbar-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.t-floating-toolbar {
+  animation: t-toolbar-rise 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.t-stack-item {
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+}
+
+@keyframes t-icon-swap-in {
+  from {
+    opacity: 0.2;
+    transform: rotate(-35deg) scale(0.76);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+.t-icon-swap {
+  animation: t-icon-swap-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+
 
 
 

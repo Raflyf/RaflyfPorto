@@ -16,19 +16,23 @@ import {
   MapPin,
   Menu,
   MessageSquare,
+  Moon,
   Pause,
   Play,
   Plus,
   Send,
   Star,
+  Sun,
   Terminal,
   X,
 } from 'lucide-react';
 import { Link } from '../lib/router.tsx';
 import { useLanguage } from '../context/LanguageContext.tsx';
+import { useTheme } from '../context/ThemeContext.tsx';
 import { telemetry } from '../lib/telemetry.ts';
 import { subscribeScrollSpyDeferred } from '../lib/scroll-spy.ts';
 import { smoothScrollTo } from '../lib/smooth-scroll.ts';
+import { spawnMicroParticles } from '../lib/micro-particles.ts';
 import {
   CERTIFICATES_DATA,
   DEVELOPER_PROFILE,
@@ -193,6 +197,7 @@ function LiveClock() {
 
 function FlatNav() {
   const { language, toggleLanguage, t } = useLanguage();
+  const { isDark, toggleTheme } = useTheme();
   const [activeSection, setActiveSection] = useState('hero');
   const [mobileOpen, setMobileOpen] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -226,10 +231,11 @@ function FlatNav() {
     scrollToId(id);
   };
 
-  const copyEmail = () => {
+  const copyEmail = (originEl?: HTMLElement | null) => {
     void copyTextSafe(DEVELOPER_PROFILE.email).then((ok) => {
       if (!ok) return;
       setCopied(true);
+      spawnMicroParticles(originEl);
       telemetry.logEvent('email_copy', 'navbar_copy_email', 'Salin Email dari Navigasi');
       window.setTimeout(() => setCopied(false), 2000);
     });
@@ -287,6 +293,17 @@ function FlatNav() {
             </Link>
             <button
               type="button"
+              onClick={toggleTheme}
+              className="flat-nav-iconbtn !px-0"
+              aria-label={isDark ? t('nav.lightMode') : t('nav.darkMode')}
+              title={isDark ? t('nav.lightMode') : t('nav.darkMode')}
+            >
+              <span key={isDark ? 'sun' : 'moon'} className="t-icon-swap inline-flex items-center justify-center">
+                {isDark ? <Sun className="h-4 w-4 text-[#e6957a]" aria-hidden="true" /> : <Moon className="h-4 w-4 text-[#b84d2b]" aria-hidden="true" />}
+              </span>
+            </button>
+            <button
+              type="button"
               onClick={toggleLanguage}
               className="flat-nav-iconbtn"
               aria-label={t('nav.switchLanguage')}
@@ -297,12 +314,12 @@ function FlatNav() {
             </button>
             <button
               type="button"
-              onClick={copyEmail}
+              onClick={(e) => copyEmail(e.currentTarget)}
               className="flat-nav-iconbtn flat-hide-sm"
               aria-label={copied ? t('contact.copied') : t('contact.copyEmail')}
               title={copied ? t('contact.copied') : t('contact.copyEmail')}
             >
-              {copied ? <Check className="h-4 w-4 text-emerald-400" aria-hidden="true" /> : <Mail className="h-4 w-4" aria-hidden="true" />}
+              {copied ? <Check className="h-4 w-4 text-emerald-400 t-success-pop" aria-hidden="true" /> : <Mail className="h-4 w-4" aria-hidden="true" />}
             </button>
             <a
               href="#contact"
@@ -366,15 +383,23 @@ function FlatNav() {
               </Link>
               <button
                 type="button"
-                onClick={() => {
-                  copyEmail();
+                onClick={(e) => {
+                  copyEmail(e.currentTarget);
                 }}
                 className="flat-btn-ghost !px-3 !py-2.5 text-xs"
               >
-                {copied ? <Check className="h-4 w-4 text-emerald-400" aria-hidden="true" /> : <Mail className="h-4 w-4 text-[#d97757]" aria-hidden="true" />}
+                {copied ? <Check className="h-4 w-4 text-emerald-400 t-success-pop" aria-hidden="true" /> : <Mail className="h-4 w-4 text-[#d97757]" aria-hidden="true" />}
                 {copied ? t('contact.copied') : t('contact.copyEmail')}
               </button>
             </div>
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="flat-btn-ghost mt-2 w-full !py-2 text-xs"
+            >
+              {isDark ? <Sun className="h-4 w-4 text-[#d97757]" aria-hidden="true" /> : <Moon className="h-4 w-4 text-[#b84d2b]" aria-hidden="true" />}
+              <span>{isDark ? t('nav.lightMode') : t('nav.darkMode')}</span>
+            </button>
 
             <a
               href="#contact"
@@ -407,6 +432,7 @@ function HeroDeck({
   const [hoverPaused, setHoverPaused] = useState(false);
   const [focusPaused, setFocusPaused] = useState(false);
   const [tabHidden, setTabHidden] = useState(() => (typeof document !== 'undefined' ? document.hidden : false));
+  const deckTouchStartXRef = useRef<number | null>(null);
   const isPaused = manualPaused || hoverPaused || focusPaused || tabHidden;
   const project = projects[index] ?? projects[0];
 
@@ -448,6 +474,20 @@ function HeroDeck({
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
           setFocusPaused(false);
+        }
+      }}
+      onTouchStart={(e) => {
+        deckTouchStartXRef.current = e.touches[0]?.clientX ?? null;
+      }}
+      onTouchEnd={(e) => {
+        const startX = deckTouchStartXRef.current;
+        deckTouchStartXRef.current = null;
+        if (startX === null || projects.length <= 1) return;
+        const endX = e.changedTouches[0]?.clientX ?? startX;
+        const dx = endX - startX;
+        if (Math.abs(dx) > 44) {
+          if (dx < 0) next();
+          else prev();
         }
       }}
     >
@@ -1051,11 +1091,15 @@ function CertificatesSection({ language }: { language: string }) {
   const certificates = useMemo(() => getCertificatesData(language as 'id' | 'en'), [language]);
   const [filter, setFilter] = useState('all');
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [shortlistIds, setShortlistIds] = useState<string[]>([]);
   const [pageIndex, setPageIndex] = useState(0);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
+  const [railElasticX, setRailElasticX] = useState(0);
+  const [isRailDragging, setIsRailDragging] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const certRailRef = useRef<HTMLDivElement>(null);
+  const dlgTouchStartXRef = useRef<number | null>(null);
   const railDragRef = useRef<{ active: boolean; startX: number; scrollLeft: number; moved: boolean }>({
     active: false,
     startX: 0,
@@ -1067,6 +1111,18 @@ function CertificatesSection({ language }: { language: string }) {
     () => (selectedId ? certificates.find((c) => c.id === selectedId) ?? null : null),
     [certificates, selectedId],
   );
+  const shortlistCerts = useMemo(
+    () => shortlistIds.map((id) => certificates.find((c) => c.id === id)).filter((c): c is Certificate => Boolean(c)),
+    [certificates, shortlistIds],
+  );
+
+  const toggleShortlist = (certId: string, originEl?: HTMLElement | null) => {
+    setShortlistIds((prev) => {
+      const exists = prev.includes(certId);
+      if (!exists) spawnMicroParticles(originEl, true);
+      return exists ? prev.filter((id) => id !== certId) : [...prev, certId];
+    });
+  };
 
   const filteredCerts = useMemo(
     () =>
@@ -1193,104 +1249,225 @@ function CertificatesSection({ language }: { language: string }) {
           </div>
         </div>
 
-        <div
-          ref={certRailRef}
-          className="flat-cert-rail flex gap-5 overflow-x-auto pb-2"
-          onPointerDown={(e) => {
-            if (e.button !== 0 || !certRailRef.current) return;
-            railDragRef.current = {
-              active: true,
-              startX: e.clientX,
-              scrollLeft: certRailRef.current.scrollLeft,
-              moved: false,
-            };
-            certRailRef.current.classList.add('dragging');
-          }}
-          onPointerMove={(e) => {
-            if (!railDragRef.current.active || !certRailRef.current) return;
-            const dx = e.clientX - railDragRef.current.startX;
-            if (Math.abs(dx) > 6) railDragRef.current.moved = true;
-            if (railDragRef.current.moved) {
-              certRailRef.current.scrollLeft = railDragRef.current.scrollLeft - dx * 1.15;
-            }
-          }}
-          onPointerUp={() => {
-            railDragRef.current.active = false;
-            certRailRef.current?.classList.remove('dragging');
-          }}
-          onPointerCancel={() => {
-            railDragRef.current.active = false;
-            certRailRef.current?.classList.remove('dragging');
-          }}
-          onPointerLeave={() => {
-            if (!railDragRef.current.active) return;
-            railDragRef.current.active = false;
-            certRailRef.current?.classList.remove('dragging');
-          }}
-          onClickCapture={(e) => {
-            if (railDragRef.current.moved) {
-              e.preventDefault();
-              e.stopPropagation();
-              railDragRef.current.moved = false;
-            }
-          }}
-        >
-          {filteredCerts.map((cert, index) => (
-            <Reveal
-              key={cert.id}
-              delay={(index % 3) * 0.05}
-              data-tilt="true"
-              className="flat-card flat-spotlight flat-cert-card group flex w-[300px] shrink-0 flex-col p-5 sm:w-[340px]"
-            >
-              <button
-                type="button"
-                onClick={() => openCert(cert)}
-                className="relative block h-44 w-full overflow-hidden rounded-md bg-[#100f0d] cursor-pointer"
-                aria-label={`${t('certificates.previewTitle')} ${cert.title}`}
-              >
-                {cert.imageUrl ? (
-                  <img
-                    src={toCertThumbUrl(cert.imageUrl)}
-                    alt=""
-                    width={640}
-                    height={352}
-                    loading="lazy"
-                    decoding="async"
-                    onError={(e) => {
-                      if (!e.currentTarget.dataset.fallback) {
-                        e.currentTarget.dataset.fallback = '1';
-                        e.currentTarget.src = normalizePublicAssetUrl(cert.imageUrl);
-                      }
-                    }}
-                    className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
-                  />
-                ) : (
-                  <span className="flex h-full items-center justify-center text-[#9e978c]">
-                    <Award className="h-10 w-10" aria-hidden="true" />
-                  </span>
-                )}
-              </button>
-              <div className="flex flex-1 flex-col pt-5">
-                <span className="text-xs font-semibold uppercase tracking-wider text-[#e6957a]">
-                  {cert.categoryLabel}
-                </span>
-                <h3 className="mt-2 text-base font-bold leading-snug text-white">{cert.title}</h3>
-                <p className="mt-2 text-sm text-[#9e978c]">
-                  {cert.issuer} - {cert.date}
-                </p>
-                <button
-                  type="button"
-                  onClick={() => openCert(cert)}
-                  className="flat-btn-ghost mt-auto !min-h-10 !px-4 !py-2 pt-2 text-xs"
-                  style={{ marginTop: '1.25rem' }}
+        <div className="overflow-hidden">
+          <div
+            ref={certRailRef}
+            className="flat-cert-rail flex gap-5 overflow-x-auto pb-2"
+            style={{
+              transform: railElasticX !== 0 ? `translate3d(${railElasticX.toFixed(1)}px, 0, 0)` : undefined,
+              transition: isRailDragging ? 'none' : 'transform 360ms cubic-bezier(0.22, 1, 0.36, 1)',
+            }}
+            onPointerDown={(e) => {
+              if (e.button !== 0 || !certRailRef.current) return;
+              railDragRef.current = {
+                active: true,
+                startX: e.clientX,
+                scrollLeft: certRailRef.current.scrollLeft,
+                moved: false,
+              };
+              setIsRailDragging(true);
+              certRailRef.current.classList.add('dragging');
+            }}
+            onPointerMove={(e) => {
+              if (!railDragRef.current.active || !certRailRef.current) return;
+              const rail = certRailRef.current;
+              const dx = e.clientX - railDragRef.current.startX;
+              if (Math.abs(dx) > 6) railDragRef.current.moved = true;
+              if (railDragRef.current.moved) {
+                const maxScroll = Math.max(0, rail.scrollWidth - rail.clientWidth);
+                const nextScroll = railDragRef.current.scrollLeft - dx * 1.15;
+                if (nextScroll < 0) {
+                  rail.scrollLeft = 0;
+                  setRailElasticX(Math.min(40, Math.abs(nextScroll) * 0.28));
+                } else if (nextScroll > maxScroll) {
+                  rail.scrollLeft = maxScroll;
+                  setRailElasticX(-Math.min(40, (nextScroll - maxScroll) * 0.28));
+                } else {
+                  rail.scrollLeft = nextScroll;
+                  if (railElasticX !== 0) setRailElasticX(0);
+                }
+              }
+            }}
+            onPointerUp={() => {
+              railDragRef.current.active = false;
+              setIsRailDragging(false);
+              setRailElasticX(0);
+              certRailRef.current?.classList.remove('dragging');
+            }}
+            onPointerCancel={() => {
+              railDragRef.current.active = false;
+              setIsRailDragging(false);
+              setRailElasticX(0);
+              certRailRef.current?.classList.remove('dragging');
+            }}
+            onPointerLeave={() => {
+              if (!railDragRef.current.active) return;
+              railDragRef.current.active = false;
+              setIsRailDragging(false);
+              setRailElasticX(0);
+              certRailRef.current?.classList.remove('dragging');
+            }}
+            onClickCapture={(e) => {
+              if (railDragRef.current.moved) {
+                e.preventDefault();
+                e.stopPropagation();
+                railDragRef.current.moved = false;
+              }
+            }}
+          >
+            {filteredCerts.map((cert, index) => {
+              const isPicked = shortlistIds.includes(cert.id);
+              return (
+                <Reveal
+                  key={cert.id}
+                  delay={(index % 3) * 0.05}
+                  data-tilt="true"
+                  className={`flat-card flat-spotlight flat-cert-card group flex w-[300px] shrink-0 flex-col p-5 sm:w-[340px] ${
+                    isPicked ? '!border-[#d97757]/75' : ''
+                  }`}
                 >
-                  {t('certificates.previewTitle')}
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </button>
-              </div>
-            </Reveal>
-          ))}
+                  <div className="relative">
+                    <button
+                      type="button"
+                      onClick={() => openCert(cert)}
+                      className="relative block h-44 w-full overflow-hidden rounded-md bg-[#100f0d] cursor-pointer"
+                      aria-label={`${t('certificates.previewTitle')} ${cert.title}`}
+                    >
+                      {cert.imageUrl ? (
+                        <img
+                          src={toCertThumbUrl(cert.imageUrl)}
+                          alt=""
+                          width={640}
+                          height={352}
+                          loading="lazy"
+                          decoding="async"
+                          onError={(e) => {
+                            if (!e.currentTarget.dataset.fallback) {
+                              e.currentTarget.dataset.fallback = '1';
+                              e.currentTarget.src = normalizePublicAssetUrl(cert.imageUrl);
+                            }
+                          }}
+                          className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                        />
+                      ) : (
+                        <span className="flex h-full items-center justify-center text-[#9e978c]">
+                          <Award className="h-10 w-10" aria-hidden="true" />
+                        </span>
+                      )}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        toggleShortlist(cert.id, e.currentTarget);
+                      }}
+                      aria-pressed={isPicked}
+                      aria-label={
+                        isPicked
+                          ? language === 'id'
+                            ? `Hapus ${cert.title} dari pilihan`
+                            : `Remove ${cert.title} from selection`
+                          : language === 'id'
+                            ? `Pilih ${cert.title} untuk dilampirkan`
+                            : `Select ${cert.title} to attach`
+                      }
+                      className={`absolute right-2.5 top-2.5 z-10 inline-flex min-h-8 items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold transition-all cursor-pointer ${
+                        isPicked
+                          ? 'bg-[#d97757] text-[#1a0c06] shadow-md'
+                          : 'border border-white/20 bg-black/70 text-[#ece7dd] hover:border-[#d97757] hover:text-white'
+                      }`}
+                      data-cert-pick={isPicked ? 'picked' : 'idle'}
+                      data-theme-inverted={isPicked ? 'true' : undefined}
+                    >
+                      {isPicked ? <Check className="h-3 w-3 t-success-pop" aria-hidden="true" /> : <Plus className="h-3 w-3" aria-hidden="true" />}
+                      <span>{isPicked ? (language === 'id' ? 'Dipilih' : 'Picked') : (language === 'id' ? 'Pilih' : 'Pick')}</span>
+                    </button>
+                  </div>
+                  <div className="flex flex-1 flex-col pt-5">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-[#e6957a]">
+                      {cert.categoryLabel}
+                    </span>
+                    <h3 className="mt-2 text-base font-bold leading-snug text-white">{cert.title}</h3>
+                    <p className="mt-2 text-sm text-[#9e978c]">
+                      {cert.issuer} - {cert.date}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => openCert(cert)}
+                      className="flat-btn-ghost mt-auto !min-h-10 !px-4 !py-2 pt-2 text-xs"
+                      style={{ marginTop: '1.25rem' }}
+                    >
+                      {t('certificates.previewTitle')}
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </button>
+                  </div>
+                </Reveal>
+              );
+            })}
+          </div>
         </div>
+
+        {shortlistCerts.length > 0 && (
+          <div
+            data-floating-toolbar="true"
+            role="region"
+            aria-label={language === 'id' ? 'Toolbar pilihan sertifikat' : 'Selected credentials toolbar'}
+            className="t-floating-toolbar fixed bottom-5 left-1/2 z-40 flex max-w-[94vw] -translate-x-1/2 items-center gap-3 rounded-full border border-white/15 bg-[#171512]/96 px-3.5 py-2 shadow-2xl"
+          >
+            {/* Multi-selection card stacking */}
+            <div className="flex items-center pl-1" aria-hidden="true">
+              {shortlistCerts.slice(-4).map((item, stackIdx, arr) => {
+                const offsetFromTop = arr.length - 1 - stackIdx;
+                const rot = offsetFromTop === 0 ? 0 : offsetFromTop % 2 === 1 ? -5 : 4;
+                return (
+                  <div
+                    key={item.id}
+                    className="t-stack-item flex h-8 w-8 items-center justify-center rounded-md border border-[#d97757]/55 bg-[#201d1a] text-[10px] font-bold text-[#e6957a] shadow-sm"
+                    style={{
+                      marginLeft: stackIdx === 0 ? 0 : '-12px',
+                      transform: `translate3d(0, ${offsetFromTop * -1}px, 0) rotate(${rot}deg) scale(${1 - offsetFromTop * 0.04})`,
+                      zIndex: stackIdx + 1,
+                    }}
+                    title={item.title}
+                  >
+                    {item.issuer.slice(0, 2).toUpperCase()}
+                  </div>
+                );
+              })}
+            </div>
+
+            <span className="whitespace-nowrap font-mono text-xs font-semibold text-white">
+              {shortlistCerts.length} {language === 'id' ? 'sertifikat' : 'picked'}
+            </span>
+
+            <button
+              type="button"
+              onClick={() => {
+                const titles = shortlistCerts.map((c) => `- ${c.title} (${c.issuer})`).join('\n');
+                const note =
+                  language === 'id'
+                    ? `Halo Rafly, saya tertarik berdiskusi terkait kredensial berikut:\n${titles}`
+                    : `Hi Rafly, I would like to connect regarding these credentials:\n${titles}`;
+                window.dispatchEvent(new CustomEvent('portfolio:prefill-contact', { detail: { message: note } }));
+                scrollToId('contact');
+              }}
+              className="flat-btn-primary !min-h-8 !px-3.5 !py-1 text-xs"
+            >
+              <span>{language === 'id' ? 'Lampirkan ke Kontak' : 'Attach to Contact'}</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setShortlistIds([])}
+              aria-label={language === 'id' ? 'Bersihkan pilihan' : 'Clear selection'}
+              className="flat-nav-iconbtn !h-8 !min-w-8 !px-0"
+              title={language === 'id' ? 'Bersihkan pilihan' : 'Clear selection'}
+            >
+              <X className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          </div>
+        )}
 
         <dialog
           ref={dialogRef}
@@ -1314,7 +1491,24 @@ function CertificatesSection({ language }: { language: string }) {
         >
           {selected && (
             <div className="grid max-h-[88dvh] overflow-y-auto md:grid-cols-12 md:overflow-hidden">
-              <div className="relative flex items-center justify-center bg-[#0b0a09] p-4 sm:p-6 md:col-span-7">
+              <div
+                className="relative flex items-center justify-center bg-[#0b0a09] p-4 sm:p-6 md:col-span-7"
+                onTouchStart={(e) => {
+                  dlgTouchStartXRef.current = e.touches[0]?.clientX ?? null;
+                }}
+                onTouchEnd={(e) => {
+                  const startX = dlgTouchStartXRef.current;
+                  dlgTouchStartXRef.current = null;
+                  if (startX === null || pages.length <= 1) return;
+                  const endX = e.changedTouches[0]?.clientX ?? startX;
+                  const dx = endX - startX;
+                  if (Math.abs(dx) > 40) {
+                    setPageIndex((value) =>
+                      dx < 0 ? (value + 1) % pages.length : (value - 1 + pages.length) % pages.length,
+                    );
+                  }
+                }}
+              >
                 {pages[pageIndex] && (
                   <img
                     src={pages[pageIndex]}
@@ -1420,24 +1614,48 @@ function FlatContact() {
   const { language, t } = useLanguage();
   const [copied, setCopied] = useState(false);
   const [formState, setFormState] = useState({ name: '', email: '', message: '', _honeypot: '' });
+  const [fieldErrors, setFieldErrors] = useState<{ name?: boolean; email?: boolean; message?: boolean }>({});
+  const [shakeKey, setShakeKey] = useState(0);
   const [status, setStatus] = useState<{ type: string; message: string; waUrl?: string }>({
     type: '',
     message: '',
     waUrl: '',
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const submitBtnRef = useRef<HTMLButtonElement>(null);
+  const messageInputRef = useRef<HTMLTextAreaElement>(null);
 
-  const handleCopyEmail = () => {
+  useEffect(() => {
+    const onPrefill = (e: Event) => {
+      const detail = (e as CustomEvent<{ message?: string }>).detail;
+      if (!detail?.message) return;
+      setFormState((prev) => ({
+        ...prev,
+        message: prev.message.trim() ? `${prev.message.trim()}\n\n${detail.message}` : detail.message!,
+      }));
+      setFieldErrors((prev) => ({ ...prev, message: false }));
+      window.setTimeout(() => messageInputRef.current?.focus({ preventScroll: true }), 420);
+    };
+    window.addEventListener('portfolio:prefill-contact', onPrefill);
+    return () => window.removeEventListener('portfolio:prefill-contact', onPrefill);
+  }, []);
+
+  const handleCopyEmail = (originEl?: HTMLElement | null) => {
     void copyTextSafe(DEVELOPER_PROFILE.email).then((ok) => {
       if (!ok) return;
       setCopied(true);
+      spawnMicroParticles(originEl);
       telemetry.logEvent('email_copy', 'contact_copy_email', 'Salin Email dari Kontak');
       window.setTimeout(() => setCopied(false), 2500);
     });
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormState((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+    const fieldName = e.target.name;
+    setFormState((prev) => ({ ...prev, [fieldName]: e.target.value }));
+    if (fieldName === 'name' || fieldName === 'email' || fieldName === 'message') {
+      setFieldErrors((prev) => (prev[fieldName] ? { ...prev, [fieldName]: false } : prev));
+    }
     if (status.message) setStatus({ type: '', message: '', waUrl: '' });
   };
 
@@ -1446,14 +1664,22 @@ function FlatContact() {
     if (formState._honeypot) return;
     const { name, email, message } = formState;
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!name.trim() || !email.trim() || !message.trim()) {
+    const missingName = !name.trim();
+    const missingEmail = !email.trim();
+    const missingMsg = !message.trim();
+    if (missingName || missingEmail || missingMsg) {
+      setFieldErrors({ name: missingName, email: missingEmail, message: missingMsg });
+      setShakeKey((k) => k + 1);
       setStatus({ type: 'error', message: t('contact.errorRequired') });
       return;
     }
     if (!emailPattern.test(email.trim())) {
+      setFieldErrors({ email: true });
+      setShakeKey((k) => k + 1);
       setStatus({ type: 'error', message: t('contact.errorEmail') });
       return;
     }
+    setFieldErrors({});
     let lastSubmit: string | null = null;
     try {
       lastSubmit = localStorage.getItem('portfolio_last_submit');
@@ -1510,6 +1736,7 @@ function FlatContact() {
         try {
           localStorage.setItem('portfolio_last_submit', Date.now().toString());
         } catch {}
+        spawnMicroParticles(submitBtnRef.current);
         telemetry.logEvent('contact_submit', 'contact_form', 'Kirim Formulir Pesan Kontak');
         setStatus({ type: 'success', message: t('contact.successMsg'), waUrl });
         setFormState({ name: '', email: '', message: '', _honeypot: '' });
@@ -1550,9 +1777,9 @@ function FlatContact() {
       label: t('contact.emailDirect'),
       value: DEVELOPER_PROFILE.email,
       action: (
-        <button type="button" onClick={handleCopyEmail} className="flat-btn-ghost w-full !min-h-10 !py-2 text-xs">
+        <button type="button" onClick={(e) => handleCopyEmail(e.currentTarget)} className="flat-btn-ghost w-full !min-h-10 !py-2 text-xs">
           {copied ? (
-            <Check className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
+            <Check className="h-3.5 w-3.5 text-emerald-400 t-success-pop" aria-hidden="true" />
           ) : (
             <Copy className="h-3.5 w-3.5 text-[#d97757]" aria-hidden="true" />
           )}
@@ -1655,29 +1882,41 @@ function FlatContact() {
                     {t('contact.formName')}
                   </label>
                   <input
+                    key={`name-${fieldErrors.name ? shakeKey : 0}`}
                     id="flat-contact-name"
                     type="text"
                     name="name"
                     required
+                    aria-invalid={fieldErrors.name || undefined}
                     value={formState.name}
                     onChange={handleChange}
                     placeholder={t('contact.formNamePlaceholder')}
-                    className="flat-input"
+                    className={`flat-input ${fieldErrors.name ? 't-input-shake' : ''}`}
                   />
                 </div>
                 <div className="space-y-2">
-                  <label htmlFor="flat-contact-email" className="block text-xs font-semibold uppercase tracking-wider text-[#c2bbb0]">
-                    {t('contact.formEmail')}
-                  </label>
+                  <div className="flex items-center justify-between gap-2">
+                    <label htmlFor="flat-contact-email" className="block text-xs font-semibold uppercase tracking-wider text-[#c2bbb0]">
+                      {t('contact.formEmail')}
+                    </label>
+                    {/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formState.email.trim()) && (
+                      <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-400 t-success-pop">
+                        <Check className="h-3 w-3" aria-hidden="true" />
+                        <span>Valid</span>
+                      </span>
+                    )}
+                  </div>
                   <input
+                    key={`email-${fieldErrors.email ? shakeKey : 0}`}
                     id="flat-contact-email"
                     type="email"
                     name="email"
                     required
+                    aria-invalid={fieldErrors.email || undefined}
                     value={formState.email}
                     onChange={handleChange}
                     placeholder={t('contact.formEmailPlaceholder')}
-                    className="flat-input"
+                    className={`flat-input ${fieldErrors.email ? 't-input-shake' : ''}`}
                   />
                 </div>
               </div>
@@ -1686,19 +1925,22 @@ function FlatContact() {
                   {t('contact.formMessage')}
                 </label>
                 <textarea
+                  ref={messageInputRef}
+                  key={`msg-${fieldErrors.message ? shakeKey : 0}`}
                   id="flat-contact-message"
                   name="message"
                   required
+                  aria-invalid={fieldErrors.message || undefined}
                   rows={5}
                   value={formState.message}
                   onChange={handleChange}
                   placeholder={t('contact.formMessagePlaceholder')}
-                  className="flat-input resize-y"
+                  className={`flat-input resize-y ${fieldErrors.message ? 't-input-shake' : ''}`}
                 />
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-4">
-                <button type="submit" disabled={isSubmitting} className="flat-btn-primary w-full sm:w-auto" data-magnetic="true">
+                <button ref={submitBtnRef} type="submit" disabled={isSubmitting} className="flat-btn-primary w-full sm:w-auto" data-magnetic="true">
                   <Send className="h-4 w-4" aria-hidden="true" />
                   {isSubmitting ? t('contact.sending') : t('contact.sendBtn')}
                 </button>
@@ -1708,14 +1950,14 @@ function FlatContact() {
               {status.message && (
                 <div
                   role="status"
-                  className={`flex items-start gap-3 rounded-md border p-4 text-sm leading-relaxed ${
+                  className={`t-empty-enter flex items-start gap-3 rounded-md border p-4 text-sm leading-relaxed ${
                     status.type === 'success'
                       ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-200'
                       : 'border-rose-500/40 bg-rose-500/10 text-rose-200'
                   }`}
                 >
                   {status.type === 'success' ? (
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-300" aria-hidden="true" />
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-300 t-success-pop" aria-hidden="true" />
                   ) : (
                     <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-300" aria-hidden="true" />
                   )}
@@ -2115,17 +2357,63 @@ export default function FlatLanding() {
       if (tilted && !(related && tilted.contains(related))) resetTilt();
     };
 
+    const footerEl = root.querySelector<HTMLElement>('footer');
+    let edgeStretch = 0;
+    let edgeTarget: HTMLElement | null = null;
+    let edgeTimer = 0;
+
+    const releaseEdgeOverscroll = () => {
+      if (!edgeTarget) return;
+      const releasing = edgeTarget;
+      releasing.style.transition = 'transform 340ms cubic-bezier(0.22, 1, 0.36, 1)';
+      releasing.style.transform = '';
+      window.setTimeout(() => {
+        releasing.style.transition = '';
+      }, 360);
+      edgeStretch = 0;
+      edgeTarget = null;
+    };
+
+    const onEdgeWheel = (e: WheelEvent) => {
+      if (document.hidden || e.ctrlKey) return;
+      const curY = window.scrollY || 0;
+      const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      let nextEl: HTMLElement | null = null;
+      let delta = 0;
+      if (curY <= 1 && e.deltaY < 0 && heroSec) {
+        nextEl = heroSec;
+        delta = Math.min(18, Math.max(2, -e.deltaY * 0.14));
+      } else if (curY >= maxY - 2 && e.deltaY > 0 && footerEl) {
+        nextEl = footerEl;
+        delta = -Math.min(16, Math.max(2, e.deltaY * 0.12));
+      } else {
+        if (edgeTarget) releaseEdgeOverscroll();
+        return;
+      }
+
+      if (edgeTarget && edgeTarget !== nextEl) releaseEdgeOverscroll();
+      edgeTarget = nextEl;
+      edgeStretch = Math.max(-18, Math.min(18, edgeStretch * 0.72 + delta));
+      edgeTarget.style.transition = 'transform 70ms ease-out';
+      edgeTarget.style.transform = `translate3d(0, ${edgeStretch.toFixed(1)}px, 0)`;
+      if (edgeTimer) window.clearTimeout(edgeTimer);
+      edgeTimer = window.setTimeout(releaseEdgeOverscroll, 160);
+    };
+
     root.addEventListener('pointermove', onPointerMove, { passive: true });
     root.addEventListener('pointerout', onPointerOut, { passive: true });
+    window.addEventListener('wheel', onEdgeWheel, { passive: true });
     return () => {
       if (scrollRaf) cancelAnimationFrame(scrollRaf);
       if (marqueeRaf) cancelAnimationFrame(marqueeRaf);
       if (pointerRaf) cancelAnimationFrame(pointerRaf);
+      if (edgeTimer) window.clearTimeout(edgeTimer);
       marqueeObserver?.disconnect();
       marqueeBand?.removeEventListener('pointerenter', onMarqueeEnter);
       marqueeBand?.removeEventListener('pointerleave', onMarqueeLeave);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
+      window.removeEventListener('wheel', onEdgeWheel);
       root.removeEventListener('pointermove', onPointerMove);
       root.removeEventListener('pointerout', onPointerOut);
       document.removeEventListener('visibilitychange', onVisibility);

@@ -2,8 +2,10 @@ import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from '../lib/router.tsx';
 import { useLanguage } from '../context/LanguageContext.tsx';
+import { useTheme } from '../context/ThemeContext.tsx';
 import { telemetry } from '../lib/telemetry';
 import { smoothScrollTo } from '../lib/smooth-scroll.ts';
+import HoldConfirmButton from '../components/ui/HoldConfirmButton.tsx';
 import {
   Lock,
   ArrowRight,
@@ -34,7 +36,10 @@ import {
   Sparkles,
   Smartphone,
   Monitor,
-  Tablet
+  Tablet,
+  Sun,
+  Moon,
+  X
 } from 'lucide-react';
 import {
   Chart as ChartJS,
@@ -515,12 +520,16 @@ const alwaysShowDataLabelPlugin: DataLabelPlugin = {
 
 export default function Dashboard({ isStitch = true } = {}) {
   const { language, setLanguage, toggleLanguage, t } = useLanguage();
+  const { isDark, toggleTheme } = useTheme();
 
   const [isAuthenticated, setIsAuthenticated] = useState(() => typeof window !== 'undefined' && Boolean(storedAdminSession()));
   const [pinInput, setPinInput] = useState('');
   const [authError, setAuthError] = useState('');
   const [authNotice, setAuthNotice] = useState('');
   const [lockoutSeconds, setLockoutSeconds] = useState(0);
+  const [pinShakeKey, setPinShakeKey] = useState(0);
+  const [otpShakeKey, setOtpShakeKey] = useState(0);
+  const [selectedEventKeys, setSelectedEventKeys] = useState<string[]>([]);
 
   // Modals State
   const [isForgotPinOpen, setIsForgotPinOpen] = useState(false);
@@ -843,7 +852,11 @@ export default function Dashboard({ isStitch = true } = {}) {
   const handleLogin = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (lockoutSeconds > 0 || (typeof isLoggingIn === 'boolean' && isLoggingIn)) return;
-    if (!/^\d{4,8}$/.test(pinInput)) { setAuthError('PIN harus 4-8 digit angka.'); return; }
+    if (!/^\d{4,8}$/.test(pinInput)) {
+      setAuthError('PIN harus 4-8 digit angka.');
+      if (typeof setPinShakeKey === 'function') setPinShakeKey((k) => k + 1);
+      return;
+    }
     const generation = authGenerationRef.current;
     if (typeof setIsLoggingIn === 'function') setIsLoggingIn(true);
     if (typeof setAuthNotice === 'function') setAuthNotice('');
@@ -858,6 +871,7 @@ export default function Dashboard({ isStitch = true } = {}) {
           || !Number.isSafeInteger(data.expires_at) || data.expires_at <= Date.now()) {
         if (res.status === 429) setLockoutSeconds(Math.max(1, Number(data?.retry_after_seconds) || 60));
         setAuthError(data?.message || 'Autentikasi gagal. Coba lagi.');
+        if (typeof setPinShakeKey === 'function') setPinShakeKey((k) => k + 1);
         return;
       }
       sessionStorage.setItem(SESSION_AUTH_KEY, JSON.stringify({ auth: true, session_token: data.session_token, expires_at: data.expires_at }));
@@ -867,7 +881,10 @@ export default function Dashboard({ isStitch = true } = {}) {
       setAuthError('');
       setLockoutSeconds(0);
     } catch {
-      if (mountedRef.current) setAuthError('Layanan autentikasi tidak tersedia. Coba lagi.');
+      if (mountedRef.current) {
+        setAuthError('Layanan autentikasi tidak tersedia. Coba lagi.');
+        if (typeof setPinShakeKey === 'function') setPinShakeKey((k) => k + 1);
+      }
     } finally {
       if (mountedRef.current && typeof setIsLoggingIn === 'function') setIsLoggingIn(false);
     }
@@ -951,6 +968,7 @@ export default function Dashboard({ isStitch = true } = {}) {
     setOtpMessage('');
     if (!/^\d{4,8}$/.test(newPinInput) || !/^\d{6}$/.test(otpInput)) {
       setOtpMessage(language === 'en' ? 'OTP must be 6 digits and new PIN 4-8 digits.' : 'OTP harus 6 digit dan PIN baru 4-8 digit angka.');
+      setOtpShakeKey((k) => k + 1);
       setOtpLoading(false);
       return;
     }
@@ -970,9 +988,13 @@ export default function Dashboard({ isStitch = true } = {}) {
         setAuthNotice(language === 'en' ? 'Master PIN reset. Sign in with your new PIN.' : 'Master PIN berhasil direset. Silakan masuk dengan PIN baru.');
       } else {
         setOtpMessage(data?.message || data?.error || (language === 'en' ? 'Invalid or expired OTP code.' : 'Kode OTP salah atau kedaluwarsa.'));
+        setOtpShakeKey((k) => k + 1);
       }
     } catch {
-      if (mountedRef.current) setOtpMessage(language === 'en' ? 'Failed to verify OTP.' : 'Gagal memverifikasi OTP.');
+      if (mountedRef.current) {
+        setOtpMessage(language === 'en' ? 'Failed to verify OTP.' : 'Gagal memverifikasi OTP.');
+        setOtpShakeKey((k) => k + 1);
+      }
     } finally {
       if (mountedRef.current) setOtpLoading(false);
     }
@@ -1004,11 +1026,11 @@ export default function Dashboard({ isStitch = true } = {}) {
     return `"${safe.replace(/"/g, '""')}"`;
   };
 
-  const handleExportCsv = () => {
-    if (events.length === 0) return;
+  const exportCsvRows = (targetEvents: DashboardEvent[]) => {
+    if (targetEvents.length === 0) return;
     const headers = ['id', 'created_at', 'event_type', 'event_target', 'event_label', 'device_type', 'session_id'];
     const csvRows = [headers.join(',')];
-    events.forEach(e => {
+    targetEvents.forEach(e => {
       const row = [
         sanitizeCsvCell(e.id),
         sanitizeCsvCell(e.created_at),
@@ -1031,9 +1053,11 @@ export default function Dashboard({ isStitch = true } = {}) {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
 
-  const handleExportJson = () => {
-    if (events.length === 0) return;
-    const blob = new Blob([JSON.stringify(events, null, 2)], { type: 'application/json' });
+  const handleExportCsv = () => exportCsvRows(events);
+
+  const exportJsonRows = (targetEvents: DashboardEvent[]) => {
+    if (targetEvents.length === 0) return;
+    const blob = new Blob([JSON.stringify(targetEvents, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
@@ -1043,6 +1067,8 @@ export default function Dashboard({ isStitch = true } = {}) {
     document.body.removeChild(a);
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
+
+  const handleExportJson = () => exportJsonRows(events);
 
   // ==========================================
   // METRICS & COMPUTATIONS
@@ -1445,6 +1471,15 @@ export default function Dashboard({ isStitch = true } = {}) {
     return filteredActivityEvents.slice(start, start + tablePageSize);
   }, [filteredActivityEvents, safeTablePage, tablePageSize]);
 
+  const getEventRowKey = (ev: DashboardEvent, fallbackIdx: number) =>
+    String(ev.id || `${ev.created_at || ''}_${ev.event_type || ''}_${fallbackIdx}`);
+
+  const selectedActivityEvents = useMemo(
+    () =>
+      filteredActivityEvents.filter((ev, idx) => selectedEventKeys.includes(getEventRowKey(ev, idx))),
+    [filteredActivityEvents, selectedEventKeys],
+  );
+
   // Memoized chart options & plugins to prevent Chart.js churn on unrelated renders
   const barChartPlugins = useMemo(() => [alwaysShowDataLabelPlugin as ChartJsPlugin<'bar'>], []);
   const doughnutOptions = useMemo(() => ({
@@ -1461,14 +1496,14 @@ export default function Dashboard({ isStitch = true } = {}) {
     plugins: {
       legend: {
         position: 'top' as const,
-        labels: { color: '#c2bbb0', font: { size: 11, family: 'monospace' } }
+        labels: { color: isDark ? '#c2bbb0' : '#44403a', font: { size: 11, family: 'monospace' } }
       }
     },
     scales: {
-      x: { grid: { color: 'rgba(236,231,221,0.06)' }, ticks: { color: '#9e978c', font: { size: 10 } } },
-      y: { beginAtZero: true, grid: { color: 'rgba(236,231,221,0.06)' }, ticks: { color: '#9e978c', font: { size: 10 } } }
+      x: { grid: { color: isDark ? 'rgba(236,231,221,0.06)' : 'rgba(22,20,18,0.08)' }, ticks: { color: isDark ? '#9e978c' : '#5e5850', font: { size: 10 } } },
+      y: { beginAtZero: true, grid: { color: isDark ? 'rgba(236,231,221,0.06)' : 'rgba(22,20,18,0.08)' }, ticks: { color: isDark ? '#9e978c' : '#5e5850', font: { size: 10 } } }
     }
-  }), []);
+  }), [isDark]);
 
   const barChartOptions = useMemo(() => ({
     responsive: true,
@@ -1479,10 +1514,10 @@ export default function Dashboard({ isStitch = true } = {}) {
       legend: { display: false }
     },
     scales: {
-      x: { grid: { display: false }, ticks: { color: '#c2bbb0', font: { size: 10 } } },
-      y: { beginAtZero: true, grace: '15%', grid: { color: 'rgba(236,231,221,0.06)' }, ticks: { color: '#9e978c', font: { size: 10 } } }
+      x: { grid: { display: false }, ticks: { color: isDark ? '#c2bbb0' : '#44403a', font: { size: 10 } } },
+      y: { beginAtZero: true, grace: '15%', grid: { color: isDark ? 'rgba(236,231,221,0.06)' : 'rgba(22,20,18,0.08)' }, ticks: { color: isDark ? '#9e978c' : '#5e5850', font: { size: 10 } } }
     }
-  }), []);
+  }), [isDark]);
 
   // ==========================================
   // RENDER AUTH GATEWAY (IF NOT AUTHENTICATED)
@@ -1507,8 +1542,19 @@ export default function Dashboard({ isStitch = true } = {}) {
             </Link>
           </div>
 
-          {/* Top-Right Language Switcher Pill */}
-          <div className="absolute top-4 right-4 z-20">
+          {/* Top-Right Language & Theme Switcher Pills */}
+          <div className="absolute top-4 right-4 z-20 flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="stitch-btn-glass p-1.5 rounded-full text-[11px] font-mono text-zinc-300 hover:text-white flex items-center justify-center transition-all cursor-pointer"
+              title={isDark ? t('nav.lightMode') : t('nav.darkMode')}
+              aria-label={isDark ? t('nav.lightMode') : t('nav.darkMode')}
+            >
+              <span key={isDark ? 'sun' : 'moon'} className="t-icon-swap inline-flex items-center justify-center">
+                {isDark ? <Sun className="w-3.5 h-3.5 text-[#e6957a]" /> : <Moon className="w-3.5 h-3.5 text-[#b84d2b]" />}
+              </span>
+            </button>
             <button
               type="button"
               onClick={toggleLanguage}
@@ -1540,6 +1586,7 @@ export default function Dashboard({ isStitch = true } = {}) {
             <form onSubmit={handleLogin} className="space-y-5 relative z-10">
               <div>
                 <input
+                  key={`pin-${pinShakeKey}`}
                   type="password"
                   inputMode="numeric"
                   value={pinInput}
@@ -1550,7 +1597,7 @@ export default function Dashboard({ isStitch = true } = {}) {
                   maxLength={8}
                   disabled={lockoutSeconds > 0 || isLoggingIn}
                   autoFocus
-                  className="w-full liquid-glass-inset border border-white/15 rounded-xl px-4 py-3.5 text-center text-2xl tracking-[0.5em] text-white focus:border-[#d97757] transition-colors placeholder:text-[#8c857b] disabled:opacity-50"
+                  className={`w-full liquid-glass-inset border border-white/15 rounded-xl px-4 py-3.5 text-center text-2xl tracking-[0.5em] text-white focus:border-[#d97757] transition-colors placeholder:text-[#8c857b] disabled:opacity-50 ${pinShakeKey > 0 && authError ? 't-input-shake' : ''}`}
                 />
               </div>
 
@@ -1613,6 +1660,7 @@ export default function Dashboard({ isStitch = true } = {}) {
               ) : (
                 <form onSubmit={handleVerifyOtp} className="space-y-3">
                   <input
+                    key={`otp-${otpShakeKey}`}
                     type="text"
                     inputMode="numeric"
                     value={otpInput}
@@ -1621,9 +1669,10 @@ export default function Dashboard({ isStitch = true } = {}) {
                     aria-label={t('dashboard.auth.otpPlaceholder')}
                     autoComplete="one-time-code"
                     maxLength={6}
-                    className="w-full liquid-glass-inset border border-white/15 rounded-xl px-4 py-2.5 text-center font-mono text-sm text-white focus:border-[#d97757]"
+                    className={`w-full liquid-glass-inset border border-white/15 rounded-xl px-4 py-2.5 text-center font-mono text-sm text-white focus:border-[#d97757] ${otpShakeKey > 0 ? 't-input-shake' : ''}`}
                   />
                   <input
+                    key={`newpin-${otpShakeKey}`}
                     type="password"
                     inputMode="numeric"
                     value={newPinInput}
@@ -1632,7 +1681,7 @@ export default function Dashboard({ isStitch = true } = {}) {
                     aria-label={t('dashboard.auth.newPinPlaceholder')}
                     autoComplete="new-password"
                     maxLength={8}
-                    className="w-full liquid-glass-inset border border-white/15 rounded-xl px-4 py-2.5 text-center font-mono text-sm text-white focus:border-[#d97757]"
+                    className={`w-full liquid-glass-inset border border-white/15 rounded-xl px-4 py-2.5 text-center font-mono text-sm text-white focus:border-[#d97757] ${otpShakeKey > 0 ? 't-input-shake' : ''}`}
                   />
                   <button
                     type="submit"
@@ -1710,6 +1759,18 @@ export default function Dashboard({ isStitch = true } = {}) {
           <div className="flex items-center gap-1.5 sm:gap-2 relative z-10 overflow-x-auto no-scrollbar py-0.5 shrink-0">
             <button
               type="button"
+              onClick={toggleTheme}
+              className="stitch-btn-glass p-2 rounded-full text-[11px] font-mono text-[#ece7dd] hover:text-white flex items-center justify-center transition-all cursor-pointer shrink-0"
+              title={isDark ? t('nav.lightMode') : t('nav.darkMode')}
+              aria-label={isDark ? t('nav.lightMode') : t('nav.darkMode')}
+            >
+              <span key={isDark ? 'sun' : 'moon'} className="t-icon-swap inline-flex items-center justify-center">
+                {isDark ? <Sun className="w-3.5 h-3.5 text-[#e6957a]" /> : <Moon className="w-3.5 h-3.5 text-[#b84d2b]" />}
+              </span>
+            </button>
+
+            <button
+              type="button"
               onClick={toggleLanguage}
               className="stitch-btn-glass px-2.5 py-1.5 rounded-full text-[11px] font-mono font-bold text-[#ece7dd] hover:text-white flex items-center gap-1 sm:gap-1.5 transition-all cursor-pointer shrink-0"
               title={t('dashboard.header.switchLang')}
@@ -1753,15 +1814,16 @@ export default function Dashboard({ isStitch = true } = {}) {
               <span className="hidden sm:inline">{t('dashboard.header.refresh')}</span>
             </button>
 
-            <button
-              type="button"
-              onClick={handleLogout}
+            <HoldConfirmButton
+              onConfirm={handleLogout}
+              durationMs={650}
+              holdHint={language === 'en' ? 'Hold...' : 'Tahan...'}
               className="stitch-btn-danger px-2.5 py-1.5 sm:px-3 rounded-full text-[11px] font-medium flex items-center gap-1 sm:gap-1.5 transition-all cursor-pointer shrink-0"
-              title={t('dashboard.header.logoutTitle')}
+              title={language === 'en' ? 'Hold 0.6s to logout cleanly' : 'Tahan 0.6 detik untuk keluar dari sesi admin'}
             >
               <LogOut className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">{t('dashboard.header.logout')}</span>
-            </button>
+            </HoldConfirmButton>
           </div>
         </div>
       </header>
@@ -1777,9 +1839,23 @@ export default function Dashboard({ isStitch = true } = {}) {
         )}
 
         {isLoading && events.length === 0 && (
-          <div role="status" className="p-4 rounded-xl bg-[#171512] border border-white/10 text-xs font-mono text-[#c2bbb0] flex items-center justify-center gap-3">
-            <RefreshCw className="w-4 h-4 text-[#d97757] animate-spin" />
-            <span>{language === 'id' ? 'Memuat telemetri terbaru dari Supabase...' : 'Loading live telemetry from Supabase...'}</span>
+          <div role="status" className="space-y-4" aria-busy="true">
+            <div className="p-3.5 rounded-xl bg-[#171512] border border-white/10 text-xs font-mono text-[#c2bbb0] flex items-center justify-center gap-3">
+              <RefreshCw className="w-4 h-4 text-[#d97757] animate-spin" />
+              <span>{language === 'id' ? 'Memuat telemetri terbaru dari Supabase...' : 'Loading live telemetry from Supabase...'}</span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+              {[0, 1, 2, 3, 4].map((slot) => (
+                <div key={slot} className="p-5 liquid-glass space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="h-3 w-20 t-skel-bar" />
+                    <span className="h-8 w-8 rounded-xl t-skel-bar" />
+                  </div>
+                  <span className="block h-7 w-16 t-skel-bar" />
+                  <span className="block h-3 w-28 t-skel-bar" />
+                </div>
+              ))}
+            </div>
           </div>
         )}
 
@@ -1844,7 +1920,8 @@ export default function Dashboard({ isStitch = true } = {}) {
             </Reveal>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          {!(isLoading && events.length === 0) && (
+            <div className="t-skel-reveal grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
             {/* Card 1: Page Views */}
             <Reveal style={{}} delay={0} className="p-5 liquid-glass liquid-glass-hover flex flex-col justify-between relative overflow-hidden group">
               <div className="flex items-center justify-between mb-2">
@@ -1914,7 +1991,8 @@ export default function Dashboard({ isStitch = true } = {}) {
                 <TrendingUp className="w-3 h-3" /> {language === 'id' ? 'Rasio Aksi per Tayangan' : 'Action to View Rate'}
               </div>
             </Reveal>
-          </div>
+            </div>
+          )}
         </section>
 
         {/* ========================================================================= */}
@@ -2334,8 +2412,20 @@ export default function Dashboard({ isStitch = true } = {}) {
                   ))
                 ) : (
                   <tr>
-                    <td colSpan={4} className="py-8 text-center text-[#9e978c]">
-                      {t('dashboard.rag.empty')}
+                    <td colSpan={4} className="py-10 text-center">
+                      <div className="t-empty-enter inline-flex flex-col items-center gap-2.5 text-[#9e978c]">
+                        <Database className="w-7 h-7 opacity-70" aria-hidden="true" />
+                        <span className="text-xs font-medium">{t('dashboard.rag.empty')}</span>
+                        {(ragSearchTerm || ragMemoriesRange !== 'all') && (
+                          <button
+                            type="button"
+                            onClick={() => { setRagSearchTerm(''); setRagMemoriesRange('all'); setMemoryCurrentPage(1); }}
+                            className="px-3 py-1 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-[11px] font-mono text-[#ece7dd] transition-colors cursor-pointer"
+                          >
+                            {language === 'id' ? 'Reset Filter' : 'Reset Filter'}
+                          </button>
+                        )}
+                      </div>
                     </td>
                   </tr>
                 )}
@@ -2462,6 +2552,22 @@ export default function Dashboard({ isStitch = true } = {}) {
             <table className="w-full text-left text-xs text-zinc-700 dark:text-zinc-300">
               <thead className="text-[11px] uppercase tracking-wider text-zinc-600 dark:text-zinc-400 border-b border-zinc-200 dark:border-white/10 bg-zinc-100/70 dark:bg-white/5">
                 <tr>
+                  <th className="py-3 pl-4 pr-2 w-9">
+                    <input
+                      type="checkbox"
+                      aria-label={language === 'id' ? 'Pilih semua baris di halaman ini' : 'Select all rows on page'}
+                      checked={currentActivityEvents.length > 0 && currentActivityEvents.every((ev, idx) => selectedEventKeys.includes(getEventRowKey(ev, (safeTablePage - 1) * tablePageSize + idx)))}
+                      onChange={(e) => {
+                        const pageKeys = currentActivityEvents.map((ev, idx) => getEventRowKey(ev, (safeTablePage - 1) * tablePageSize + idx));
+                        setSelectedEventKeys((prev) =>
+                          e.target.checked
+                            ? Array.from(new Set([...prev, ...pageKeys]))
+                            : prev.filter((k) => !pageKeys.includes(k)),
+                        );
+                      }}
+                      className="h-3.5 w-3.5 rounded accent-[#d97757] cursor-pointer"
+                    />
+                  </th>
                   <th className="py-3 px-4">{language === 'id' ? 'Waktu (WIB)' : 'Timestamp (UTC+7)'}</th>
                   <th className="py-3 px-4">{t('dashboard.table.colType')}</th>
                   <th className="py-3 px-4">{t('dashboard.table.colTarget')}</th>
@@ -2472,9 +2578,24 @@ export default function Dashboard({ isStitch = true } = {}) {
               <tbody className="divide-y divide-zinc-200/60 dark:divide-white/5">
                 {currentActivityEvents.length > 0 ? (
                   currentActivityEvents.map((ev, i) => {
+                    const rowKey = getEventRowKey(ev, (safeTablePage - 1) * tablePageSize + i);
+                    const isRowSelected = selectedEventKeys.includes(rowKey);
                     const targetText = ev.event_label ? `${ev.event_target} (${ev.event_label})` : (ev.event_target || '-');
                     return (
-                      <tr key={ev.id || i} className="hover:bg-zinc-100/70 dark:hover:bg-white/5 transition-colors">
+                      <tr key={rowKey} className={`hover:bg-zinc-100/70 dark:hover:bg-white/5 transition-colors ${isRowSelected ? 'bg-[#d97757]/10' : ''}`}>
+                        <td className="py-3 pl-4 pr-2">
+                          <input
+                            type="checkbox"
+                            aria-label={`${ev.event_type || 'event'} ${targetText}`}
+                            checked={isRowSelected}
+                            onChange={(e) => {
+                              setSelectedEventKeys((prev) =>
+                                e.target.checked ? [...prev, rowKey] : prev.filter((k) => k !== rowKey),
+                              );
+                            }}
+                            className="h-3.5 w-3.5 rounded accent-[#d97757] cursor-pointer"
+                          />
+                        </td>
                         <td className="py-3 px-4 font-mono text-zinc-600 dark:text-zinc-400 whitespace-nowrap">
                           {ev.created_at ? new Date(ev.created_at).toLocaleString(language === 'id' ? 'id-ID' : 'en-US', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '-'}
                         </td>
@@ -2497,8 +2618,25 @@ export default function Dashboard({ isStitch = true } = {}) {
                   })
                 ) : (
                   <tr>
-                    <td colSpan={5} className="py-8 text-center text-[#9e978c]">
-                      {t('dashboard.table.empty')}
+                    <td colSpan={6} className="py-10 text-center">
+                      <div className="t-empty-enter inline-flex flex-col items-center gap-2.5 text-[#9e978c]">
+                        <Activity className="w-7 h-7 opacity-70" aria-hidden="true" />
+                        <span className="text-xs font-medium">{t('dashboard.table.empty')}</span>
+                        {(tableSearchTerm || selectedEventType !== 'all' || tableRange !== 'all') && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setTableSearchTerm('');
+                              setSelectedEventType('all');
+                              setTableRange('all');
+                              setTableCurrentPage(1);
+                            }}
+                            className="px-3 py-1 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-[11px] font-mono text-[#ece7dd] transition-colors cursor-pointer"
+                          >
+                            {language === 'id' ? 'Reset Filter' : 'Reset Filter'}
+                          </button>
+                        )}
+                      </div>
                     </td>
                   </tr>
                 )}
@@ -2535,6 +2673,66 @@ export default function Dashboard({ isStitch = true } = {}) {
         </Reveal>
 
       </div>
+
+      {selectedActivityEvents.length > 0 && (
+        <div
+          data-dash-toolbar="true"
+          role="region"
+          aria-label={language === 'id' ? 'Toolbar seleksi aktivitas' : 'Activity selection toolbar'}
+          className="t-floating-toolbar fixed bottom-5 left-1/2 z-50 flex max-w-[94vw] -translate-x-1/2 items-center gap-3 rounded-full border border-white/15 bg-[#171512]/96 px-4 py-2 shadow-2xl"
+        >
+          {/* Multi-selection stacked cards */}
+          <div className="flex items-center pl-1" aria-hidden="true">
+            {selectedActivityEvents.slice(-4).map((ev, stackIdx, arr) => {
+              const offsetFromTop = arr.length - 1 - stackIdx;
+              const rot = offsetFromTop === 0 ? 0 : offsetFromTop % 2 === 1 ? -5 : 4;
+              return (
+                <div
+                  key={getEventRowKey(ev, stackIdx)}
+                  className="t-stack-item flex h-7 w-7 items-center justify-center rounded-md border border-[#d97757]/55 bg-[#201d1a] text-[9px] font-mono font-bold text-[#e6957a] shadow-sm"
+                  style={{
+                    marginLeft: stackIdx === 0 ? 0 : '-10px',
+                    transform: `translate3d(0, ${offsetFromTop * -1}px, 0) rotate(${rot}deg) scale(${1 - offsetFromTop * 0.04})`,
+                    zIndex: stackIdx + 1,
+                  }}
+                >
+                  {(ev.event_type || 'EV').slice(0, 2).toUpperCase()}
+                </div>
+              );
+            })}
+          </div>
+
+          <span className="whitespace-nowrap font-mono text-xs font-semibold text-white">
+            {selectedActivityEvents.length} {language === 'id' ? 'dipilih' : 'selected'}
+          </span>
+
+          <button
+            type="button"
+            onClick={() => exportCsvRows(selectedActivityEvents)}
+            className="stitch-btn-primary px-3 py-1 rounded-full text-[11px] font-bold flex items-center gap-1 cursor-pointer"
+          >
+            <Download className="w-3 h-3" />
+            <span>CSV</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => exportJsonRows(selectedActivityEvents)}
+            className="stitch-btn-glass px-3 py-1 rounded-full text-[11px] font-semibold flex items-center gap-1 cursor-pointer"
+          >
+            <Download className="w-3 h-3" />
+            <span>JSON</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setSelectedEventKeys([])}
+            aria-label={language === 'id' ? 'Hapus seleksi' : 'Clear selection'}
+            className="stitch-btn-glass p-1.5 rounded-full text-xs cursor-pointer"
+            title={language === 'id' ? 'Hapus seleksi' : 'Clear selection'}
+          >
+            <X className="w-3.5 h-3.5" />
+          </button>
+        </div>
+      )}
 
       {/* ========================================================================= */}
       {/* MODAL: UBAH MASTER PIN (Portaled to body for clean stacking & a11y)       */}

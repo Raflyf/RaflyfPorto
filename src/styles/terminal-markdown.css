@@ -284,3 +284,218 @@ html.stitch-active .stitch-terminal-window .backdrop-blur-md {
 html.stitch-active .stitch-terminal-window .bg-orange-400 {
   background-color: #d97757;
 }
+
+/* ==========================================================================
+   Warm Cream Light Mode Overrides for AI Lab Terminal (html:not(.dark))
+   Keeps dark mode classes and terminal transcript HTML untouched.
+   ========================================================================== */
+
+html:not(.dark) .markdown-body,
+html:not(.dark) .markdown-body p,
+html:not(.dark) .markdown-body li {
+  color: #24211d;
+}
+
+html:not(.dark) .markdown-body strong,
+html:not(.dark) .markdown-body h1,
+html:not(.dark) .markdown-body h2,
+html:not(.dark) .markdown-body h3,
+html:not(.dark) .markdown-body h4,
+html:not(.dark) .markdown-body th {
+  color: #161412;
+}
+
+html:not(.dark) .markdown-body em,
+html:not(.dark) .markdown-body blockquote {
+  color: #44403a;
+}
+
+html:not(.dark) .markdown-body code {
+  background-color: rgba(22, 20, 18, 0.07);
+  border-color: rgba(22, 20, 18, 0.14);
+  color: #161412;
+}
+
+html:not(.dark) .markdown-body pre {
+  background-color: #efe9dc;
+  border-color: rgba(22, 20, 18, 0.15);
+}
+
+html:not(.dark) .markdown-body pre code {
+  background-color: transparent;
+  color: #161412;
+}
+
+html:not(.dark) .markdown-body th,
+html:not(.dark) .markdown-body td {
+  border-color: rgba(22, 20, 18, 0.14);
+}
+
+html:not(.dark) .markdown-body th {
+  background-color: rgba(22, 20, 18, 0.05);
+}
+
+html:not(.dark) .markdown-body a {
+  color: #b84d2b;
+}
+
+html:not(.dark) .markdown-body a:hover {
+  color: #9f3f21;
+}
+
+html:not(.dark).stitch-active .stitch-terminal-window {
+  background: #ffffff;
+  border-color: rgba(22, 20, 18, 0.14);
+  color: #161412;
+  box-shadow: 0 22px 48px -20px rgba(22, 20, 18, 0.22);
+}
+
+html:not(.dark).stitch-active .stitch-terminal-header {
+  background: #faf7f0;
+  border-bottom-color: rgba(22, 20, 18, 0.11);
+}
+
+html:not(.dark).stitch-active .stitch-terminal-control-bar {
+  background: #f5f0e6;
+  border-bottom-color: rgba(22, 20, 18, 0.1);
+}
+
+html:not(.dark).stitch-active .stitch-terminal-shortcut-bar {
+  background: #efe9dc;
+  border-bottom-color: rgba(22, 20, 18, 0.1);
+}
+
+html:not(.dark).stitch-active .stitch-terminal-dock {
+  background: #faf7f0;
+  border-top-color: rgba(22, 20, 18, 0.11);
+}
+
+html:not(.dark).stitch-active .stitch-ai-bubble {
+  background: #faf7f0;
+  border-color: rgba(22, 20, 18, 0.12);
+  color: #161412;
+}
+
+html:not(.dark).stitch-active .stitch-pill-glass {
+  background: #faf7f0;
+  border-color: rgba(22, 20, 18, 0.14);
+  color: #44403a;
+}
+
+html:not(.dark).stitch-active .stitch-capsule-badge {
+  background: #ffffff;
+  border-color: rgba(22, 20, 18, 0.14);
+}
+
+html:not(.dark).stitch-active .stitch-terminal-window .stitch-btn-glass,
+html:not(.dark).stitch-active .stitch-liquid-theme .stitch-btn-glass {
+  background: #ffffff;
+  border-color: rgba(22, 20, 18, 0.14);
+  color: #161412;
+}
+
+html:not(.dark).stitch-active .stitch-terminal-window .stitch-btn-glass:hover,
+html:not(.dark).stitch-active .stitch-liquid-theme .stitch-btn-glass:hover {
+  background: #efe9dc;
+  border-color: rgba(184, 77, 43, 0.55);
+  color: #161412;
+}
+
+html:not(.dark).stitch-active .stitch-terminal-window .text-white,
+html:not(.dark).stitch-active .stitch-terminal-window .text-\[\#ece7dd\],
+html:not(.dark).stitch-active .stitch-terminal-window .text-slate-100,
+html:not(.dark).stitch-active .stitch-terminal-window .text-slate-200,
+html:not(.dark).stitch-active .stitch-terminal-window .text-slate-300,
+html:not(.dark).stitch-active .stitch-terminal-window .text-emerald-50,
+html:not(.dark).stitch-active .stitch-terminal-window .text-zinc-300,
+html:not(.dark).stitch-active .stitch-liquid-theme .text-white,
+html:not(.dark).stitch-active .stitch-liquid-theme .text-\[\#ece7dd\] {
+  color: #161412;
+}
+
+html:not(.dark).stitch-active .stitch-terminal-window .text-\[\#c2bbb0\],
+html:not(.dark).stitch-active .stitch-terminal-window .text-\[\#9e978c\],
+html:not(.dark).stitch-active .stitch-terminal-window .text-slate-400,
+html:not(.dark).stitch-active .stitch-terminal-window .text-zinc-400,
+html:not(.dark).stitch-active .stitch-terminal-window .text-zinc-500,
+html:not(.dark).stitch-active .stitch-liquid-theme .text-\[\#c2bbb0\] {
+  color: #554f47;
+}
+
+html:not(.dark).stitch-active .stitch-terminal-window .text-rose-300,
+html:not(.dark).stitch-active .stitch-liquid-theme .text-rose-300 {
+  color: #9f1239;
+}
+
+html:not(.dark).stitch-active .stitch-terminal-window .border-white\/10,
+html:not(.dark).stitch-active .stitch-terminal-window .border-white\/15 {
+  border-color: rgba(22, 20, 18, 0.12);
+}
+
+html:not(.dark).stitch-active .stitch-terminal-window .bg-white\/15 {
+  background-color: rgba(22, 20, 18, 0.16);
+}
+
+html:not(.dark).stitch-active .stitch-terminal-window .text-\[\#e6957a\],
+html:not(.dark).stitch-active .stitch-terminal-window .text-\[\#d97757\],
+html:not(.dark).stitch-active .stitch-terminal-window .text-orange-400,
+html:not(.dark).stitch-active .stitch-terminal-window .text-orange-300 {
+  color: #b84d2b;
+}
+
+html:not(.dark).stitch-active .stitch-terminal-window .text-emerald-400,
+html:not(.dark).stitch-active .stitch-terminal-window .text-\[\#c5d1ae\],
+html:not(.dark).stitch-active .stitch-terminal-window .text-\[\#a3b18a\] {
+  color: #4a5d3b;
+}
+
+html:not(.dark).stitch-active .stitch-terminal-window .stitch-raw-btn {
+  background: rgba(22, 20, 18, 0.05);
+  border-color: rgba(22, 20, 18, 0.14);
+  color: #44403a;
+}
+
+html:not(.dark).stitch-active .stitch-terminal-window .stitch-raw-btn:hover {
+  background: rgba(184, 77, 43, 0.12);
+  border-color: rgba(184, 77, 43, 0.45);
+  color: #161412;
+}
+
+html:not(.dark).stitch-active .stitch-terminal-window .backdrop-blur-md {
+  background-color: #efe9dc;
+  border-color: rgba(22, 20, 18, 0.14);
+}
+
+html:not(.dark).stitch-active .stitch-terminal-window .bg-orange-400 {
+  background-color: #b84d2b;
+}
+
+html:not(.dark).stitch-active .stitch-terminal-window .bg-white\/5,
+html:not(.dark).stitch-active .stitch-liquid-theme .bg-white\/5 {
+  background-color: rgba(22, 20, 18, 0.05);
+}
+
+html:not(.dark).stitch-active .stitch-terminal-window .bg-\[\#171512\],
+html:not(.dark).stitch-active .stitch-liquid-theme .bg-\[\#171512\],
+html:not(.dark).stitch-active .stitch-liquid-theme .bg-\[\#1b1815\] {
+  background-color: #faf7f0;
+}
+
+html:not(.dark).stitch-active .stitch-dropdown-panel,
+html:not(.dark).stitch-active .liquid-glass[role="listbox"],
+html:not(.dark).stitch-active .stitch-liquid-theme .liquid-glass-strong {
+  background: #ffffff !important;
+  border-color: rgba(22, 20, 18, 0.16) !important;
+  box-shadow: 0 20px 44px -16px rgba(22, 20, 18, 0.22) !important;
+  color: #161412;
+}
+
+html:not(.dark).stitch-active .stitch-dropdown-panel .text-\[\#ece7dd\],
+html:not(.dark).stitch-active .stitch-liquid-theme .text-amber-200 {
+  color: #161412;
+}
+
+html:not(.dark).stitch-active .stitch-terminal-window input::placeholder {
+  color: #6b655c;
+}
+

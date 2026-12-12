@@ -96,10 +96,12 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.classList.add('stitch-active');
-    if (!document.documentElement.classList.contains('dark')) {
-      document.documentElement.classList.add('dark');
-      document.documentElement.style.colorScheme = 'dark';
-    }
+    let isDark = true;
+    try {
+      isDark = localStorage.getItem('portfolio-theme') !== 'light';
+    } catch {}
+    document.documentElement.classList.toggle('dark', isDark);
+    document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
   }, []);
 
   // Scroll to top on route change, or scroll to a pending deep-link hash target on landing mount
@@ -180,7 +182,7 @@ export default function App() {
 
         <Analytics />
 
-        <div className="min-h-screen relative font-sans bg-[#0b0a09] text-[#ece7dd] selection:bg-[#d97757] selection:text-[#1a0c06]">
+        <div className="flat-app-shell min-h-screen relative font-sans bg-[#0b0a09] dark:bg-[#0b0a09] in-[html:not(.dark)]:bg-[#f7f3eb] text-[#ece7dd] in-[html:not(.dark)]:text-[#161412] selection:bg-[#d97757] selection:text-[#1a0c06]">
           <div key={location.pathname} className="route-stage-enter">
             <Routes>
               <Route
@@ -191,8 +193,14 @@ export default function App() {
                 path="/dashboard"
                 element={
                   <React.Suspense fallback={
-                    <div className="min-h-screen flex items-center justify-center bg-[#0b0a09]">
-                      <div className="w-9 h-9 rounded-full border-2 border-[#d97757]/35 border-t-[#d97757] animate-spin" aria-label="Memuat Dashboard" />
+                    <div className="min-h-screen p-6 sm:p-10 max-w-7xl mx-auto space-y-6" aria-busy="true" aria-label="Memuat Dashboard">
+                      <div className="h-12 w-full rounded-full t-skel-bar" />
+                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                        {[0, 1, 2, 3, 4].map((slot) => (
+                          <div key={slot} className="h-28 rounded-xl t-skel-bar" />
+                        ))}
+                      </div>
+                      <div className="h-72 rounded-xl t-skel-bar" />
                     </div>
                   }>
                     <StitchDashboard />
@@ -202,10 +210,10 @@ export default function App() {
               <Route
                 path="*"
                 element={
-                  <main className="min-h-screen flex flex-col items-center justify-center bg-[#0b0a09] px-6 text-center text-[#ece7dd]">
+                  <main className="min-h-screen flex flex-col items-center justify-center px-6 text-center">
                     <p className="font-mono text-xs uppercase tracking-widest text-[#d97757]">404</p>
-                    <h1 className="mt-3 text-3xl font-bold tracking-tight text-white">Halaman tidak ditemukan</h1>
-                    <p className="mt-2 max-w-md text-sm text-[#c2bbb0]">Rute yang diminta tidak tersedia pada aplikasi ini.</p>
+                    <h1 className="mt-3 text-3xl font-bold tracking-tight">Halaman tidak ditemukan</h1>
+                    <p className="mt-2 max-w-md text-sm opacity-80">Rute yang diminta tidak tersedia pada aplikasi ini.</p>
                     <Link to="/" className="mt-6 inline-flex items-center rounded-full bg-[#d97757] px-5 py-2.5 text-sm font-bold text-[#1a0c06] hover:bg-[#e6957a]">
                       Kembali ke Beranda
                     </Link>
